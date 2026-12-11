@@ -1,4 +1,4 @@
-# GreekTv: notes for coding agents
+# Greekio: notes for coding agents
 
 This file is for any AI agent or person working in this repo. CLAUDE.md points here, so this is the single source.
 
@@ -8,7 +8,7 @@ Whenever you change something this file describes (a channel, a shared lib, a sc
 
 ## What the project is
 
-A Stremio add-on for Greek TV that also works in Nuvio. The goal is to let people whose TV isn't smart, but who have an Android TV box, watch Greek channels: live TV and the free on-demand episodes the broadcasters put on their own websites.
+Greekio is a Stremio add-on for Greek TV that also works in Nuvio. (Renamed from "Greek TV" in Dec 2026: that name belongs to an old, unmaintained add-on. Manifest id `com.ndamalos.greekio`. The local folder is still called GreekTv.) The goal is to let people whose TV isn't smart, but who have an Android TV box, watch Greek channels: live TV and the free on-demand episodes the broadcasters put on their own websites.
 
 What the add-on shows:
 - A **Live** row. Live must play inside Stremio, never by opening a browser.

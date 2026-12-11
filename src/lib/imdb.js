@@ -11,7 +11,7 @@ const { cached, normalise } = require('./http')
 
 const MAP_FILE = path.join(__dirname, '..', '..', 'data', 'imdb-map.json')
 const CINEMETA = 'https://v3-cinemeta.strem.io'
-const UA = 'GreekTV-addon/0.3 (Stremio add-on; github.com/ndamalos/GreekTv)'
+const UA = 'Greekio/0.3 (Stremio add-on for Greek TV channels)'
 
 // --- the map ----------------------------------------------------------------------
 function loadMap () {

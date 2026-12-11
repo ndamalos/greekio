@@ -17,9 +17,9 @@ async function fromAll (fnName, ...args) {
 }
 
 const manifest = {
-  id: 'com.ndamalos.greektv',
+  id: 'com.ndamalos.greekio',
   version: pkg.version,
-  name: 'Greek TV',
+  name: 'Greekio',
   description: 'Ζωντανή τηλεόραση και σειρές από ελληνικά κανάλια. Κανάλια: ' + channels.map(c => c.name).join(', '),
   // Meta only for our own ids; streams also for IMDb ids (tt…), so shows we matched
   // to IMDb appear once in Stremio: Cinemeta's entry, with our streams on it.
@@ -63,7 +63,7 @@ async function imdbStreams (id) {
       const eps = imdb.ourEpisodes((await c.getMeta(ourId)) || {})
       if (!eps[index] || !imdb.countsClose(eps.length, total)) return []
       const streams = await c.getStreams(eps[index].id)
-      return streams.map(st => ({ ...st, name: `GreekTV · ${c.name}`, description: [eps[index].title, st.description].filter(Boolean).join('\n') }))
+      return streams.map(st => ({ ...st, name: `Greekio · ${c.name}`, description: [eps[index].title, st.description].filter(Boolean).join('\n') }))
     } catch (err) {
       console.error(`imdb stream ${id} via ${ourId}:`, err.message)
       return []

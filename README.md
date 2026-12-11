@@ -1,6 +1,6 @@
-# Greek TV add-on
+# Greekio
 
-A Stremio add-on (works in Nuvio too) for Greek TV channels. It runs on its own: it reads the channels' public websites directly, so there is no separate backend to call. Channels are added one module at a time.
+Greekio is a Stremio add-on (works in Nuvio too) for Greek TV channels. It runs on its own: it reads the channels' public websites directly, so there is no separate backend to call. Channels are added one module at a time.
 
 Channels so far:
 - **Live:** ΕΡΤ1, ΕΡΤ2, ΕΡΤ3, ΕΡΤ News, ΕΡΤ World, MEGA News, ANT1, Alpha, Star, Skai, Open, MAK TV, Action24, Βουλή TV
@@ -67,7 +67,7 @@ Channels so far:
 Many of our series also exist in Cinemeta (IMDb), e.g. MEGA's "Ευτυχισμένοι Μαζί" is IMDb's "Happy Together" (tt1117544). To avoid two entries, matched shows use the IMDb id:
 
 - The Σειρές row lists them under the tt id (with our Greek name and poster). Stremio opens Cinemeta's page for them.
-- The add-on answers stream requests for those tt ids (`tt…:season:episode`) with our stream for the same episode, named "GreekTV · <channel>". Episodes are matched by broadcast order (Cinemeta's seasons in order, specials skipped).
+- The add-on answers stream requests for those tt ids (`tt…:season:episode`) with our stream for the same episode, named "Greekio · <channel>". Episodes are matched by broadcast order (Cinemeta's seasons in order, specials skipped).
 - A show is matched only when Wikidata links it to an IMDb id, it is a Greek TV show, and Cinemeta's episode count is close to ours (within 2 or 10%). Everything else keeps our own id and works as before.
 
 `npm run map-imdb` fills `data/imdb-map.json` for all channels (`-- --all` re-checks everything, `-- megatv` only one channel) and lists the unmatched and mismatched shows. To fix one by hand, add it to `overrides` in that file: `"megatv:43352:to-nisi": "tt1708523"` forces a match, `null` forces none. Restart the server after changing the map.
