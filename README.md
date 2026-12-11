@@ -4,7 +4,7 @@ A Stremio add-on (works in Nuvio too) for Greek TV channels. It runs on its own:
 
 Channels so far:
 - **Live:** ΕΡΤ1, ΕΡΤ2, ΕΡΤ3, ΕΡΤ News, ΕΡΤ World, MEGA News, ANT1, Alpha, Star, Skai, Open, MAK TV, Action24, Βουλή TV
-- **Series:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr)
+- **Series:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr), Star (star.gr)
 
 ## What you get
 
@@ -32,6 +32,13 @@ Channels so far:
 - antenna.gr plays only each show's latest episodes for free (older ones link to ANT1+, which needs an account), so ANT1 shows list those free episodes. They come from the site's `/templates/data/WEBTVvideosPerCategory` (cursor paging) and play the MP4 (1080p) from `/templates/data/PlayerDataGraphQL_v2`.
 - Movies: ANT1's films are on ANT1+ only, so none.
 
+### Star notes
+
+- Series row = cards on `/tv/seires` (series) and `/tv/psychagogia` (shows).
+- Episodes = links on the show page and its `tag_<n>` listings whose slug has `epeisodio` or starts with a date (daily shows); trailers are left out. star.gr keeps only recent episodes free, so some shows have few or none.
+- Each episode plays Star's HLS (up to 1080p): the page's `data-video` key, resolved through `deliver2.siliconweb.com/kwik/star.m3u8`.
+- Movies: star.gr has only trailers of its films, so none.
+
 ## Run it
 
 ```
@@ -51,7 +58,7 @@ Long-running MEGA shows (news) are capped at 20 pages of 25 episodes; set `MEGA_
 src/index.js           manifest + handlers, built from every channel
 src/channels/index.js  loads every module in src/channels/
 src/channels/megatv.js MEGA (series + live)
-src/channels/*.js      other channels (alpha, ant1: series too; ert, star, skai, open, mak, action24, vouli: live)
+src/channels/*.js      other channels (alpha, ant1, star: series too; ert, skai, open, mak, action24, vouli: live)
 src/lib/live.js        helper for channels with a fixed live HLS URL
 src/lib/http.js        shared fetch / cache / text helpers
 src/check.js           live check
