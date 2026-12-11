@@ -1,0 +1,96 @@
+# GreekTv: notes for coding agents
+
+This file is for any AI agent or person working in this repo. CLAUDE.md points here, so this is the single source.
+
+## Rule: keep this file current
+
+Whenever you change something this file describes (a channel, a shared lib, a script, an env var, the git workflow, the hosting setup) update AGENTS.md in the same commit. If CLAUDE.md ever needs more than the pointer it has, keep the two in step. Stale notes are worse than none.
+
+## What the project is
+
+A Stremio add-on for Greek TV that also works in Nuvio. The goal is to let people whose TV isn't smart, but who have an Android TV box, watch Greek channels: live TV and the free on-demand episodes the broadcasters put on their own websites.
+
+What the add-on shows:
+- A **Live** row. Live must play inside Stremio, never by opening a browser.
+- A **Series** row with name and poster for each show.
+- **Movies** only through search, with no row.
+- Only free, DRM-free content the broadcaster serves to anyone. No paid tiers (ANT1+, etc.) and no DRM.
+- Nothing that cannot be played. Shows with no playable episodes, episodes without a stream and dead live feeds are hidden (see availability below).
+
+## Layout
+
+```
+src/index.js            add-on server: manifest, catalog/meta/stream handlers, IMDb and availability filters
+src/check.js            npm run check: probes every live feed and a sample of each channel
+src/map-imdb.js         npm run map-imdb: matches our shows to IMDb ids via Cinemeta
+src/channels/index.js   loads every module in the folder; ORDER sets the order in rows
+src/channels/<key>.js   one module per channel
+src/lib/http.js         cached(), getHtml() (cheerio), normalise(), UA
+src/lib/live.js         liveChannel()/liveOnly() helpers, logos, LIVE_COMPARE
+src/lib/remux.js        ffmpeg remux for live feeds with separate audio
+src/lib/availability.js background index of what plays (data/availability.json)
+src/lib/imdb.js         IMDb map (data/imdb-map.json), one entry per show
+data/imdb-map.json      committed: IMDb matches and manual overrides
+data/availability.json  runtime only, gitignored
+```
+
+## Channel module interface
+
+Each file in `src/channels/` exports an object with `key`, `name` and any of:
+
+- `live()`: the live items for the Live row
+- `listSeries()`, `searchSeries(q)`, `searchMovies(q)`
+- `getMeta(id)`: series meta with `videos` (season/episode where known)
+- `getStreams(id)`: stream objects; return `[]` when there is nothing to play (trailers, previews, removed videos)
+- optional `hasStream(id)`, used by the availability index instead of `getStreams`
+
+Ids are always prefixed `<key>:`. VOD HLS streams set `behaviorHints.notWebReady: true`; MP4 streams and live streams don't. Cache stream lookups (12h is the norm) and page lists with `cached()` from lib/http.js.
+
+## Channels and their sources
+
+| Key | Live | On demand | Source |
+|---|---|---|---|
+| ert | ERT1, ERT2 Sport, ERT3, ERT News | (see ertflix) | ERT HLS, remuxed for sound |
+| ertflix | | series, shows, docs, kids, films | ERTFLIX API with a guest token (POST ias/v2/anonymoustoken, tenant nagra); only `/vod-nodrm/` HLS |
+| megatv | MEGA | series, shows | megatv.com HLS with Greek subtitles (owned by the MEGA thread) |
+| ant1 | ANT1 | shows | antenna.gr: free `/watch/` episodes only, via PlayerDataGraphQL_v2 and WEBTVvideosPerCategory; MP4. Skip the numeric "ANT1 Trailers" category |
+| alpha | Alpha | series, shows | alphatv.gr episode pages, `[data-video-url]` MP4 (siliconweb host rewritten to alphavod.alphatv.gr) |
+| star | Star | series, shows | star.gr show and tag pages; `[data-video]` key to deliver2.siliconweb.com/kwik HLS |
+| skai | Skai | series, shows, docs | skai.gr `var data = {...}` JSON. **Rate-limited**: at most 2 requests at a time, back off on 429. Sneak previews and trailers return no stream |
+| open | Open | shows | tvopen.gr templates/data/showVideos and player JSON (HLS and MP4) |
+| mak | MAK TV | | live HLS only |
+| action24 | Action24 | | live only |
+| vouli | Vouli TV | | live only (its on-demand is YouTube-only) |
+
+Only ERTFLIX has movies. Details per channel are in the comments at the top of each module and in README.md.
+
+## Shared behaviour
+
+- **IMDb map** (lib/imdb.js): a show with an IMDb match is served under its `tt` id, so Stremio shows one entry (Cinemeta's) with our streams on it. `npm run map-imdb` fills `data/imdb-map.json`; `overrides` in that file always win (`null` = never match). Commit the map after running it.
+- **Availability** (lib/availability.js): runs in the background, a few requests at a time, and hides unplayable episodes, shows that have nothing playable, and live feeds that don't answer. Every episode is rechecked daily, the newest few hourly, live every 15 minutes. A channel module needs no filter of its own.
+- **Remux** (lib/remux.js): ERT, Vouli, ANT1 and MAK live feeds carry audio as a separate HLS rendition, which Stremio plays silently. The add-on copies video and audio into one stream with ffmpeg (no re-encoding). Needs ffmpeg on the host.
+
+## Run and test
+
+```
+npm install
+npm start                 # http://127.0.0.1:7000/manifest.json, install that URL in Stremio or Nuvio
+npm run check             # live feeds and a sample stream per channel
+npm run map-imdb          # refresh data/imdb-map.json
+```
+
+Needs Node 18+ and ffmpeg (for live remux). Env vars: `PORT`, `PUBLIC_URL` (the address remuxed live links point to), `FFMPEG_PATH`, `REMUX_MAX_HEIGHT`, `LIVE_COMPARE` (offer direct and remuxed live side by side), `AVAILABILITY=off` (turns the availability index off), `AVAILABILITY_CONCURRENCY`, and per-channel page caps such as `SKAI_MAX_EPISODE_PAGES`, `ALPHA_MAX_EPISODE_PAGES`, `OPEN_MAX_EPISODE_PAGES`, `MEGA_MAX_EPISODE_PAGES`.
+
+To test a stream, fetch the playlist down to one segment (that's what check.js does) or play it. Stremio web can't reach a local add-on (Private Network Access), so test in the Stremio desktop or Android app, or through a tunnel.
+
+## Git rules
+
+- Several agents share **one working tree** on this PC. Keep it on `main`. Check `git branch --show-current` and `git status` before any switch.
+- One branch per channel (`alpha`, `skai`, ...). Use it only for the moment of the commit: `git switch -c <ch>`, `git add <your files>`, commit, `git switch main`, `git merge --ff-only <ch>`.
+- Add only the files you changed by name. Never `git add -A` or `git add .`, and never revert or stash another agent's uncommitted work.
+- Merge a channel into main once its streams have been checked to play.
+- Don't push or open pull requests unless asked.
+
+## Hosting direction
+
+The plan is to run the add-on on Nikos's free Oracle Cloud VM so his PC can stay off. Video streams go straight from the broadcasters to the player; only live remux passes through the server. A tunnel is being set up for testing on a real TV box. Nuvio plugins can't make Live and Series rows, so this stays a Stremio add-on (Nuvio installs it the same way).
