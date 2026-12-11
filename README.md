@@ -125,6 +125,8 @@ src/channels/megatv.js MEGA (series + live)
 src/channels/ertflix.js ERT on-demand (series + movies; ERT live is in ert.js)
 src/channels/*.js      other channels (alpha, ant1, star, skai, open: series too; ert, mak, action24, vouli: live)
 src/lib/live.js        helper for channels with a fixed live HLS URL
+src/lib/base.js        the add-on's public address per request (for /assets links)
+assets/logos/          square live-channel tiles (scripts/make-logos.js builds them)
 src/lib/http.js        shared fetch / cache / text helpers
 src/lib/quality.js     "1080p" and "Auto" choices for on-demand HLS
 src/lib/imdb.js        IMDb matching (map lookups, Cinemeta, Wikidata)
@@ -160,5 +162,8 @@ Greekio is free software under the [GNU Affero General Public License v3.0 or la
 
 - The license covers Greekio's code only.
 - Channel names, logos, programmes, posters and streams belong to their respective owners and are not covered by it.
-- MEGA News logo: Wikimedia Commons, ["Mega News.png"](https://commons.wikimedia.org/wiki/File:Mega_News.png), CC BY-SA 4.0. Other live-tile logos are linked from [tninis/greek-tv-resources](https://github.com/tninis/greek-tv-resources) and are the broadcasters' trademarks.
+- Live-channel tiles (`assets/logos/`, built by `scripts/make-logos.js`) are the channels' logos on a square background. The logos are the broadcasters' trademarks. Sources:
+  - Wikimedia Commons, marked public domain (text logos) and trademarked: "ERT1 logo 2020.svg", "ERT 2 Spor Logo 2025.svg", "ERT3 logo 2020.svg", "ERT NEWS 2025.svg", "ERT World Logo 2020.svg", "ANT1 logo.svg", "Alpha TV logo.svg", "Star Channel Greece logo.svg", "Skai TV logo.svg", "Makedonia TV 2023.svg", "Action 24 new logo.jpg".
+  - Wikimedia Commons, CC BY-SA 4.0: ["Mega News.png"](https://commons.wikimedia.org/wiki/File:Mega_News.png) and ["OpenLogo.svg"](https://commons.wikimedia.org/wiki/File:OpenLogo.svg). The tiles `mega-news.png` and `open.png` are derived from them and are also CC BY-SA 4.0.
+  - Βουλή TV: the Hellenic Parliament's own logo (hellenicparliament.gr).
 - IMDb ids in `data/imdb-map.json` come from Wikidata (CC0), IMDb and Cinemeta.

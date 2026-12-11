@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-const { addonBuilder, serveHTTP } = require('stremio-addon-sdk')
+const path = require('path')
+const express = require('express')
+const { addonBuilder, getRouter } = require('stremio-addon-sdk')
+const base = require('./lib/base')
 const imdb = require('./lib/imdb')
 const { withQuality } = require('./lib/quality')
 const availability = require('./lib/availability')
@@ -104,8 +107,16 @@ builder.defineStreamHandler(async ({ type, id }) => {
   return { streams: await withQuality(streams, `Greekio · ${c.name}`), cacheMaxAge: 3600 }
 })
 
+// The add-on routes plus /assets (our own logo tiles). base.middleware records each
+// request's public address so metas can link to /assets absolutely.
+const app = express()
+app.use(base.middleware)
+app.use('/assets', express.static(path.join(__dirname, '..', 'assets'), { maxAge: '7d' }))
+app.use(getRouter(builder.getInterface()))
+app.get('/', (_, res) => res.redirect('/manifest.json'))
+
 const port = Number(process.env.PORT || 7000)
-serveHTTP(builder.getInterface(), { port })
+app.listen(port, () => console.log(`Greekio: http://127.0.0.1:${port}/manifest.json`))
 
 // Warm the series cache so the first Board load is fast, then start the availability
 // index (background; AVAILABILITY=off to disable).

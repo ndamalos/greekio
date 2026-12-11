@@ -1,22 +1,28 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Helpers for channels whose live feed is a fixed, public HLS URL.
 
-const LOGOS = 'https://raw.githubusercontent.com/tninis/greek-tv-resources/main/Images/'
+const { baseUrl } = require('./base')
 
-// feeds: [{ id, name, logo, url }]  (id is the part after "<key>:", logo a file in LOGOS or a full URL)
+// Square logo tiles made for Stremio's square live posters (assets/logos/, built by
+// scripts/make-logos.js from the Wikimedia Commons / broadcaster logos listed there).
+const LOGOS = '/assets/logos/'
+
+// feeds: [{ id, name, logo, url }]  (id is the part after "<key>:", logo a file in assets/logos/ or a full URL)
 function liveChannel (key, feeds) {
   const items = feeds.map(f => ({
     ...f,
     fullId: `${key}:${f.id}`,
-    logoUrl: /^https?:/.test(f.logo) ? f.logo : LOGOS + f.logo
+    logoPath: /^https?:/.test(f.logo) ? f.logo : LOGOS + f.logo
   }))
+  // Absolute logo URL for this request (our own tiles are served from /assets).
+  const logoOf = f => /^https?:/.test(f.logoPath) ? f.logoPath : baseUrl() + f.logoPath
   const metaOf = f => ({
     id: f.fullId,
     type: 'tv',
     name: f.name,
-    poster: f.logoUrl,
+    poster: logoOf(f),
     posterShape: 'square',
-    logo: f.logoUrl,
+    logo: logoOf(f),
     description: `${f.name} ζωντανά`,
     language: 'ell',
     country: 'GR'
