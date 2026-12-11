@@ -185,19 +185,19 @@ async function getStreams (id) {
   if (ls) return ls
   const [, cat, slug, when] = id.split(':')
   if (!when) return []
-  return cached('skai:stream:' + id, 60 * 60 * 1000, async () => {
+  return cached('skai:stream:' + id, 12 * 60 * 60 * 1000, async () => {
     const page = await text(`/tv/episode/${cat}/${slug}/${when}`)
     if (!page) return []
     const data = extractJson(page, 'var data = {"episode"')
     const ep = data && data.episodemain
     const url = ep && sourceUrl(ep.media_item_file, ep.media_type_id)
     if (!url) return []
-    // Before an episode is uploaded the page plays its trailer / sneak preview.
-    const preview = /trailers\/|SNEAK_PREVIEW|TRAILER/i.test(ep.media_item_file)
+    // Before an episode is uploaded the page plays its trailer / sneak preview: not the episode.
+    if (/trailers\/|SNEAK_PREVIEW|TRAILER/i.test(ep.media_item_file)) return []
     return [{
       url,
       name: 'Skai',
-      description: `${tidy(ep.title)}${preview ? ' (μόνο προεπισκόπηση)' : ''}\nHLS`,
+      description: `${tidy(ep.title)}\nHLS`,
       behaviorHints: { notWebReady: true, bingeGroup: 'skai-hls' }
     }]
   })

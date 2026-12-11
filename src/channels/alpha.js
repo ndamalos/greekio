@@ -172,7 +172,7 @@ async function getStreams (id) {
   if (ls) return ls
   const path = videoPath(id)
   if (!path) return []
-  return cached('alpha:stream:' + id, 60 * 60 * 1000, async () => {
+  return cached('alpha:stream:' + id, 12 * 60 * 60 * 1000, async () => {
     const $ = await html(path)
     if (!$) return []
     const $p = $('[data-video-url]').first()

@@ -113,7 +113,7 @@ async function getStreams (id) {
   if (ls) return ls
   const cid = id.split(':')[3]
   if (!/^\d+$/.test(cid || '')) return []
-  return cached('open:stream:' + id, 60 * 60 * 1000, async () => {
+  return cached('open:stream:' + id, 12 * 60 * 60 * 1000, async () => {
     const res = await fetch(`${BASE}/templates/data/player?cid=${cid}`, { headers: { 'User-Agent': UA } })
     if (!res.ok) return []
     const d = JSON.parse(await res.text())

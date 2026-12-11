@@ -28,7 +28,7 @@ const slugOf = (href) => {
 }
 
 async function playerData (cid) {
-  return cached('ant1:player:' + cid, 60 * 60 * 1000, async () => {
+  return cached('ant1:player:' + cid, 12 * 60 * 60 * 1000, async () => {
     const res = await fetch(`${BASE}/templates/data/PlayerDataGraphQL_v2?cid=${encodeURIComponent(cid)}`, { headers: { 'User-Agent': UA } })
     if (!res.ok) throw new Error(`${res.status} for player data ${cid}`)
     return res.json()

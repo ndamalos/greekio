@@ -44,7 +44,7 @@ Channels so far:
 
 - Series row = cards on `/tv/shows/seires`, `/tv/shows/psuchagogia` and `/tv/shows/ntokimanter`. A show's season cards are merged into one series, one Stremio season per site season.
 - Episodes come from each season page's `var data = {...}` (first 12) and `/tv/ajaxshowsepisode/<showId>/<page>` (the rest, capped at 30 pages; set `SKAI_MAX_EPISODE_PAGES`). skai.gr answers 429 to bursts, so the module makes at most 2 requests at a time and backs off.
-- Each episode plays Skai's HLS from `videostream.skai.gr`, built the same way as the site's own player. An episode not uploaded yet plays its sneak preview, and the stream says so.
+- Each episode plays Skai's HLS from `videostream.skai.gr`, built the same way as the site's own player. An episode not uploaded yet (the page only has its sneak preview) gets no stream, so it is hidden.
 - Movies: Skai has no film catalogue online, so none.
 
 ### Open notes

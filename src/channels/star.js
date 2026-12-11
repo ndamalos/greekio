@@ -133,7 +133,7 @@ async function getStreams (id) {
   if (ls) return ls
   const parts = id.split(':')
   if (parts.length < 4) return []
-  return cached('star:stream:' + id, 60 * 60 * 1000, async () => {
+  return cached('star:stream:' + id, 12 * 60 * 60 * 1000, async () => {
     const $ = await html(`/tv/${parts[1]}/${parts[2]}/${parts[3]}`)
     if (!$) return []
     const key = $('[data-video]').first().attr('data-video')
