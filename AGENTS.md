@@ -28,6 +28,7 @@ src/channels/<key>.js   one module per channel
 src/lib/http.js         cached(), getHtml() (cheerio), normalise(), UA
 src/lib/live.js         liveChannel()/liveOnly() helpers, logos; one direct stream per live feed
 src/lib/availability.js background index of what plays (data/availability.json)
+src/lib/quality.js      "1080p" + "Auto" stream choices for on-demand HLS
 src/lib/imdb.js         IMDb map (data/imdb-map.json), one entry per show
 data/imdb-map.json      committed: IMDb matches and manual overrides
 data/availability.json  runtime only, gitignored
@@ -67,6 +68,7 @@ Only ERTFLIX has movies. Details per channel are in the comments at the top of e
 
 - **IMDb map** (lib/imdb.js): a show with an IMDb match is served under its `tt` id, so Stremio shows one entry (Cinemeta's) with our streams on it. `npm run map-imdb` fills `data/imdb-map.json`; `overrides` in that file always win (`null` = never match). Commit the map after running it.
 - **Availability** (lib/availability.js): runs in the background, a few requests at a time, and hides unplayable episodes, shows that have nothing playable, and live feeds that don't answer. Every episode is rechecked daily, the newest few hourly, live every 15 minutes. A channel module needs no filter of its own.
+- **Quality choices** (lib/quality.js): for episodes and movies (our ids and tt ids) an HLS master with two or more video variants becomes two streams, "Greekio · <channel> · 1080p" (the 1080p variant playlist, or the highest if there is no 1080p) and "Greekio · <channel> · Auto" (the master). Skipped when the variant's audio is a separate playlist. MP4 and single-variant HLS stay one stream; live stays one stream. Channel modules return just the master.
 - **Live streams** (lib/live.js): one direct link to the broadcaster's playlist, no `notWebReady` (it routes through Stremio's streaming server, which rejects live HLS). Feeds with audio as a separate HLS rendition (ERT, Βουλή, ANT1, MAK) play with sound in Stremio and Nuvio on Android TV, phone and desktop (tested Dec 2026), so there is no ffmpeg remux.
 
 ## Run and test

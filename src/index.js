@@ -1,5 +1,6 @@
 const { addonBuilder, serveHTTP } = require('stremio-addon-sdk')
 const imdb = require('./lib/imdb')
+const { withQuality } = require('./lib/quality')
 const availability = require('./lib/availability')
 const { channels, channelFor, liveItems } = require('./channels')
 const pkg = require('../package.json')
@@ -62,8 +63,9 @@ async function imdbStreams (id) {
     try {
       const eps = imdb.ourEpisodes((await c.getMeta(ourId)) || {})
       if (!eps[index] || !imdb.countsClose(eps.length, total)) return []
-      const streams = await c.getStreams(eps[index].id)
-      return streams.map(st => ({ ...st, name: `Greekio · ${c.name}`, description: [eps[index].title, st.description].filter(Boolean).join('\n') }))
+      const streams = (await c.getStreams(eps[index].id))
+        .map(st => ({ ...st, description: [eps[index].title, st.description].filter(Boolean).join('\n') }))
+      return withQuality(streams, `Greekio · ${c.name}`)
     } catch (err) {
       console.error(`imdb stream ${id} via ${ourId}:`, err.message)
       return []
@@ -96,7 +98,9 @@ builder.defineStreamHandler(async ({ type, id }) => {
   if (/^tt\d+/.test(id)) return { streams: await imdbStreams(id), cacheMaxAge: 3600 }
   const c = channelFor(id)
   const streams = c ? await c.getStreams(id) : []
-  return { streams, cacheMaxAge: type === 'tv' ? 60 : 3600 }
+  // Episodes and movies: "1080p" and "Auto" choices for HLS. Live stays a single stream.
+  if (type === 'tv' || !c) return { streams, cacheMaxAge: 60 }
+  return { streams: await withQuality(streams, `Greekio · ${c.name}`), cacheMaxAge: 3600 }
 })
 
 const port = Number(process.env.PORT || 7000)

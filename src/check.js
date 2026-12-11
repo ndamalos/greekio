@@ -2,10 +2,17 @@
 const { channels, liveItems } = require('./channels')
 const { UA } = require('./lib/http')
 const availability = require('./lib/availability')
+const { variantFor } = require('./lib/quality')
 
 // Follows an HLS playlist down to one media segment. Returns 'OK ...' or the problem.
 async function probeHls (url) {
   try {
+    // A plain file (MP4): only its first KB, not the whole video.
+    if (!/\.m3u8(\?|$)/i.test(url)) {
+      const r = await fetch(url, { headers: { 'User-Agent': UA, Range: 'bytes=0-1023' }, signal: AbortSignal.timeout(15000) })
+      await r.body?.cancel()
+      return r.status === 200 || r.status === 206 ? `OK (file, ${r.headers.get('content-type')})` : `HTTP ${r.status}`
+    }
     let u = url
     for (let hop = 0; hop < 3; hop++) {
       const r = await fetch(u, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30000) })
@@ -48,6 +55,9 @@ async function probeHls (url) {
     const last = meta.videos[meta.videos.length - 1]
     const [s] = await c.getStreams(last.id)
     console.log('latest:', last.title, '→', s ? `${await probeHls(s.url)} ${s.url}` : 'no stream')
+    // The fixed-quality choice ("1080p") offered next to Auto, when the master has one.
+    const v = s && /\.m3u8/i.test(s.url) ? await variantFor(s) : null
+    console.log('fixed quality:', v ? `${v.height}p → ${await probeHls(v.url)} ${v.url}` : 'none (single variant or MP4: Auto only)')
     console.log('search series "νησι":', (await c.searchSeries('νησι')).map(x => x.name))
     console.log('search movies "χριστουγ":', (await c.searchMovies('χριστουγ')).map(x => x.name))
   }
