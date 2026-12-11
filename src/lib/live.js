@@ -25,7 +25,10 @@ function liveChannel (key, feeds) {
     liveStreams: (id) => {
       const f = items.find(i => i.fullId === id)
       if (!f) return null
-      return [{ url: f.url, name: f.name, description: 'Ζωντανά · HLS', behaviorHints: { notWebReady: true } }]
+      // No notWebReady: that flag routes the stream through Stremio's streaming server,
+      // which rejects live HLS ("Live media is not supported"). Live feeds go straight
+      // to the player. Some (ERT, Vouli, ANT1) carry audio as a separate HLS rendition.
+      return [{ url: f.url, name: f.name, description: 'Ζωντανά · HLS' }]
     }
   }
 }
