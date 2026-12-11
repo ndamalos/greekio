@@ -78,7 +78,7 @@ npm run check             # live feeds and a sample stream per channel
 npm run map-imdb          # refresh data/imdb-map.json
 ```
 
-Needs Node 18+. Env vars: `PORT`, `AVAILABILITY=off` (turns the availability index off), `AVAILABILITY_CONCURRENCY`, and per-channel page caps such as `SKAI_MAX_EPISODE_PAGES`, `ALPHA_MAX_EPISODE_PAGES`, `OPEN_MAX_EPISODE_PAGES`, `MEGA_MAX_EPISODE_PAGES`.
+Needs Node 18+. Env vars: `PORT`, `AVAILABILITY=off` (turns the availability index off), `AVAILABILITY_CONCURRENCY`, and per-channel page caps such as `SKAI_MAX_EPISODE_PAGES`, `ALPHA_MAX_EPISODE_PAGES`, `OPEN_MAX_EPISODE_PAGES`, `ANT1_MAX_EPISODE_PAGES`, `MEGA_MAX_EPISODE_PAGES`. All are listed in `.env.example`; add any new one there too.
 
 To test a stream, fetch the playlist down to one segment (that's what check.js does) or play it. Stremio web can't reach a local add-on (Private Network Access), so test in the Stremio desktop or Android app, or through a tunnel.
 

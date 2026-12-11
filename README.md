@@ -1,18 +1,48 @@
 # Greekio
 
-Greekio is a Stremio add-on (works in Nuvio too) for Greek TV channels. It runs on its own: it reads the channels' public websites directly, so there is no separate backend to call. Channels are added one module at a time.
+Greekio is a [Stremio](https://www.stremio.com/) add-on (it works in Nuvio too) for Greek TV: live channels and the free on-demand episodes that Greek broadcasters publish on their own websites. It was made for people whose TV isn't smart but who have an Android TV box, so they can watch Greek channels without each channel's app.
 
-Channels so far:
+- **Live** row: Greek channels live, playing inside Stremio/Nuvio.
+- **Σειρές** row: series and shows from every channel, with name and poster, searchable. Each one lists its episodes and plays the channel's own stream (up to 1080p), with Greek subtitles where the site has them.
+- **Ταινίες**: films, found through search only.
+- **One entry per show:** shows that also exist on IMDb appear once, under the IMDb (Cinemeta) entry, with Greekio's streams on it, so they merge with your other catalog add-ons.
+- **Only what plays:** shows, episodes and live channels without a working stream are hidden.
+
+It runs on its own: it reads the channels' public websites directly, with no other backend. Channels are added one module at a time.
+
+## Channels
+
 - **Live:** ΕΡΤ1, ΕΡΤ2, ΕΡΤ3, ΕΡΤ News, ΕΡΤ World, MEGA News, ANT1, Alpha, Star, Skai, Open, MAK TV, Action24, Βουλή TV
-- **Series:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr), Star (star.gr), Skai (skai.gr), Open (tvopen.gr), ERTFLIX (ERT's on-demand: series, shows, documentaries, kids)
+- **Series and shows:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr), Star (star.gr), Skai (skai.gr), Open (tvopen.gr), ERTFLIX (ERT's on-demand: series, shows, documentaries, kids)
 - **Movies (search):** ERTFLIX
 
-## What you get
+Most streams are geo-restricted to Greece.
 
-- **Live** row: every channel's live feed, played inside Stremio/Nuvio (official public HLS from each broadcaster's CDN). Most are geo-blocked outside Greece.
-- **Σειρές** row: series from every channel, merged, with name and poster. Searchable.
-- **Ταινίες**: search only, never on the Board.
-- Each series opens with all its episodes; each episode plays the channel's own HLS stream (up to 1080p) with Greek subtitles when the site has them.
+## Install and run
+
+Needs [Node.js](https://nodejs.org/) 18 or newer.
+
+```
+npm install
+npm start
+```
+
+Then add `http://127.0.0.1:7000/manifest.json` in Stremio or Nuvio (Add-ons → paste the URL). Settings are environment variables, all optional; see [.env.example](.env.example).
+
+**From a TV or phone:** Stremio installs add-ons only from `https://` addresses or from `127.0.0.1`, so other devices need an HTTPS address for the computer running Greekio. The quickest is a temporary Cloudflare tunnel:
+
+```
+cloudflared tunnel --url http://localhost:7000
+```
+
+It prints a random `https://….trycloudflare.com` address; install `<that address>/manifest.json` on the TV. The address changes every time the tunnel restarts. (Nuvio may also accept the computer's plain LAN address, e.g. `http://192.168.1.10:7000/manifest.json`.)
+
+### Tools
+
+- `npm run check`: calls every channel's live website, tests every live stream down to a video segment, and prints each channel's series row, a sample episode stream, searches, and the availability index's status.
+- `npm run map-imdb`: refreshes `data/imdb-map.json` (see "One entry per show" below).
+
+## How it works
 
 ### MEGA notes
 
@@ -80,17 +110,6 @@ The server keeps an availability index (`src/lib/availability.js`, saved to `dat
 
 Some live feeds (ERT1/2/3, ERT News, ERT World, Βουλή, ANT1, MAK TV) send audio as a separate HLS track. Stremio and Nuvio play those with sound on Android TV, phones and desktop, so every live channel is a single direct link to the broadcaster's own playlist, without `notWebReady` (that flag sends the stream through Stremio's streaming server, which rejects live HLS).
 
-## Run it
-
-```
-npm install
-npm start
-```
-
-Then install `http://127.0.0.1:7000/manifest.json` in Stremio or Nuvio.
-
-`npm run check` calls every channel against its live website and tests every live stream down to a video segment, then prints the series row, one show's episodes, a stream, and a series and movie search.
-
 Long-running MEGA shows (news) are capped at 20 pages of 25 episodes; set `MEGA_MAX_EPISODE_PAGES` to change it.
 
 ## Layout
@@ -123,3 +142,11 @@ src/check.js           live check
    A live-only channel is three lines: `module.exports = liveOnly('<key>', '<Name>', [{ id: 'live', name, logo, url }])` (see `src/channels/ant1.js`). Add its key to `ORDER` in `src/channels/index.js` to place it in the Live row.
 3. Use `cached`, `getHtml` and `normalise` from `src/lib/http.js`.
 4. Run `npm run check`.
+
+## Disclaimer
+
+Greekio hosts no video and stores no media. It only links to streams and pages that the broadcasters themselves make publicly available on their own websites and CDNs, the same ones their web players use. All programmes, names, logos and other content belong to their respective owners. Many streams are geo-restricted to Greece, and availability depends entirely on the broadcasters. Greekio is an independent project and is not affiliated with, endorsed by or connected to ERT, MEGA, ANT1, Alpha, Star, Skai, Open, MAK TV, Action24, the Hellenic Parliament (Βουλή TV) or any other broadcaster.
+
+## License
+
+License: TBD.
