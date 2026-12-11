@@ -4,7 +4,8 @@ A Stremio add-on (works in Nuvio too) for Greek TV channels. It runs on its own:
 
 Channels so far:
 - **Live:** ΕΡΤ1, ΕΡΤ2, ΕΡΤ3, ΕΡΤ News, ΕΡΤ World, MEGA News, ANT1, Alpha, Star, Skai, Open, MAK TV, Action24, Βουλή TV
-- **Series:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr), Star (star.gr), Skai (skai.gr), Open (tvopen.gr)
+- **Series:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr), Star (star.gr), Skai (skai.gr), Open (tvopen.gr), ERTFLIX (ERT's on-demand: series, shows, documentaries, kids)
+- **Movies (search):** ERTFLIX
 
 ## What you get
 
@@ -53,6 +54,14 @@ Channels so far:
 - Each episode offers Open's HLS and the same file as MP4, from `/templates/data/player?cid=`. Removed videos are skipped.
 - Movies: `tvopen.gr/movies` is a schedule of films, not videos, so none.
 
+### ERTFLIX notes
+
+- ERT's live feeds stay in `ert.js`; `ertflix.js` adds ERT's on-demand catalogue under its own id prefix (`ertflix:`).
+- ertflix.gr runs on Nagra OpenTV (`api.ertflix.opentv.com`). Like the website, the module first gets a guest token (`POST /ias/v2/anonymoustoken`, header `tenantId: nagra`), cached and renewed on 401.
+- Series row = the guest pages' rails for series, shows, documentaries and kids (`/contentdelivery/v1/templateviews/<page>/rails/<rail>`). Seasons from `/metadata/delivery/ERT/vod/series`, episodes from `/metadata/delivery/v2/ERT/vod/editorials`.
+- Movies: the "Όλες οι Ταινίες" rail, found by search.
+- Only DRM-free videos (`/bpk-vod/vod-nodrm/`) are offered, as HLS. Videos that need Nagra DRM are left out.
+
 ## Run it
 
 ```
@@ -72,6 +81,7 @@ Long-running MEGA shows (news) are capped at 20 pages of 25 episodes; set `MEGA_
 src/index.js           manifest + handlers, built from every channel
 src/channels/index.js  loads every module in src/channels/
 src/channels/megatv.js MEGA (series + live)
+src/channels/ertflix.js ERT on-demand (series + movies; ERT live is in ert.js)
 src/channels/*.js      other channels (alpha, ant1, star, skai, open: series too; ert, mak, action24, vouli: live)
 src/lib/live.js        helper for channels with a fixed live HLS URL
 src/lib/http.js        shared fetch / cache / text helpers
