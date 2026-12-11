@@ -4,7 +4,7 @@ A Stremio add-on (works in Nuvio too) for Greek TV channels. It runs on its own:
 
 Channels so far:
 - **Live:** ΕΡΤ1, ΕΡΤ2, ΕΡΤ3, ΕΡΤ News, ΕΡΤ World, MEGA News, ANT1, Alpha, Star, Skai, Open, MAK TV, Action24, Βουλή TV
-- **Series:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr), Star (star.gr)
+- **Series:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr), Star (star.gr), Skai (skai.gr)
 
 ## What you get
 
@@ -39,6 +39,13 @@ Channels so far:
 - Each episode plays Star's HLS (up to 1080p): the page's `data-video` key, resolved through `deliver2.siliconweb.com/kwik/star.m3u8`.
 - Movies: star.gr has only trailers of its films, so none.
 
+### Skai notes
+
+- Series row = cards on `/tv/shows/seires`, `/tv/shows/psuchagogia` and `/tv/shows/ntokimanter`. A show's season cards are merged into one series, one Stremio season per site season.
+- Episodes come from each season page's `var data = {...}` (first 12) and `/tv/ajaxshowsepisode/<showId>/<page>` (the rest, capped at 30 pages; set `SKAI_MAX_EPISODE_PAGES`). skai.gr answers 429 to bursts, so the module makes at most 2 requests at a time and backs off.
+- Each episode plays Skai's HLS from `videostream.skai.gr`, built the same way as the site's own player. An episode not uploaded yet plays its sneak preview, and the stream says so.
+- Movies: Skai has no film catalogue online, so none.
+
 ## Run it
 
 ```
@@ -58,7 +65,7 @@ Long-running MEGA shows (news) are capped at 20 pages of 25 episodes; set `MEGA_
 src/index.js           manifest + handlers, built from every channel
 src/channels/index.js  loads every module in src/channels/
 src/channels/megatv.js MEGA (series + live)
-src/channels/*.js      other channels (alpha, ant1, star: series too; ert, skai, open, mak, action24, vouli: live)
+src/channels/*.js      other channels (alpha, ant1, star, skai: series too; ert, open, mak, action24, vouli: live)
 src/lib/live.js        helper for channels with a fixed live HLS URL
 src/lib/http.js        shared fetch / cache / text helpers
 src/check.js           live check
