@@ -4,7 +4,7 @@ A Stremio add-on (works in Nuvio too) for Greek TV channels. It runs on its own:
 
 Channels so far:
 - **Live:** ΕΡΤ1, ΕΡΤ2, ΕΡΤ3, ΕΡΤ News, ΕΡΤ World, MEGA News, ANT1, Alpha, Star, Skai, Open, Action24, Βουλή TV
-- **Series:** MEGA (megatv.com)
+- **Series:** MEGA (megatv.com), Alpha (alphatv.gr)
 
 ## What you get
 
@@ -18,6 +18,13 @@ Channels so far:
 - Series row = shows from `/tag/current-season/`, `/showtype/greekseries/`, `/tag/archive/?stID=10` and `/tag/megaclassics/`, de-duplicated.
 - Live: megatv.com plays MEGA live only through Vindral's low-latency WebSocket player. That player has no HLS/DASH URL Stremio can open (Vindral's HLS fallback returns 404 for MEGA, and the old msvdn.net MEGA HD link is gone). So MEGA main live is hidden for now. MEGA News plays in-app from MEGA's own CDN.
 - Movies: megatv.com's movie pages (`/tvmovies/<id>/`) are TV-schedule info pages with no video, and the site search does not index them, so MEGA returns no movies.
+
+### Alpha notes
+
+- Series row = every card on `/series/` (fiction) and `/shows/` (entertainment).
+- Episodes come from `/<series|show>/<slug>/episodes/` and its pages (18 per page, fetched 6 at a time, capped at 40 pages; set `ALPHA_MAX_EPISODE_PAGES`). Season and episode numbers come from the episode slug (`s3-epeisodio-152`).
+- Each episode plays Alpha's own MP4 (1080p) from `alphavod.alphatv.gr`.
+- Movies: only films Alpha has on demand (`/movies/?vod=true`), found by search. That list is empty right now.
 
 ## Run it
 
