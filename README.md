@@ -3,7 +3,7 @@
 A Stremio add-on (works in Nuvio too) for Greek TV channels. It runs on its own: it reads the channels' public websites directly, so there is no separate backend to call. Channels are added one module at a time.
 
 Channels so far:
-- **Live:** ΕΡΤ1, ΕΡΤ2, ΕΡΤ3, ΕΡΤ News, ΕΡΤ World, MEGA News, ANT1, Alpha, Star, Skai, Open, Action24, Βουλή TV
+- **Live:** ΕΡΤ1, ΕΡΤ2, ΕΡΤ3, ΕΡΤ News, ΕΡΤ World, MEGA News, ANT1, Alpha, Star, Skai, Open, MAK TV, Action24, Βουλή TV
 - **Series:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr)
 
 ## What you get
@@ -51,7 +51,7 @@ Long-running MEGA shows (news) are capped at 20 pages of 25 episodes; set `MEGA_
 src/index.js           manifest + handlers, built from every channel
 src/channels/index.js  loads every module in src/channels/
 src/channels/megatv.js MEGA (series + live)
-src/channels/*.js      live-only channels (ert, ant1, alpha, star, skai, open, action24, vouli)
+src/channels/*.js      other channels (alpha, ant1: series too; ert, star, skai, open, mak, action24, vouli: live)
 src/lib/live.js        helper for channels with a fixed live HLS URL
 src/lib/http.js        shared fetch / cache / text helpers
 src/check.js           live check

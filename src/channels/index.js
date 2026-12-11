@@ -4,7 +4,7 @@ const path = require('path')
 
 // Order of channels in the Live row (roughly the Greek channel numbering).
 // Channels not listed here come after, alphabetically.
-const ORDER = ['ert', 'megatv', 'ant1', 'alpha', 'star', 'skai', 'open', 'action24', 'vouli']
+const ORDER = ['ert', 'megatv', 'ant1', 'alpha', 'star', 'skai', 'open', 'mak', 'action24', 'vouli']
 const rank = (key) => { const i = ORDER.indexOf(key); return i === -1 ? ORDER.length : i }
 
 const channels = fs.readdirSync(__dirname)
