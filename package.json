@@ -2,6 +2,7 @@
   "name": "greekio",
   "version": "0.3.0",
   "description": "Greekio: Stremio / Nuvio add-on for Greek TV channels, live and on demand.",
+  "license": "AGPL-3.0-or-later",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Fills data/imdb-map.json: links every channel's series to an IMDb id.
 //   npm run map-imdb            map shows not in the map yet (and retry errors)
 //   npm run map-imdb -- --all   re-check every show

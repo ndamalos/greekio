@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // ERT live (official public HLS).
 const { liveOnly } = require('../lib/live')
 

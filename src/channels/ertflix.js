@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // ERTFLIX (ERT's on-demand service): series, shows, documentaries, kids and films.
 // ERT's live feeds stay in ert.js; this module only adds the on-demand catalogue.
 //

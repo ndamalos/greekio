@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Quality choices for on-demand HLS: "1080p" first, "Auto" (the adaptive master) second.
 //
 // Players on Android boxes often start an adaptive stream low and stay there. Offering

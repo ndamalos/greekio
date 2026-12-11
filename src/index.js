@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 const { addonBuilder, serveHTTP } = require('stremio-addon-sdk')
 const imdb = require('./lib/imdb')
 const { withQuality } = require('./lib/quality')

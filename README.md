@@ -154,4 +154,11 @@ Greekio hosts no video and stores no media. It only links to streams and pages t
 
 ## License
 
-License: TBD.
+Greekio is free software under the [GNU Affero General Public License v3.0 or later](LICENSE) (AGPL-3.0-or-later). You may use, change and share it. If you run a modified Greekio for other people (for example as a hosted add-on), you must offer them its source code under the same license.
+
+## Notice
+
+- The license covers Greekio's code only.
+- Channel names, logos, programmes, posters and streams belong to their respective owners and are not covered by it.
+- MEGA News logo: Wikimedia Commons, ["Mega News.png"](https://commons.wikimedia.org/wiki/File:Mega_News.png), CC BY-SA 4.0. Other live-tile logos are linked from [tninis/greek-tv-resources](https://github.com/tninis/greek-tv-resources) and are the broadcasters' trademarks.
+- IMDb ids in `data/imdb-map.json` come from Wikidata (CC0), IMDb and Cinemeta.

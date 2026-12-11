@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // ANT1 (antenna.gr): live HLS, shows and series with their episodes (MP4 from ANT1's VOD CDN).
 // The site's own endpoints: /templates/data/PlayerDataGraphQL_v2 (one video) and
 // /templates/data/WEBTVvideosPerCategory (a show's videos, 15 a page, cursor paging).

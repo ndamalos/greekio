@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Availability index: which episodes, shows and live channels can actually be played.
 // It runs in the background, a few requests at a time, and is saved to
 // data/availability.json (runtime data, not committed).

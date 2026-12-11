@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // MEGA (megatv.com). Reads the site's public HTML; its WordPress API is blocked (405).
 const { cached, getHtml, normalise } = require('../lib/http')
 const { liveChannel } = require('../lib/live')

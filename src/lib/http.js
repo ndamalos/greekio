@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Shared helpers for channel modules: fetch HTML, cache results, normalise text.
 const cheerio = require('cheerio')
 

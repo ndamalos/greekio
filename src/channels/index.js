@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Loads every channel module in this folder. A module is any other .js file here.
 const fs = require('fs')
 const path = require('path')

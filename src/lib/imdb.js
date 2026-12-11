@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Links our series to their IMDb ids, so Stremio shows one entry per show:
 // Cinemeta's (with its metadata and episode list) and our streams on it.
 //

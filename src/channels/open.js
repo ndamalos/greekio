@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Open (tvopen.gr): live HLS, shows and series with their episodes (HLS from Open's VOD CDN).
 // The site's own endpoints: /templates/data/showVideos (a show's videos, paged) and
 // /templates/data/player?cid= (one video's stream).

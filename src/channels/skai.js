@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Skai (skai.gr/tv): live HLS, series, shows and documentaries with their episodes (HLS from videostream.skai.gr).
 // Reads the site's public HTML: each show/episode page carries its data as `var data = {...}`.
 const cheerio = require('cheerio')

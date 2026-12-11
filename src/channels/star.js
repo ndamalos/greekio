@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Star (star.gr/tv): live HLS, series and entertainment shows with their episodes (HLS, up to 1080p).
 // Reads the site's public HTML. A show's episodes are on its page and its "tag_<n>" listings.
 const { cached, getHtml, normalise, UA } = require('../lib/http')

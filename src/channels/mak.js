@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // MAK TV (Makedonia TV, Antenna group) live: official public HLS on Antenna's CDN.
 // maktv.gr only describes its shows (reruns); it has no episodes to play, so MAK is live only.
 const { liveOnly } = require('../lib/live')

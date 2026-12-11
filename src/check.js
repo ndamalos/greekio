@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Quick live check of every channel against its website: npm run check
 const { channels, liveItems } = require('./channels')
 const { UA } = require('./lib/http')

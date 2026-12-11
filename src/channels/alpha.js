@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Alpha (alphatv.gr): live HLS, series and shows with their episodes (MP4 from Alpha's VOD CDN).
 // Reads the site's public HTML; its WordPress REST API is switched off.
 const { cached, getHtml, normalise } = require('../lib/http')
