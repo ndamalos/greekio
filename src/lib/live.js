@@ -42,14 +42,23 @@ function liveChannel (key, feeds) {
 // which rejects live HLS ("Live media is not supported"). Live feeds go straight to
 // the player. Feeds whose audio is a separate HLS rendition (ERT, Βουλή, ANT1, MAK)
 // play silent in Stremio, so those go through our ffmpeg remux (src/lib/remux.js).
+//
+// LIVE_COMPARE (on unless set to 0): for those feeds offer both the broadcaster's
+// own playlist and the remux, so players that handle separate audio (e.g. on
+// Android TV) can be compared with the remux.
+const LIVE_COMPARE = process.env.LIVE_COMPARE !== '0'
+
 async function streamsFor (f) {
   const direct = { url: f.url, name: f.name, description: 'Ζωντανά · HLS' }
-  if (!remux.ffmpegAvailable() || !(await remux.plan(f.url))) return [direct]
-  return [{
+  if (!(await remux.plan(f.url))) return [direct] // audio already in the video
+  const viaRemux = {
     url: `${PUBLIC_URL}/remux/${encodeURIComponent(f.fullId)}/index.m3u8`,
     name: f.name,
-    description: 'Ζωντανά · HLS (με ήχο)'
-  }]
+    description: 'Με ήχο μέσω ffmpeg (remux)'
+  }
+  const separate = { ...direct, description: 'Απευθείας (direct) · ο ήχος είναι ξεχωριστό κανάλι' }
+  if (!remux.ffmpegAvailable()) return [separate]
+  return LIVE_COMPARE ? [separate, viaRemux] : [viaRemux]
 }
 
 // Builds a live-only channel module.
