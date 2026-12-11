@@ -1,4 +1,6 @@
-const { addonBuilder, serveHTTP } = require('stremio-addon-sdk')
+const express = require('express')
+const { addonBuilder, getRouter } = require('stremio-addon-sdk')
+const remux = require('./lib/remux')
 const { channels, channelFor, liveItems } = require('./channels')
 const pkg = require('../package.json')
 
@@ -55,8 +57,15 @@ builder.defineStreamHandler(async ({ type, id }) => {
   return { streams, cacheMaxAge: type === 'tv' ? 60 : 3600 }
 })
 
+// One express app: the add-on routes plus /remux for live feeds with separate audio.
+const app = express()
+app.use(getRouter(builder.getInterface()))
+app.get('/remux/:id/:file', remux.handle)
+app.get('/', (_, res) => res.redirect('/manifest.json'))
+
 const port = Number(process.env.PORT || 7000)
-serveHTTP(builder.getInterface(), { port })
+app.listen(port, () => console.log(`Greek TV add-on: http://127.0.0.1:${port}/manifest.json · ffmpeg ${remux.ffmpegAvailable() ? 'found' : 'NOT found'}`))
+process.on('SIGINT', () => { remux.stopAll(); process.exit() })
 
 // Warm the series cache so the first Board load is fast.
 fromAll('listSeries').then(m => console.log(`series cache warmed: ${m.length} shows`))

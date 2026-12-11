@@ -62,6 +62,13 @@ Channels so far:
 - Movies: the "Όλες οι Ταινίες" rail, found by search.
 - Only DRM-free videos (`/bpk-vod/vod-nodrm/`) are offered, as HLS. Videos that need Nagra DRM are left out.
 
+### Live sound (ffmpeg)
+
+Some live feeds (ERT1/2/3, ERT News, ERT World, Βουλή, ANT1, MAK TV) send audio as a separate HLS track, and Stremio's player plays those without sound. For those the add-on serves `/remux/<id>/index.m3u8`: ffmpeg copies the video and the audio into one stream (`-c copy`, no re-encoding). It starts when someone opens the channel and stops after 90 s without requests. Feeds that already carry audio in the video (Skai, Open, Alpha, Star, Action24, MEGA News) go straight to the player.
+
+- The host needs **ffmpeg** (on `PATH`, or set `FFMPEG_PATH`). Without it those channels still play, but without sound.
+- Set `PUBLIC_URL` to the address other devices use to reach the add-on (for example `http://192.168.1.10:7000`). It defaults to `http://127.0.0.1:7000`, which only works on the same computer.
+
 ## Run it
 
 ```
