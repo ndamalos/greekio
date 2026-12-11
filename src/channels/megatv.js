@@ -14,22 +14,14 @@ const SERIES_PAGES = [
   '/tag/megaclassics/'
 ]
 
-// Live: the site plays MEGA live through Vindral's low-latency player (WebSocket),
-// which has no HLS/DASH URL a Stremio player can open. So the live item opens the
-// site's live page instead (externalUrl).
-const LIVE_PAGE = BASE + '/live/'
-const LOGO = BASE + '/wp-content/themes/megatv/common/imgs/favicon/android-icon-192x192.png'
-const LIVE_BG = BASE + '/wp-content/themes/whsk_megatv.com/common/imgs/mega_poster.jpg'
-
 const html = (path) => getHtml(path.startsWith('http') ? path : BASE + path)
 const imgOf = ($img) => $img && ($img.attr('data-src') || $img.attr('src') || '').trim() || undefined
 const rel = (href) => (href || '').replace(/^https?:\/\/www\.megatv\.com/, '')
 
 // --- IDs --------------------------------------------------------------------
-// Live:    megatv:live
+// Live:    megatv:meganews
 // Show:    megatv:<showId>:<slug>                            -> /ekpompes/<showId>/<slug>/
 // Episode: megatv:<showId>:<slug>:<type>:<postId>:<epSlug>   -> /<type>/<postId>/<epSlug>/
-const LIVE_ID = `${KEY}:live`
 const showIdFromPath = (p) => {
   const m = p.match(/^\/ekpompes\/(\d+)\/([^/]+)\/?$/)
   return m ? `${KEY}:${m[1]}:${m[2]}` : null
@@ -46,34 +38,14 @@ const episodePathFromVideoId = (id) => {
 }
 
 // --- live -------------------------------------------------------------------
+// MEGA main live is hidden for now: megatv.com plays it only through Vindral's
+// low-latency WebSocket player, which has no HLS/DASH URL Stremio can open
+// (Vindral's HLS fallback returns 404 for MEGA's channel).
 // MEGA News has a plain HLS feed on MEGA's own CDN (Mainstreaming, msvdn.net).
 const news = liveChannel(KEY, [
   { id: 'meganews', name: 'MEGA News', logo: 'mega.png', url: 'https://c98db5952cb54b358365984178fb898a.msvdn.net/live/S99841657/NU0xOarAMJ5X/playlist.m3u8' }
 ])
-
-function live () {
-  return [{
-    id: LIVE_ID,
-    type: 'tv',
-    name: 'MEGA',
-    poster: LOGO,
-    posterShape: 'square',
-    logo: LOGO,
-    background: LIVE_BG,
-    description: 'MEGA ζωντανά (ανοίγει το megatv.com: το MEGA δεν δίνει ζωντανό HLS)',
-    language: 'ell',
-    country: 'GR'
-  }, ...news.live()]
-}
-
-function liveStreams (id) {
-  if (id !== LIVE_ID) return news.liveStreams(id)
-  return [{
-    name: 'MEGA',
-    description: 'Ζωντανά στο megatv.com (ανοίγει στον browser)',
-    externalUrl: LIVE_PAGE
-  }]
-}
+const live = news.live
 
 // --- series list --------------------------------------------------------------
 async function showsOnPage (path) {
@@ -121,7 +93,6 @@ async function searchMovies () {
 
 // --- meta (show + episode list) ----------------------------------------------
 async function getMeta (id) {
-  if (id === LIVE_ID) return live()[0]
   const liveMeta = news.liveMeta(id)
   if (liveMeta) return liveMeta
   return cached('meta:' + id, 30 * 60 * 1000, async () => {
@@ -206,7 +177,7 @@ function dedupe (eps) {
 
 // --- streams --------------------------------------------------------------------
 async function getStreams (videoId) {
-  const ls = liveStreams(videoId)
+  const ls = news.liveStreams(videoId)
   if (ls) return ls
   const path = episodePathFromVideoId(videoId)
   if (!path) return []

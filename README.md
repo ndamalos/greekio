@@ -3,7 +3,7 @@
 A Stremio add-on (works in Nuvio too) for Greek TV channels. It runs on its own: it reads the channels' public websites directly, so there is no separate backend to call. Channels are added one module at a time.
 
 Channels so far:
-- **Live:** ΕΡΤ1, ΕΡΤ2, ΕΡΤ3, ΕΡΤ News, ΕΡΤ World, MEGA, MEGA News, ANT1, Alpha, Star, Skai, Open, Action24, Βουλή TV
+- **Live:** ΕΡΤ1, ΕΡΤ2, ΕΡΤ3, ΕΡΤ News, ΕΡΤ World, MEGA News, ANT1, Alpha, Star, Skai, Open, Action24, Βουλή TV
 - **Series:** MEGA (megatv.com)
 
 ## What you get
@@ -16,7 +16,7 @@ Channels so far:
 ### MEGA notes
 
 - Series row = shows from `/tag/current-season/`, `/showtype/greekseries/`, `/tag/archive/?stID=10` and `/tag/megaclassics/`, de-duplicated.
-- Live: megatv.com plays MEGA live only through Vindral's low-latency WebSocket player. That player has no HLS/DASH URL Stremio can open (Vindral's HLS fallback returns 404 for MEGA, and the old msvdn.net MEGA HD link is gone). For now the MEGA tile opens `https://www.megatv.com/live/` in the browser. MEGA News plays in-app from MEGA's own CDN.
+- Live: megatv.com plays MEGA live only through Vindral's low-latency WebSocket player. That player has no HLS/DASH URL Stremio can open (Vindral's HLS fallback returns 404 for MEGA, and the old msvdn.net MEGA HD link is gone). So MEGA main live is hidden for now. MEGA News plays in-app from MEGA's own CDN.
 - Movies: megatv.com's movie pages (`/tvmovies/<id>/`) are TV-schedule info pages with no video, and the site search does not index them, so MEGA returns no movies.
 
 ## Run it
