@@ -4,7 +4,7 @@ A Stremio add-on (works in Nuvio too) for Greek TV channels. It runs on its own:
 
 Channels so far:
 - **Live:** ΕΡΤ1, ΕΡΤ2, ΕΡΤ3, ΕΡΤ News, ΕΡΤ World, MEGA News, ANT1, Alpha, Star, Skai, Open, MAK TV, Action24, Βουλή TV
-- **Series:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr), Star (star.gr), Skai (skai.gr)
+- **Series:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr), Star (star.gr), Skai (skai.gr), Open (tvopen.gr)
 
 ## What you get
 
@@ -46,6 +46,13 @@ Channels so far:
 - Each episode plays Skai's HLS from `videostream.skai.gr`, built the same way as the site's own player. An episode not uploaded yet plays its sneak preview, and the stream says so.
 - Movies: Skai has no film catalogue online, so none.
 
+### Open notes
+
+- Series row = every show card on `tvopen.gr/shows` (entertainment, Greek and foreign series, news, sports).
+- Episodes = `/<show>/videos` (page 1) plus `/templates/data/showVideos?showid=<id>&p=2,3,..` until a page is empty (capped at 30; set `OPEN_MAX_EPISODE_PAGES`). Season and episode numbers come from the title (`Επεισόδιο 18, Κύκλος 02`).
+- Each episode offers Open's HLS and the same file as MP4, from `/templates/data/player?cid=`. Removed videos are skipped.
+- Movies: `tvopen.gr/movies` is a schedule of films, not videos, so none.
+
 ## Run it
 
 ```
@@ -65,7 +72,7 @@ Long-running MEGA shows (news) are capped at 20 pages of 25 episodes; set `MEGA_
 src/index.js           manifest + handlers, built from every channel
 src/channels/index.js  loads every module in src/channels/
 src/channels/megatv.js MEGA (series + live)
-src/channels/*.js      other channels (alpha, ant1, star, skai: series too; ert, open, mak, action24, vouli: live)
+src/channels/*.js      other channels (alpha, ant1, star, skai, open: series too; ert, mak, action24, vouli: live)
 src/lib/live.js        helper for channels with a fixed live HLS URL
 src/lib/http.js        shared fetch / cache / text helpers
 src/check.js           live check
