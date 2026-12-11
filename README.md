@@ -62,6 +62,20 @@ Channels so far:
 - Movies: the "Όλες οι Ταινίες" rail, found by search.
 - Only DRM-free videos (`/bpk-vod/vod-nodrm/`) are offered, as HLS. Videos that need Nagra DRM are left out.
 
+### One entry per show (IMDb matching)
+
+Many of our series also exist in Cinemeta (IMDb), e.g. MEGA's "Ευτυχισμένοι Μαζί" is IMDb's "Happy Together" (tt1117544). To avoid two entries, matched shows use the IMDb id:
+
+- The Σειρές row lists them under the tt id (with our Greek name and poster). Stremio opens Cinemeta's page for them.
+- The add-on answers stream requests for those tt ids (`tt…:season:episode`) with our stream for the same episode, named "GreekTV · <channel>". Episodes are matched by broadcast order (Cinemeta's seasons in order, specials skipped).
+- A show is matched only when Wikidata links it to an IMDb id, it is a Greek TV show, and Cinemeta's episode count is close to ours (within 2 or 10%). Everything else keeps our own id and works as before.
+
+`npm run map-imdb` fills `data/imdb-map.json` for all channels (`-- --all` re-checks everything, `-- megatv` only one channel) and lists the unmatched and mismatched shows. To fix one by hand, add it to `overrides` in that file: `"megatv:43352:to-nisi": "tt1708523"` forces a match, `null` forces none. Restart the server after changing the map.
+
+### Hiding what cannot be played
+
+The server keeps an availability index (`src/lib/availability.js`, saved to `data/availability.json`, not committed). In the background, two requests at a time, it asks each channel for every episode's stream and loads its first KB. Shows with no playable episode (or no episodes at all) drop out of the Σειρές row and search, episodes without a working stream drop out of the episode list, and live channels whose source is down drop out of the Live row. Unchecked items stay visible. Everything is re-checked daily, the newest episodes of each show hourly, live every 15 minutes. `AVAILABILITY=off` disables it; `npm run check` prints its status.
+
 ### Live sound (ffmpeg)
 
 Some live feeds (ERT1/2/3, ERT News, ERT World, Βουλή, ANT1, MAK TV) send audio as a separate HLS track, and Stremio's player plays those without sound. For those the add-on serves `/remux/<id>/index.m3u8`: ffmpeg copies the video and the audio into one stream (`-c copy`, no re-encoding). It starts when someone opens the channel and stops after 90 s without requests. Feeds that already carry audio in the video (Skai, Open, Alpha, Star, Action24, MEGA News) go straight to the player.
@@ -92,6 +106,10 @@ src/channels/ertflix.js ERT on-demand (series + movies; ERT live is in ert.js)
 src/channels/*.js      other channels (alpha, ant1, star, skai, open: series too; ert, mak, action24, vouli: live)
 src/lib/live.js        helper for channels with a fixed live HLS URL
 src/lib/http.js        shared fetch / cache / text helpers
+src/lib/remux.js       ffmpeg remux for live feeds with separate audio
+src/lib/imdb.js        IMDb matching (map lookups, Cinemeta, Wikidata)
+src/map-imdb.js        npm run map-imdb
+data/imdb-map.json     our series -> IMDb ids
 src/check.js           live check
 ```
 

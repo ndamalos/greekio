@@ -162,4 +162,7 @@ async function handle (req, res) {
   res.sendFile(full)
 }
 
-module.exports = { ffmpegAvailable, plan, register, handle, stopAll: () => [...sessions.keys()].forEach(stop) }
+// Master URL of a registered feed (lets the availability check probe the source).
+const masterUrl = (id) => feeds.get(id)
+
+module.exports = { ffmpegAvailable, plan, register, masterUrl, handle, stopAll: () => [...sessions.keys()].forEach(stop) }
