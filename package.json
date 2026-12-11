@@ -1,0 +1,15 @@
+{
+  "name": "greektv",
+  "version": "0.1.0",
+  "description": "Stremio / Nuvio add-on for Greek TV. First channel: MEGA (megatv.com).",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "check": "node src/check.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "stremio-addon-sdk": "^1.6.10"
+  }
+}

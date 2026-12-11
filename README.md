@@ -1,0 +1,60 @@
+# Greek TV add-on
+
+A Stremio add-on (works in Nuvio too) for Greek TV channels. It runs on its own: it reads the channels' public websites directly, so there is no separate backend to call. Channels are added one module at a time.
+
+Channels so far:
+- **Live:** ΕΡΤ1, ΕΡΤ2, ΕΡΤ3, ΕΡΤ News, ΕΡΤ World, MEGA, MEGA News, ANT1, Alpha, Star, Skai, Open, Action24, Βουλή TV
+- **Series:** MEGA (megatv.com)
+
+## What you get
+
+- **Live** row: every channel's live feed, played inside Stremio/Nuvio (official public HLS from each broadcaster's CDN). Most are geo-blocked outside Greece.
+- **Σειρές** row: series from every channel, merged, with name and poster. Searchable.
+- **Ταινίες**: search only, never on the Board.
+- Each series opens with all its episodes; each episode plays the channel's own HLS stream (up to 1080p) with Greek subtitles when the site has them.
+
+### MEGA notes
+
+- Series row = shows from `/tag/current-season/`, `/showtype/greekseries/`, `/tag/archive/?stID=10` and `/tag/megaclassics/`, de-duplicated.
+- Live: megatv.com plays MEGA live only through Vindral's low-latency WebSocket player. That player has no HLS/DASH URL Stremio can open (Vindral's HLS fallback returns 404 for MEGA, and the old msvdn.net MEGA HD link is gone). For now the MEGA tile opens `https://www.megatv.com/live/` in the browser. MEGA News plays in-app from MEGA's own CDN.
+- Movies: megatv.com's movie pages (`/tvmovies/<id>/`) are TV-schedule info pages with no video, and the site search does not index them, so MEGA returns no movies.
+
+## Run it
+
+```
+npm install
+npm start
+```
+
+Then install `http://127.0.0.1:7000/manifest.json` in Stremio or Nuvio.
+
+`npm run check` calls every channel against its live website and tests every live stream down to a video segment, then prints the series row, one show's episodes, a stream, and a series and movie search.
+
+Long-running MEGA shows (news) are capped at 20 pages of 25 episodes; set `MEGA_MAX_EPISODE_PAGES` to change it.
+
+## Layout
+
+```
+src/index.js           manifest + handlers, built from every channel
+src/channels/index.js  loads every module in src/channels/
+src/channels/megatv.js MEGA (series + live)
+src/channels/*.js      live-only channels (ert, ant1, alpha, star, skai, open, action24, vouli)
+src/lib/live.js        helper for channels with a fixed live HLS URL
+src/lib/http.js        shared fetch / cache / text helpers
+src/check.js           live check
+```
+
+## Adding a channel
+
+1. Create `src/channels/<key>.js`. It is picked up automatically.
+2. Export:
+   - `key`: short id, used as the prefix of every id (`<key>:...`)
+   - `name`: display name
+   - `live()` (optional): the channel's live item(s), one meta or an array, `{ id: '<key>:live', type: 'tv', name, poster, ... }`
+   - `listSeries()` (optional): series metas `{ id, type: 'series', name, poster }`
+   - `searchSeries(q)`, `searchMovies(q)` (optional): metas matching `q` (return `[]` if none)
+   - `getMeta(id)`: full meta (with `videos` for series)
+   - `getStreams(id)`: Stremio stream objects for a live, episode or movie id
+   A live-only channel is three lines: `module.exports = liveOnly('<key>', '<Name>', [{ id: 'live', name, logo, url }])` (see `src/channels/ant1.js`). Add its key to `ORDER` in `src/channels/index.js` to place it in the Live row.
+3. Use `cached`, `getHtml` and `normalise` from `src/lib/http.js`.
+4. Run `npm run check`.

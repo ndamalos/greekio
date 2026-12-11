@@ -1,0 +1,45 @@
+// Helpers for channels whose live feed is a fixed, public HLS URL.
+const LOGOS = 'https://raw.githubusercontent.com/tninis/greek-tv-resources/main/Images/'
+
+// feeds: [{ id, name, logo, url }]  (id is the part after "<key>:", logo a file in LOGOS or a full URL)
+function liveChannel (key, feeds) {
+  const items = feeds.map(f => ({
+    ...f,
+    fullId: `${key}:${f.id}`,
+    logoUrl: /^https?:/.test(f.logo) ? f.logo : LOGOS + f.logo
+  }))
+  const metaOf = f => ({
+    id: f.fullId,
+    type: 'tv',
+    name: f.name,
+    poster: f.logoUrl,
+    posterShape: 'square',
+    logo: f.logoUrl,
+    description: `${f.name} ζωντανά`,
+    language: 'ell',
+    country: 'GR'
+  })
+  return {
+    live: () => items.map(metaOf),
+    liveMeta: (id) => { const f = items.find(i => i.fullId === id); return f ? metaOf(f) : null },
+    liveStreams: (id) => {
+      const f = items.find(i => i.fullId === id)
+      if (!f) return null
+      return [{ url: f.url, name: f.name, description: 'Ζωντανά · HLS', behaviorHints: { notWebReady: true } }]
+    }
+  }
+}
+
+// Builds a live-only channel module.
+function liveOnly (key, name, feeds) {
+  const ch = liveChannel(key, feeds)
+  return {
+    key,
+    name,
+    live: ch.live,
+    getMeta: async (id) => ch.liveMeta(id),
+    getStreams: async (id) => ch.liveStreams(id) || []
+  }
+}
+
+module.exports = { LOGOS, liveChannel, liveOnly }

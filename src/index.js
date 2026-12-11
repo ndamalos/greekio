@@ -1,0 +1,58 @@
+const { addonBuilder, serveHTTP } = require('stremio-addon-sdk')
+const { channels, channelFor, liveItems } = require('./channels')
+const pkg = require('../package.json')
+
+// Calls fn on every channel that has it, skipping channels that fail.
+async function fromAll (fnName, ...args) {
+  const lists = await Promise.all(channels.map(async c => {
+    if (typeof c[fnName] !== 'function') return []
+    try { return (await c[fnName](...args)) || [] } catch (e) {
+      console.error(`${c.key}.${fnName}:`, e.message)
+      return []
+    }
+  }))
+  return lists.flat()
+}
+
+const manifest = {
+  id: 'com.ndamalos.greektv',
+  version: pkg.version,
+  name: 'Greek TV',
+  description: 'Ζωντανή τηλεόραση και σειρές από ελληνικά κανάλια. Κανάλια: ' + channels.map(c => c.name).join(', '),
+  resources: ['catalog', 'meta', 'stream'],
+  types: ['tv', 'series', 'movie'],
+  idPrefixes: channels.map(c => c.key + ':'),
+  catalogs: [
+    { type: 'tv', id: 'greektv-live', name: 'Live' },
+    { type: 'series', id: 'greektv-series', name: 'Σειρές', extra: [{ name: 'search', isRequired: false }] },
+    // Search only: not shown on the Board.
+    { type: 'movie', id: 'greektv-movies', name: 'Ταινίες', extra: [{ name: 'search', isRequired: true }] }
+  ],
+  behaviorHints: { configurable: false }
+}
+
+const builder = new addonBuilder(manifest)
+
+builder.defineCatalogHandler(async ({ id, extra }) => {
+  const search = extra && extra.search
+  let metas = []
+  if (id === 'greektv-live') metas = liveItems()
+  else if (id === 'greektv-series') metas = search ? await fromAll('searchSeries', search) : await fromAll('listSeries')
+  else if (id === 'greektv-movies' && search) metas = await fromAll('searchMovies', search)
+  return { metas, cacheMaxAge: 3600 }
+})
+
+builder.defineMetaHandler(async ({ id }) => {
+  const c = channelFor(id)
+  const meta = c ? await c.getMeta(id) : null
+  return { meta, cacheMaxAge: 1800 }
+})
+
+builder.defineStreamHandler(async ({ type, id }) => {
+  const c = channelFor(id)
+  const streams = c ? await c.getStreams(id) : []
+  return { streams, cacheMaxAge: type === 'tv' ? 60 : 3600 }
+})
+
+const port = Number(process.env.PORT || 7000)
+serveHTTP(builder.getInterface(), { port })
