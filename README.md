@@ -4,7 +4,7 @@ A Stremio add-on (works in Nuvio too) for Greek TV channels. It runs on its own:
 
 Channels so far:
 - **Live:** ΕΡΤ1, ΕΡΤ2, ΕΡΤ3, ΕΡΤ News, ΕΡΤ World, MEGA News, ANT1, Alpha, Star, Skai, Open, Action24, Βουλή TV
-- **Series:** MEGA (megatv.com), Alpha (alphatv.gr)
+- **Series:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr)
 
 ## What you get
 
@@ -25,6 +25,12 @@ Channels so far:
 - Episodes come from `/<series|show>/<slug>/episodes/` and its pages (18 per page, fetched 6 at a time, capped at 40 pages; set `ALPHA_MAX_EPISODE_PAGES`). Season and episode numbers come from the episode slug (`s3-epeisodio-152`).
 - Each episode plays Alpha's own MP4 (1080p) from `alphavod.alphatv.gr`.
 - Movies: only films Alpha has on demand (`/movies/?vod=true`), found by search. That list is empty right now.
+
+### ANT1 notes
+
+- Series row = every show card on `antenna.gr/shows`.
+- antenna.gr plays only each show's latest episodes for free (older ones link to ANT1+, which needs an account), so ANT1 shows list those free episodes. They come from the site's `/templates/data/WEBTVvideosPerCategory` (cursor paging) and play the MP4 (1080p) from `/templates/data/PlayerDataGraphQL_v2`.
+- Movies: ANT1's films are on ANT1+ only, so none.
 
 ## Run it
 
