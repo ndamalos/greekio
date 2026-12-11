@@ -23,10 +23,10 @@ const manifest = {
   types: ['tv', 'series', 'movie'],
   idPrefixes: channels.map(c => c.key + ':'),
   catalogs: [
-    { type: 'tv', id: 'greektv-live', name: 'Live' },
-    { type: 'series', id: 'greektv-series', name: 'Σειρές', extra: [{ name: 'search', isRequired: false }] },
+    { type: 'tv', id: 'gr-live', name: 'Live' },
+    { type: 'series', id: 'gr-series', name: 'Σειρές', extra: [{ name: 'search', isRequired: false }] },
     // Search only: not shown on the Board.
-    { type: 'movie', id: 'greektv-movies', name: 'Ταινίες', extra: [{ name: 'search', isRequired: true }] }
+    { type: 'movie', id: 'gr-movies', name: 'Ταινίες', extra: [{ name: 'search', isRequired: true }] }
   ],
   behaviorHints: { configurable: false }
 }
@@ -36,10 +36,11 @@ const builder = new addonBuilder(manifest)
 builder.defineCatalogHandler(async ({ id, extra }) => {
   const search = extra && extra.search
   let metas = []
-  if (id === 'greektv-live') metas = liveItems()
-  else if (id === 'greektv-series') metas = search ? await fromAll('searchSeries', search) : await fromAll('listSeries')
-  else if (id === 'greektv-movies' && search) metas = await fromAll('searchMovies', search)
-  return { metas, cacheMaxAge: 3600 }
+  if (id === 'gr-live') metas = liveItems()
+  else if (id === 'gr-series') metas = search ? await fromAll('searchSeries', search) : await fromAll('listSeries')
+  else if (id === 'gr-movies' && search) metas = await fromAll('searchMovies', search)
+  // Short cache: Stremio keeps catalog responses for this long, even across reinstalls.
+  return { metas, cacheMaxAge: id === 'gr-live' ? 300 : 1800 }
 })
 
 builder.defineMetaHandler(async ({ id }) => {
@@ -56,3 +57,6 @@ builder.defineStreamHandler(async ({ type, id }) => {
 
 const port = Number(process.env.PORT || 7000)
 serveHTTP(builder.getInterface(), { port })
+
+// Warm the series cache so the first Board load is fast.
+fromAll('listSeries').then(m => console.log(`series cache warmed: ${m.length} shows`))
