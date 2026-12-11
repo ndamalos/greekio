@@ -91,6 +91,17 @@ To test a stream, fetch the playlist down to one segment (that's what check.js d
 - Merge a channel into main once its streams have been checked to play.
 - Don't push or open pull requests unless asked.
 
-## Hosting direction
+## Hosting (under discussion)
 
-The plan is to run the add-on on Nikos's free Oracle Cloud VM so his PC can stay off. Video streams go straight from the broadcasters to the player; only live remux passes through the server. A tunnel is being set up for testing on a real TV box. Nuvio plugins can't make Live and Series rows, so this stays a Stremio add-on (Nuvio installs it the same way).
+Not settled. Nikos wants the add-on free for anyone and not dependent on a server he runs (an earlier idea was his Oracle Cloud VM; that is no longer the plan).
+
+Leading direction:
+- A nightly GitHub Actions job scrapes the channels and writes the add-on's responses as static files (manifest, catalogs, metas, streams) to Cloudflare Pages.
+- A small Cloudflare Worker answers search from a prebuilt title index.
+- No ffmpeg and no live remux on the server.
+
+Open questions:
+- Does the Android box play ERT/ANT1 live sound from the direct feeds? If yes, remux can go. Being tested now, with a tunnel to the PC.
+- Can GitHub runners reach the Greek-only sites (geo-blocking)?
+
+Video always streams straight from the broadcasters to the player. Nuvio plugins can't make Live and Series rows, so this stays a Stremio add-on (Nuvio installs it the same way). Update this section when hosting is decided.
