@@ -76,12 +76,9 @@ Many of our series also exist in Cinemeta (IMDb), e.g. MEGA's "Ευτυχισμ�
 
 The server keeps an availability index (`src/lib/availability.js`, saved to `data/availability.json`, not committed). In the background, two requests at a time, it asks each channel for every episode's stream and loads its first KB. Shows with no playable episode (or no episodes at all) drop out of the Σειρές row and search, episodes without a working stream drop out of the episode list, and live channels whose source is down drop out of the Live row. Unchecked items stay visible. Everything is re-checked daily, the newest episodes of each show hourly, live every 15 minutes. `AVAILABILITY=off` disables it; `npm run check` prints its status.
 
-### Live sound (ffmpeg)
+### Live sound
 
-Some live feeds (ERT1/2/3, ERT News, ERT World, Βουλή, ANT1, MAK TV) send audio as a separate HLS track, and Stremio's player plays those without sound. For those the add-on serves `/remux/<id>/index.m3u8`: ffmpeg copies the video and the audio into one stream (`-c copy`, no re-encoding). It starts when someone opens the channel and stops after 90 s without requests. Feeds that already carry audio in the video (Skai, Open, Alpha, Star, Action24, MEGA News) go straight to the player.
-
-- The host needs **ffmpeg** (on `PATH`, or set `FFMPEG_PATH`). Without it those channels still play, but without sound.
-- Set `PUBLIC_URL` to the address other devices use to reach the add-on (for example `http://192.168.1.10:7000`). It defaults to `http://127.0.0.1:7000`, which only works on the same computer.
+Some live feeds (ERT1/2/3, ERT News, ERT World, Βουλή, ANT1, MAK TV) send audio as a separate HLS track. Stremio and Nuvio play those with sound on Android TV, phones and desktop, so every live channel is a single direct link to the broadcaster's own playlist, without `notWebReady` (that flag sends the stream through Stremio's streaming server, which rejects live HLS).
 
 ## Run it
 
@@ -106,7 +103,6 @@ src/channels/ertflix.js ERT on-demand (series + movies; ERT live is in ert.js)
 src/channels/*.js      other channels (alpha, ant1, star, skai, open: series too; ert, mak, action24, vouli: live)
 src/lib/live.js        helper for channels with a fixed live HLS URL
 src/lib/http.js        shared fetch / cache / text helpers
-src/lib/remux.js       ffmpeg remux for live feeds with separate audio
 src/lib/imdb.js        IMDb matching (map lookups, Cinemeta, Wikidata)
 src/map-imdb.js        npm run map-imdb
 data/imdb-map.json     our series -> IMDb ids

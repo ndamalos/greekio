@@ -43,7 +43,9 @@ const episodePathFromVideoId = (id) => {
 // (Vindral's HLS fallback returns 404 for MEGA's channel).
 // MEGA News has a plain HLS feed on MEGA's own CDN (Mainstreaming, msvdn.net).
 const news = liveChannel(KEY, [
-  { id: 'meganews', name: 'MEGA News', logo: 'mega.png', url: 'https://c98db5952cb54b358365984178fb898a.msvdn.net/live/S99841657/NU0xOarAMJ5X/playlist.m3u8' }
+  // Logo: official MEGA News logo on Wikimedia Commons (File:Mega_News.png, CC BY-SA 4.0),
+  // white on transparent, which reads on Stremio's dark tiles.
+  { id: 'meganews', name: 'MEGA News', logo: 'https://upload.wikimedia.org/wikipedia/commons/0/06/Mega_News.png', url: 'https://c98db5952cb54b358365984178fb898a.msvdn.net/live/S99841657/NU0xOarAMJ5X/playlist.m3u8' }
 ])
 const live = news.live
 

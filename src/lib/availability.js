@@ -134,15 +134,14 @@ async function probe (url) {
   } catch { return false }
 }
 
-async function checkLive ({ channels, liveItems, remux }) {
+async function checkLive ({ channels, liveItems }) {
   for (const m of liveItems()) {
     const c = channels.find(ch => m.id.startsWith(ch.key + ':'))
     if (!c) continue
     let ok = false
     try {
       const [st] = await c.getStreams(m.id)
-      // Remuxed feeds: probe the broadcaster's playlist, not our local remux.
-      const url = st && (remux.masterUrl(m.id) || st.url)
+      const url = st && st.url
       ok = !!url && await probe(url)
     } catch {}
     state.live[m.id] = { ok, t: now(), name: m.name }

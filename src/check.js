@@ -8,7 +8,6 @@ async function probeHls (url) {
   try {
     let u = url
     for (let hop = 0; hop < 3; hop++) {
-      // 30 s: a remuxed feed's first playlist appears only after its first segment.
       const r = await fetch(u, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30000) })
       if (!r.ok) return `HTTP ${r.status}`
       const text = await r.text()

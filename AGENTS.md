@@ -26,8 +26,7 @@ src/map-imdb.js         npm run map-imdb: matches our shows to IMDb ids via Cine
 src/channels/index.js   loads every module in the folder; ORDER sets the order in rows
 src/channels/<key>.js   one module per channel
 src/lib/http.js         cached(), getHtml() (cheerio), normalise(), UA
-src/lib/live.js         liveChannel()/liveOnly() helpers, logos, LIVE_COMPARE
-src/lib/remux.js        ffmpeg remux for live feeds with separate audio
+src/lib/live.js         liveChannel()/liveOnly() helpers, logos; one direct stream per live feed
 src/lib/availability.js background index of what plays (data/availability.json)
 src/lib/imdb.js         IMDb map (data/imdb-map.json), one entry per show
 data/imdb-map.json      committed: IMDb matches and manual overrides
@@ -50,7 +49,7 @@ Ids are always prefixed `<key>:`. VOD HLS streams set `behaviorHints.notWebReady
 
 | Key | Live | On demand | Source |
 |---|---|---|---|
-| ert | ERT1, ERT2 Sport, ERT3, ERT News | (see ertflix) | ERT HLS, remuxed for sound |
+| ert | ERT1, ERT2 Sport, ERT3, ERT News | (see ertflix) | ERT HLS (audio is a separate track; players handle it) |
 | ertflix | | series, shows, docs, kids, films | ERTFLIX API with a guest token (POST ias/v2/anonymoustoken, tenant nagra); only `/vod-nodrm/` HLS |
 | megatv | MEGA | series, shows | megatv.com HLS with Greek subtitles (owned by the MEGA thread) |
 | ant1 | ANT1 | shows | antenna.gr: free `/watch/` episodes only, via PlayerDataGraphQL_v2 and WEBTVvideosPerCategory; MP4. Skip the numeric "ANT1 Trailers" category |
@@ -68,7 +67,7 @@ Only ERTFLIX has movies. Details per channel are in the comments at the top of e
 
 - **IMDb map** (lib/imdb.js): a show with an IMDb match is served under its `tt` id, so Stremio shows one entry (Cinemeta's) with our streams on it. `npm run map-imdb` fills `data/imdb-map.json`; `overrides` in that file always win (`null` = never match). Commit the map after running it.
 - **Availability** (lib/availability.js): runs in the background, a few requests at a time, and hides unplayable episodes, shows that have nothing playable, and live feeds that don't answer. Every episode is rechecked daily, the newest few hourly, live every 15 minutes. A channel module needs no filter of its own.
-- **Remux** (lib/remux.js): ERT, Vouli, ANT1 and MAK live feeds carry audio as a separate HLS rendition, which Stremio plays silently. The add-on copies video and audio into one stream with ffmpeg (no re-encoding). Needs ffmpeg on the host.
+- **Live streams** (lib/live.js): one direct link to the broadcaster's playlist, no `notWebReady` (it routes through Stremio's streaming server, which rejects live HLS). Feeds with audio as a separate HLS rendition (ERT, Βουλή, ANT1, MAK) play with sound in Stremio and Nuvio on Android TV, phone and desktop (tested Dec 2026), so there is no ffmpeg remux.
 
 ## Run and test
 
@@ -79,7 +78,7 @@ npm run check             # live feeds and a sample stream per channel
 npm run map-imdb          # refresh data/imdb-map.json
 ```
 
-Needs Node 18+ and ffmpeg (for live remux). Env vars: `PORT`, `PUBLIC_URL` (the address remuxed live links point to), `FFMPEG_PATH`, `REMUX_MAX_HEIGHT`, `LIVE_COMPARE` (offer direct and remuxed live side by side), `AVAILABILITY=off` (turns the availability index off), `AVAILABILITY_CONCURRENCY`, and per-channel page caps such as `SKAI_MAX_EPISODE_PAGES`, `ALPHA_MAX_EPISODE_PAGES`, `OPEN_MAX_EPISODE_PAGES`, `MEGA_MAX_EPISODE_PAGES`.
+Needs Node 18+. Env vars: `PORT`, `AVAILABILITY=off` (turns the availability index off), `AVAILABILITY_CONCURRENCY`, and per-channel page caps such as `SKAI_MAX_EPISODE_PAGES`, `ALPHA_MAX_EPISODE_PAGES`, `OPEN_MAX_EPISODE_PAGES`, `MEGA_MAX_EPISODE_PAGES`.
 
 To test a stream, fetch the playlist down to one segment (that's what check.js does) or play it. Stremio web can't reach a local add-on (Private Network Access), so test in the Stremio desktop or Android app, or through a tunnel.
 
@@ -98,10 +97,9 @@ Not settled. Nikos wants the add-on free for anyone and not dependent on a serve
 Leading direction:
 - A nightly GitHub Actions job scrapes the channels and writes the add-on's responses as static files (manifest, catalogs, metas, streams) to Cloudflare Pages.
 - A small Cloudflare Worker answers search from a prebuilt title index.
-- No ffmpeg and no live remux on the server.
+- No ffmpeg: direct live feeds play with sound (tested on Android TV, phone and PC).
 
 Open questions:
-- Does the Android box play ERT/ANT1 live sound from the direct feeds? If yes, remux can go. Being tested now, with a tunnel to the PC.
 - Can GitHub runners reach the Greek-only sites (geo-blocking)?
 
 Video always streams straight from the broadcasters to the player. Nuvio plugins can't make Live and Series rows, so this stays a Stremio add-on (Nuvio installs it the same way). Update this section when hosting is decided.
