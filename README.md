@@ -71,6 +71,8 @@ It prints a random `https://….trycloudflare.com` address; install `<that addre
 - Live: megatv.com plays MEGA live only through Vindral's low-latency WebSocket player. That player has no HLS/DASH URL Stremio can open (Vindral's HLS fallback returns 404 for MEGA, and the old msvdn.net MEGA HD link is gone). So MEGA main live is hidden for now. MEGA News plays in-app from MEGA's own CDN.
 - Movies: megatv.com's movie pages (`/tvmovies/<id>/`) are TV-schedule info pages with no video, and the site search does not index them, so MEGA returns no movies.
 
+Long-running MEGA shows (news) are capped at 20 pages of 25 episodes; set `MEGA_MAX_EPISODE_PAGES` to change it.
+
 ### Alpha notes
 
 - Series row = every card on `/series/` (fiction) and `/shows/` (entertainment).
@@ -134,8 +136,6 @@ For episodes and movies whose stream is an HLS playlist with several qualities (
 ### Live sound
 
 Some live feeds (ERT1/2/3, ERT News, ERT World, Βουλή, ANT1, MAK TV) send audio as a separate HLS track. Stremio and Nuvio play those with sound on Android TV, phones and desktop, so every live channel is a single direct link to the broadcaster's own playlist, without `notWebReady` (that flag sends the stream through Stremio's streaming server, which rejects live HLS).
-
-Long-running MEGA shows (news) are capped at 20 pages of 25 episodes; set `MEGA_MAX_EPISODE_PAGES` to change it.
 
 ## Layout
 
