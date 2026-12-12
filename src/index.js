@@ -120,9 +120,13 @@ app.get(['/configure', '/:extras/configure'], (req, res) => res.type('html').sen
 app.use(extras.middleware)
 app.use('/assets', express.static(path.join(__dirname, '..', 'assets'), { maxAge: '7d' }))
 // The manifest with the add-on icon (assets/greekio.png) as an absolute URL for this request.
-app.get('/manifest.json', (_req, res) => {
+// Installs with extras (/<groups>/manifest.json, rewritten by extras.middleware) get the
+// same icon; they are already configured, so no Configure button.
+app.get(['/manifest.json', '/:config/manifest.json'], (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*')
-  res.json({ ...manifest, logo: `${base.baseUrl()}/assets/greekio.png` })
+  const m = { ...manifest, logo: `${base.baseUrl()}/assets/greekio.png` }
+  if (req.params.config) m.behaviorHints = { ...manifest.behaviorHints, configurable: false }
+  res.json(m)
 })
 app.use(getRouter(builder.getInterface()))
 app.get('/', (_, res) => res.redirect('/configure'))
