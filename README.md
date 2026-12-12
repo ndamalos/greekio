@@ -29,7 +29,7 @@ Greekio is a [Stremio](https://www.stremio.com/) add-on (it works in Nuvio too) 
 | Live channels | Greek series |
 |---|---|
 | <img src="docs/screenshots/stremio-live.jpg" alt="Greekio's Live channels in Stremio" width="420"> | <img src="docs/screenshots/stremio-series.jpg" alt="Greekio's series in Stremio" width="420"> |
-| **A show's episodes** | **Greekio's streams (1080p and Auto)** |
+| **A show's episodes** | **Greekio's stream** |
 | <img src="docs/screenshots/stremio-episodes.jpg" alt="A show's episodes in Stremio" width="420"> | <img src="docs/screenshots/stremio-streams.jpg" alt="Greekio streams for an episode in Stremio" width="420"> |
 
 **Nuvio** and the **configure page**
@@ -59,9 +59,8 @@ On a TV box without a keyboard, it's easiest to open the configure page on your 
 - **Channels**: untick a channel to hide it from the rows (it is still found by search), or give a channel's series their own row ("MEGA Series", "Alpha Series", ...).
 - **Extra live channels**: ERT Kids, ERT Sports 1-4, Star International, Cyprus.
 - **Radio stations**: pick which stations the Radio row shows.
-- **Episode quality**: both 1080p and Auto (default), 1080p only, or Auto only.
 
-Your choices go into the install address, for example `/kids-el-q1080-xaction24-rmegatv/manifest.json`, so nothing is stored anywhere. To change them, open Configure again and reinstall.
+Your choices go into the install address, for example `/kids-el-xaction24-rmegatv/manifest.json`, so nothing is stored anywhere. To change them, open Configure again and reinstall.
 
 It's free and needs no account. Video streams straight from the broadcasters to your player. Most channels only play from Greece.
 
@@ -212,9 +211,9 @@ Many of our series also exist in Cinemeta (IMDb), e.g. MEGA's "Ευτυχισμ�
 
 The server keeps an availability index (`src/lib/availability.js`, saved to `data/availability.json`, not committed). In the background, two requests at a time, it asks each channel for every episode's stream and loads its first KB. Shows with no playable episode (or no episodes at all) drop out of the Σειρές row and search, episodes without a working stream drop out of the episode list, and live channels whose source is down drop out of the Live row. Unchecked items stay visible. Everything is re-checked daily, the newest episodes of each show hourly, live every 15 minutes. `AVAILABILITY=off` disables it; `npm run check` prints its status.
 
-### Quality: 1080p and Auto
+### Quality: one Auto stream
 
-For episodes and movies whose stream is an HLS playlist with several qualities (MEGA, Star, ERTFLIX), Greekio offers two choices: **1080p** first, a fixed top quality (the highest the source has if there is no 1080p; its description says "1080p only (fixed)"), then **Auto**, the adaptive stream that follows your connection, as a fallback. Android boxes often start an adaptive stream low and stay there; the fixed one avoids that. MP4 sources (Alpha, ANT1) and single-quality streams (Skai, Open) stay one choice, and live channels stay on Auto.
+Each episode or movie has one stream. Where the source is an HLS playlist with several qualities (MEGA, Star, ERTFLIX), that stream is **Auto**: the broadcaster's own adaptive playlist, which climbs to the best quality (up to 1080p) your connection allows. Old install links with a quality setting (`q1080`, `qauto`) still work and get the same single stream.
 
 ### Live sound
 
@@ -234,7 +233,7 @@ src/lib/live.js        helper for live channels
 src/lib/base.js        the add-on's public address per request (for /assets links)
 src/lib/http.js        shared fetch / cache / text helpers, user agent and browser fallback (siteFetch, uaFetch)
 src/lib/robots.js      robots.txt: Crawl-delay kept, disallowed requests counted
-src/lib/quality.js     "1080p" and "Auto" choices for on-demand HLS
+src/lib/quality.js     one "Auto" stream for on-demand HLS
 src/lib/imdb.js        IMDb matching (map lookups, Cinemeta, Wikidata)
 src/lib/availability.js hides what doesn't play (local server)
 src/map-imdb.js        npm run map-imdb
