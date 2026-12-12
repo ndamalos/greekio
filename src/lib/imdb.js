@@ -180,7 +180,7 @@ async function resolve (show, channelKey, loadOurMeta) {
     if (ours === null) ours = ourEpisodes((await loadOurMeta().catch(() => null)) || {}).length
     return ours
   }
-  let candidates = []
+  let candidates
   try { candidates = await fromWikidata(title, channelKey) } catch (e) { return { name: show.name, status: 'error', reason: 'wikidata: ' + e.message } }
   let lowConfidence = false
   if (!candidates.length) {

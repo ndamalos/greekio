@@ -224,7 +224,7 @@ async function getMeta (id) {
 
 // --- streams ------------------------------------------------------------------
 async function getStreams (id) {
-  let url = null
+  let url
   if (id.startsWith(`${KEY}:movie:`)) {
     const m = (await movies()).find(x => x.id === id)
     url = m && m.url

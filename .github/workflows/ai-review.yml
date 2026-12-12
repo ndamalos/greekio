@@ -21,9 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { persist-credentials: false, ref: main }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22 }
       # Scripts come from main; skip until main has them (the PR that adds them).
       - run: if [ -f scripts/ai-review.js ]; then node scripts/ai-review.js; else echo 'scripts/ai-review.js not on main yet, skipping'; fi
