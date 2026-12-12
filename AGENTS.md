@@ -28,6 +28,7 @@ scripts/ai-fix.js, ai-review.js, gemini.js, github.js, weekly-report.js  automat
 worker/                 Cloudflare Worker that serves the build (src/index.js routes, resolve.js, stats.js, shard.js)
 .github/                workflows, dependabot.yml, greekio.json (automation settings)
 test/                   offline tests: npm test
+docs/screenshots/       README screenshots (configure.png is rendered from src/configure.js with headless Chrome; retake it when the page changes)
 src/configure.js        /configure page: checkboxes for the optional extras, shows the install URL
 src/check.js            npm run check: probes every live feed and a sample of each channel
 src/map-imdb.js         npm run map-imdb: matches our shows to IMDb ids via Cinemeta
