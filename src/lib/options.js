@@ -3,7 +3,7 @@
 // segment as tokens joined by "-" (short, typable on a TV box, and the same answer
 // for everyone with the same URL, so it works from static files plus the Worker):
 //
-//   kids sports starint cyprus   optional extra live channels (lib/extras.js)
+//   kids sports starint cyprus regional  optional extra live channels (lib/extras.js)
 //   el                           Greek row names and description (default English)
 //   q1080 | qauto                accepted from old links and ignored (episodes have one Auto stream)
 //   nolive | noseries            leave the Live row / the Series rows off the Board

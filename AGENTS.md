@@ -42,7 +42,7 @@ src/lib/options.js      install options in the URL's first segment (parse/format
 src/lib/extras.js       optional extra channel groups (one kind of install option)
 src/lib/base.js         public base URL per request (X-Forwarded-Host aware), BASE_URL to fix it
 assets/greekio.png      add-on icon (Mati charm looking down-right), 512x512; master assets/greekio.svg. /manifest.json is served by a route in index.js (and in the Worker) that adds `logo`
-assets/logos/           512x512 live tiles served at /assets/logos/; rebuild with scripts/make-logos.js (ffmpeg)
+assets/logos/           512x512 live tiles served at /assets/logos/; rebuild with scripts/make-logos.js (ffmpeg); text tiles for channels with no free logo from scripts/make-text-tiles.js (ImageMagick)
 scripts/make-radio-tiles.js  Radio row tiles (assets/logos/radio-*.png): station logos from assets/logo-sources/radio/ (SOURCES.txt) on a square, rendered with Playwright's Chromium
 assets/logo-sources/    logo images with no public URL, used by make-logos.js as local sources
 src/lib/availability.js background index of what plays (data/availability.json)
@@ -82,11 +82,13 @@ Ids are always prefixed `<key>:`. Ids also arrive straight from requests (the lo
 | skai | Skai | series, shows, docs | skai.gr `var data = {...}` JSON. **Rate-limited**: at most 2 requests at a time, back off on 429. Sneak previews and trailers return no stream |
 | open | Open | shows | tvopen.gr templates/data/showVideos and player JSON (HLS and MP4) |
 | mak | MAK TV | | live HLS only |
+| one, kontra, groovy | ONE, Kontra, Groovy (main Live row) | | live only, the channels' own siliconweb / onair-radio HLS. Text tiles (scripts/make-text-tiles.js, ImageMagick) |
 | action24 | Action24 | | live only |
 | vouli | Vouli TV | | live only (its on-demand is YouTube-only) |
 | mad | MAD TV | | live only. Mad's site embeds Kick (kick.com/madtvgreece); the playlist URL (with Kick's viewer token) comes from Kick's public channel API at play time, cached 5 min. No YouTube live. **Blocked from Node** (Dec 2026): Kick answers Node's fetch with 403 "Request blocked by security policy" (curl gets 200), so the local server has no MAD stream and availability hides it there. The hosted Worker makes the same plain request (honest user agent) and Kick answers it, but the playlist it returns never starts in Stremio or Nuvio desktop (only buffers; tested Dec 2026), so the hosted build hides MAD too (`BUILD_HIDE_LIVE`). Kick's official developer API (api.kick.com) gives only stream metadata, no playback URL, so it is no fix |
 | radio | Radio row (`gr-radio`): Hit 88.9, Music 89.2, Athens DeeJay 95.2, Μάχη 99.8, ERT Πρώτο/Δεύτερο/Τρίτο/ΕΡΑ Σπορ/Kosmos, Menta, Λάμψη, Pepper, Love, Real FM, Μελωδία, ΣΚΑΪ, Sfera | | stations' own Icecast/Shoutcast streams (MP3/AAC, not HLS), found on their player pages (Dec 2026). Feeds have `group: 'radio'` and `kind: 'radio'`; options.liveFilter keeps group `radio` out of the Live row and in the Radio row. Availability counts an `audio/*` answer as up without reading the endless body. Not found: Rythmos 94.9 (stream URL only from soundis.gr's API), Dromos 89.8 |
 | cyprus | extra `cyprus`: ΡΙΚ 1/2/HD/Sat, Omega, Sigma, ANT1 Cyprus | | live only, cloudskep / sigmatv HLS. RIK 1/2/HD are Cyprus-only (HTTP 451 from Greece); Sigma isn't 24/7 |
+| regional | extra `regional`: TV Creta, Θράκη Net, Aeolos, Syros TV1, Best TV, Vergina, Diavata, Pella, Ena Channel, Star Κεντρικής Ελλάδας, Alert, High, Euro TV, Gnomi | | live only, local stations' public HLS (list first from tninis/greek-tv-resources' playlist, rechecked Dec 2026; use each server's stable playlist, not session `chunklist_w...` URLs). Text tiles. Left out: 4E (religion, against stremio-addons.net rules), Egnatia (playlist refuses direct requests), Epsilon (parked domain), ART (Rumble) |
 
 Only ERTFLIX has movies. Details per channel are in the comments at the top of each module and in README.md.
 
@@ -103,7 +105,7 @@ Only ERTFLIX has movies. Details per channel are in the comments at the top of e
 
 `/configure` (also Stremio's Configure button, and `/`) builds an install URL whose first path segment carries the options as tokens joined by `-` (lib/options.js parses and formats it; the page has the same logic in its script and reads the options already in its own URL):
 
-- `kids`, `sports`, `starint`, `cyprus`: optional extra live groups (lib/extras.js). To make a feed optional give it `group: '<key>'`; a new group needs a line in GROUPS (with `title` in Greek and `en`, and optional `warnEn`/`warnEl` shown under its checkbox, as for sports).
+- `kids`, `sports`, `starint`, `cyprus`, `regional`: optional extra live groups (lib/extras.js). To make a feed optional give it `group: '<key>'`; a new group needs a line in GROUPS (with `title` in Greek and `en`, and optional `warnEn`/`warnEl` shown under its checkbox, as for sports).
 - `el`: Greek row names and description. Default English (for the Stremio add-on catalogs).
 - `q1080` / `qauto`: from old links; accepted and ignored (one Auto stream now). The configure page no longer has a quality section.
 - `nolive`, `noseries`, `noradio`: leave the Live row / the Series rows / the Radio row off the Board.
