@@ -283,5 +283,5 @@ Greekio is free software under the [GNU Affero General Public License v3.0 or la
   - Wikimedia Commons, CC BY-SA 4.0: ["Mega News.png"](https://commons.wikimedia.org/wiki/File:Mega_News.png) and ["OpenLogo.svg"](https://commons.wikimedia.org/wiki/File:OpenLogo.svg). The tiles `mega-news.png` and `open.png` are derived from them and are also CC BY-SA 4.0.
   - Βουλή TV: the Hellenic Parliament's own logo (hellenicparliament.gr).
   - ERT Kids: the ERT Kids logo (image supplied by the project owner; assets/logo-sources/ertkids.png). MAD TV: mad.gr's own logo. Sigma: sigmatv.com's own logo.
-- Radio tiles (`assets/logos/radio-*.png`, built by `scripts/make-radio-tiles.js`) are plain text (name and frequency), not the stations' logos.
+- Radio tiles (`assets/logos/radio-*.png`, built by `scripts/make-radio-tiles.js`) are the stations' logos on a square background; the logos are the stations' trademarks. Sources are listed per file in `assets/logo-sources/radio/SOURCES.txt`: Wikimedia Commons, marked public domain, for Athens DeeJay, ΕΡΤ Πρώτο, Δεύτερο, Τρίτο, ΕΡΑ Σπορ, Kosmos, Λάμψη and ΣΚΑΪ 100.3; the stations' own websites for Hit, Music, Μάχη, Menta, Pepper, Love, Real FM, Μελωδία and Sfera.
 - IMDb ids in `data/imdb-map.json` come from Wikidata (CC0), IMDb and Cinemeta.

@@ -43,7 +43,7 @@ src/lib/extras.js       optional extra channel groups (one kind of install optio
 src/lib/base.js         public base URL per request (X-Forwarded-Host aware), BASE_URL to fix it
 assets/greekio.png      add-on icon (Mati charm looking down-right), 512x512; master assets/greekio.svg. /manifest.json is served by a route in index.js (and in the Worker) that adds `logo`
 assets/logos/           512x512 live tiles served at /assets/logos/; rebuild with scripts/make-logos.js (ffmpeg)
-scripts/make-radio-tiles.js  text tiles for the Radio row (assets/logos/radio-*.png, ImageMagick)
+scripts/make-radio-tiles.js  Radio row tiles (assets/logos/radio-*.png): station logos from assets/logo-sources/radio/ (SOURCES.txt) on a square, rendered with Playwright's Chromium
 assets/logo-sources/    logo images with no public URL, used by make-logos.js as local sources
 src/lib/availability.js background index of what plays (data/availability.json)
 src/lib/quality.js      "1080p" + "Auto" stream choices for on-demand HLS

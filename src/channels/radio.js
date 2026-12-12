@@ -5,8 +5,8 @@
 // extras group, lib/options.js keeps the two rows apart.
 // Found and tested from Greece, Dec 2026, on each station's own player page; none needs a
 // Referer, cookie or login. The revma.com links redirect to a short-lived token URL by
-// themselves, so the stable address is the one to keep. Tiles are plain text tiles made
-// by scripts/make-radio-tiles.js (no station logos are copied).
+// themselves, so the stable address is the one to keep. Tiles are the stations' logos on
+// a square, made by scripts/make-radio-tiles.js (sources in assets/logo-sources/radio/).
 const { liveOnly } = require('../lib/live')
 
 const S = (id, name, url) => ({ id, name, logo: `radio-${id}.png`, group: 'radio', kind: 'radio', url })
