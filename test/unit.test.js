@@ -206,6 +206,31 @@ test('star refuses ids that are not star.gr path segments, without a request', a
   } finally { global.fetch = realFetch }
 })
 
+test('ertarchive parses an archive.ert.gr post', () => {
+  const { _test } = require('../src/channels/ertarchive')
+  const post = {
+    id: 121055,
+    title: { rendered: 'ΑΓΝΩΣΤΟΣ, Ο' },
+    content: {
+      rendered: '<p><strong>Επεισόδιο:002</strong><br />\n<strong>0000093405</strong></p>\n' +
+        '<p><iframe loading="lazy" src="https://archive.ert.gr/assets/archive/webtv/live-uni/vod/dt-uni-vod-arxeio-mp4.php?f=0000093405/0000/media.mp4" width="100%"></iframe><br />\nΚοινωνική σειρά.</p>\n' +
+        '<p><strong>Χρονολογία Παραγωγής<br />\n</strong>1988</p>\n<p><strong>Ημερομηνία Πρώτης Προβολής<br />\n</strong> 27/01/1988</p>\n' +
+        '<p><strong>Περίληψη</strong><br />\nΚοινωνική σειρά, δεκατριών επεισοδίων.</p>\n' +
+        '<p><strong>Περιγραφή Περιεχομένου<br />\n</strong>Στο δεύτερο επεισόδιο &#8211; ο ΔΗΜΗΤΡΗΣ.</p>'
+    },
+    _embedded: { 'wp:featuredmedia': [{ source_url: 'https://archive.ert.gr/wp-content/uploads/2016/02/x.jpg' }] }
+  }
+  const e = _test.parsePost(post)
+  assert.strictEqual(e.episode, 2)
+  assert.strictEqual(e.year, '1988')
+  assert.strictEqual(e.released, '1988-01-27T00:00:00.000Z')
+  assert.strictEqual(e.path, '0000093405/0000/media.mp4')
+  assert.strictEqual(e.summary, 'Κοινωνική σειρά, δεκατριών επεισοδίων.')
+  assert.strictEqual(e.overview, 'Στο δεύτερο επεισόδιο – ο ΔΗΜΗΤΡΗΣ.')
+  assert.strictEqual(_test.displayName('ΑΓΝΩΣΤΟΣ, Ο'), 'Ο ΑΓΝΩΣΤΟΣ')
+  assert.strictEqual(_test.parsePost({ id: 1, title: { rendered: 'x' }, content: { rendered: '<p>no player</p>' } }), null)
+})
+
 test('regional channels are an opt-in extra with tiles on disk', () => {
   const fs = require('fs')
   const path = require('path')
