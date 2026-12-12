@@ -13,7 +13,9 @@ const files = {
     { meta: { id: 'ert:kids', type: 'tv', name: 'ERT Kids' }, group: 'kids', streams: [{ url: 'https://example/kids.m3u8' }] },
     { meta: { id: 'ant1:live', type: 'tv', name: 'ANT1' }, group: null, streams: [{ url: 'https://example/ant1.m3u8' }] }
   ],
-  '/data/catalog/gr-shows.json': { metas: [{ id: 'tt1', name: 'Το Νησί' }, { id: 'alpha:series:x', name: 'Άλλο' }] },
+  '/data/channels.json': [{ key: 'ert', name: 'ERT', series: false, live: true }, { key: 'megatv', name: 'MEGA', series: true, live: true }, { key: 'alpha', name: 'Alpha', series: true, live: true }],
+  '/data/catalog/gr-shows.json': { metas: [{ id: 'tt1', name: 'Το Νησί' }, { id: 'alpha:series:x', name: 'Άλλο' }], channels: ['megatv', 'alpha'] },
+  [`/data/streams/${shardOf('megatv:1:s:2')}.json`]: { 'megatv:1:s:2': [{ name: 'Greekio · MEGA · 1080p', url: 'https://example/1080.m3u8' }, { name: 'Greekio · MEGA · Auto', url: 'https://example/master.m3u8' }] },
   [`/data/meta/${shardOf('alpha:series:x')}.json`]: { 'alpha:series:x': { id: 'alpha:series:x', name: 'Άλλο', videos: [] } },
   [`/data/streams/${shardOf('alpha:series:x:1')}.json`]: { 'alpha:series:x:1': [{ url: 'https://example/ep1.mp4' }] },
   [`/data/streams/${shardOf('ant1:show:y:abc')}.json`]: { 'ant1:show:y:abc': { resolve: 'ant1' } },
@@ -57,4 +59,16 @@ test('meta, episode and IMDb streams', async () => {
 test('ANT1 on demand is not looked up for viewers outside Greece', async () => {
   const r = await get('/stream/series/ant1%3Ashow%3Ay%3Aabc.json', { country: 'US' })
   assert.deepStrictEqual(r.streams, [])
+})
+
+test('install options: rows per channel, hidden channels, search, quality', async () => {
+  const m = await get('/el-xalpha-rmegatv/manifest.json')
+  assert.deepStrictEqual(m.catalogs.map(c => c.id), ['gr-live', 'gr-shows-megatv', 'gr-search', 'gr-movies'])
+  assert.strictEqual(m.catalogs[1].name, 'MEGA Σειρές')
+  assert.deepStrictEqual((await get('/el-xalpha-rmegatv/catalog/series/gr-shows-megatv.json')).metas.map(x => x.id), ['tt1'])
+  const s = await get('/xmegatv/catalog/series/gr-search/search=' + encodeURIComponent('νησι') + '.json')
+  assert.deepStrictEqual(s.metas.map(x => x.id), ['tt1'], 'hidden channels are still found by search')
+  assert.deepStrictEqual((await get('/xmegatv/catalog/series/gr-shows.json')).metas.map(x => x.id), ['alpha:series:x'])
+  assert.strictEqual((await get('/stream/series/megatv%3A1%3As%3A2.json')).streams.length, 2)
+  assert.deepStrictEqual((await get('/q1080/stream/series/megatv%3A1%3As%3A2.json')).streams.map(x => x.url), ['https://example/1080.m3u8'])
 })

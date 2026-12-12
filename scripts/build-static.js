@@ -8,7 +8,8 @@
 // Output (dist/):
 //   data/manifest.json             the manifest (the Worker adds logo and config per install)
 //   data/live.json                 every live feed: meta, extras group, and url or resolve
-//   data/catalog/gr-shows.json     the Series row (also what search filters)
+//   data/channels.json             [{ key, name, series, main }] built, in row order
+//   data/catalog/gr-shows.json     every show for the Series rows and search, with each one's channel
 //   data/meta/<shard>.json         { id: meta } for every show, sharded by hash of the id
 //   data/streams/<shard>.json      { episode id: streams | { resolve } }, sharded the same way
 //   data/tt/<tt id>.json           { "S:E": streams } for shows matched to IMDb
@@ -101,7 +102,6 @@ async function main () {
 
   // Manifest (the Worker sets logo and the Configure button per install).
   write('data/manifest.json', addon.manifest)
-  write('configure.html', configurePage(addon.manifest, []))
 
   // Live: every feed, its extras group, and a fixed URL or a resolve marker.
   const live = []
@@ -118,6 +118,12 @@ async function main () {
     st(c.key).live = (st(c.key).live || 0) + 1
   }
   write('data/live.json', live)
+
+  // Channels in this build (for per-install manifests and the configure page): every
+  // channel with series, and live-only channels with at least one feed left.
+  const hosted = addon.channelList(channels.filter(c => c.listSeries || live.some(f => channelFor(f.meta.id) === c)))
+  write('data/channels.json', hosted)
+  write('configure.html', configurePage(addon.manifest, hosted))
 
   // Series, per channel and all channels at once (each is a different site):
   // 1. list the shows and fetch each show's meta (episode list), `limit` at a time;
@@ -172,7 +178,9 @@ async function main () {
   const order = new Map(channels.map((c, i) => [c.key, i]))
   shows.sort((a, b) => order.get(channelFor(a.id).key) - order.get(channelFor(b.id).key))
   // The Series row uses IMDb ids where matched (one Stremio entry per show).
-  write('data/catalog/gr-shows.json', { metas: addon.withImdbIds(shows) })
+  // `channels` (same order as metas) lets the Worker filter rows by channel; tt ids hide it.
+  const keyed = addon.withImdbIdsKeyed(shows)
+  write('data/catalog/gr-shows.json', { metas: keyed.map(x => x.meta), channels: keyed.map(x => x.ch) })
   for (const [s, v] of Object.entries(metaShards)) write(`data/meta/${s}.json`, v)
 
   // IMDb-matched shows: tt:S:E -> our streams (same logic as the server's imdbStreams).

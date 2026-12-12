@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Greekio on Cloudflare Workers. Serves the Stremio add-on from the JSON files the
 // nightly build writes (scripts/build-static.js -> dist/), plus:
-//   /configure          install page (optional extras)
+//   /configure          install page (install options)
 //   /status             last build: shows per channel, errors
 //   /stats, /stats.json usage counts (password: the STATS_PASSWORD secret)
-// Install URLs: /manifest.json, or /<extras>/manifest.json (see src/lib/extras.js).
+// Install URLs: /manifest.json, or /<options>/manifest.json (see src/lib/options.js).
 // Video never passes through here: streams are links to the broadcasters.
 
 import { shardOf } from './shard.js'
 import { resolveMarker } from './resolve.js'
 import { record, summary, page, authorised, cleanup } from './stats.js'
-import extras from '../../src/lib/extras.js'
+import options from '../../src/lib/options.js'
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' }
 
@@ -32,11 +32,11 @@ async function data (env, origin, rel) {
 
 const normalise = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
-// "/kids-cyprus/catalog/tv/gr-live.json" -> { picked: ['kids','cyprus'], rest: '/catalog/tv/gr-live.json' }
-function splitExtras (path) {
+// "/kids-el/catalog/tv/gr-live.json" -> { opts: {...}, segment: 'kids-el', rest: '/catalog/tv/gr-live.json' }
+function splitOptions (path) {
   const m = path.match(/^\/([^/]+)(\/.*)$/)
-  const keys = m && extras.parse(m[1])
-  return keys ? { picked: keys, segment: m[1], rest: m[2] } : { picked: [], segment: '', rest: path }
+  const opts = m && options.parse(m[1])
+  return opts ? { opts, segment: m[1], rest: m[2] } : { opts: options.DEFAULTS, segment: '', rest: path }
 }
 
 // "search=νησί&skip=0" -> { search: 'νησί', skip: '0' }
@@ -49,23 +49,22 @@ function parseExtra (s) {
   return out
 }
 
-async function manifest (env, origin, picked) {
+async function manifest (env, origin, opts) {
   const m = await data(env, origin, 'manifest.json')
-  const out = { ...m, logo: `${origin}/assets/greekio.png` }
-  if (picked.length) out.behaviorHints = { ...m.behaviorHints, configurable: false }
-  return out
+  const chans = await data(env, origin, 'channels.json')
+  const out = chans ? options.manifestFor(m, opts, chans) : { ...m, behaviorHints: { ...m.behaviorHints, configurable: options.isDefault(opts) } }
+  return { ...out, logo: `${origin}/assets/greekio.png` }
 }
 
-async function catalog (env, origin, type, id, extra, picked) {
+async function catalog (env, origin, type, id, extra, opts) {
   if (id === 'gr-live') {
     const live = await data(env, origin, 'live.json') || []
-    return { metas: live.filter(f => !f.group || picked.includes(f.group)).map(f => f.meta), cacheMaxAge: 300 }
+    return { metas: options.liveFilter(live, opts).map(f => f.meta), cacheMaxAge: 300 }
   }
-  if (id === 'gr-shows') {
-    const { metas = [] } = await data(env, origin, 'catalog/gr-shows.json') || {}
-    if (!extra.search) return { metas, cacheMaxAge: 1800 }
-    const q = normalise(extra.search)
-    return { metas: metas.filter(m => normalise(m.name).includes(q)), cacheMaxAge: 1800 }
+  if (id.startsWith('gr-shows') || id === 'gr-search') {
+    const { metas = [], channels = [] } = await data(env, origin, 'catalog/gr-shows.json') || {}
+    const shows = metas.map((meta, i) => ({ meta, ch: channels[i] || String(meta.id).split(':')[0] }))
+    return { metas: options.seriesCatalog(id, shows, opts, extra.search), cacheMaxAge: 1800 }
   }
   return { metas: [], cacheMaxAge: 1800 } // movies: search only, none in the hosted build yet
 }
@@ -83,7 +82,12 @@ async function expand (list, id, country) {
   return out
 }
 
-async function stream (env, origin, type, id, country) {
+async function stream (env, origin, type, id, country, opts) {
+  const r = await rawStream(env, origin, type, id, country)
+  return { ...r, streams: options.filterQuality(r.streams, opts) }
+}
+
+async function rawStream (env, origin, type, id, country) {
   if (type === 'tv') {
     const f = (await data(env, origin, 'live.json') || []).find(x => x.meta.id === id)
     if (!f) return { streams: [], cacheMaxAge: 60 }
@@ -112,14 +116,13 @@ async function handle (req, env, ctx) {
   if (path.startsWith('/assets/')) return env.ASSETS.fetch(req)
   if (path === '/' ) return Response.redirect(`${origin}/configure`, 302)
 
-  const { picked, segment, rest } = splitExtras(path)
+  const { opts, segment, rest } = splitOptions(path)
   path = rest
 
+  // The page reads any options already in its own URL (/<options>/configure).
   if (path === '/configure' || path === '/configure/') {
     const r = await env.ASSETS.fetch(new Request(`${origin}/configure.html`))
-    let html = await r.text()
-    if (picked.length) html = html.replace('</script>', `  for (const k of ${JSON.stringify(picked)}) { const b = f.querySelector('input[value="' + k + '"]'); if (b) b.checked = true }\n  update()\n</script>`)
-    return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8' } })
+    return new Response(await r.text(), { headers: { 'content-type': 'text/html; charset=utf-8' } })
   }
   if (path === '/status' || path === '/status.json') return json(await data(env, origin, 'status.json'))
   if (path === '/stats' || path === '/stats.json') {
@@ -132,7 +135,7 @@ async function handle (req, env, ctx) {
 
   if (path === '/manifest.json') {
     ctx.waitUntil(record(env, req, 'install', segment || 'default'))
-    return json(await manifest(env, origin, picked), 3600)
+    return json(await manifest(env, origin, opts), 3600)
   }
 
   // /<resource>/<type>/<id>[/<extra>].json
@@ -144,12 +147,12 @@ async function handle (req, env, ctx) {
   let body
   if (resource === 'catalog') {
     const extra = parseExtra(rawExtra)
-    body = await catalog(env, origin, type, id, extra, picked)
+    body = await catalog(env, origin, type, id, extra, opts)
     ctx.waitUntil(record(env, req, extra.search ? 'search' : null, extra.search ? normalise(extra.search).trim() : null))
   } else if (resource === 'meta') {
     body = await meta(env, origin, id)
   } else {
-    body = await stream(env, origin, type, id, country)
+    body = await stream(env, origin, type, id, country, opts)
     ctx.waitUntil(record(env, req, 'play', playKey(type, id)))
   }
   return json(body, body.cacheMaxAge || 0)

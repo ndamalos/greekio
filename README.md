@@ -23,24 +23,34 @@ Greekio is a [Stremio](https://www.stremio.com/) add-on (it works in Nuvio too) 
 
 ## Screenshots
 
-| Configure page |
-|---|
-| <img src="docs/screenshots/configure.png" alt="Greekio configure page" width="450"> |
+| Configure page (English) | Configure page (Greek, with options picked) |
+|---|---|
+| <img src="docs/screenshots/configure.png" alt="Greekio configure page in English" width="380"> | <img src="docs/screenshots/configure-el.png" alt="Greekio configure page in Greek" width="380"> |
 
 ## Install
 
-Open **https://greekio.ndamalos.workers.dev/configure**, tick any extra channels you want, and press "Install in Stremio". Or paste this address in Stremio or Nuvio (Add-ons, then paste the URL):
+Open **https://greekio.ndamalos.workers.dev/configure**, pick your options, and press "Install in Stremio". Or paste this address in Stremio or Nuvio (Add-ons, then paste the URL) for the defaults:
 
 ```
 https://greekio.ndamalos.workers.dev/manifest.json
 ```
+
+### Options on the configure page
+
+- **Language**: English or Greek (switch at the top). It sets the page and the add-on's row names.
+- **Rows on the Board**: turn the Live row or the Series rows off.
+- **Channels**: untick a channel to hide it from the rows (it is still found by search), or give a channel's series their own row ("MEGA Series", "Alpha Series", ...).
+- **Extra live channels**: ERT Kids, ERT Sports 1-4, Star International, Cyprus.
+- **Episode quality**: both 1080p and Auto (default), 1080p only, or Auto only.
+
+Your choices go into the install address, for example `/kids-el-q1080-xaction24-rmegatv/manifest.json`, so nothing is stored anywhere. To change them, open Configure again and reinstall.
 
 It's free and needs no account. Video streams straight from the broadcasters to your player. Most channels only play from Greece.
 
 ## Channels
 
 - **Live:** ΕΡΤ1, ΕΡΤ2, ΕΡΤ3, ΕΡΤ News, ΕΡΤ World, MEGA News, ANT1, Alpha, Star, Skai, Open, MAK TV, Action24, Βουλή TV
-- **Optional live extras** (ticked on the configure page): ERT Kids; ERT Sports 1-4 (only while they broadcast); Star International; Cyprus (ΡΙΚ 1, ΡΙΚ 2, ΡΙΚ HD, ΡΙΚ Sat, Omega, Sigma, ANT1 Cyprus)
+- **Optional live extras** (picked on the configure page): ERT Kids; ERT Sports 1-4 (only while they broadcast); Star International; Cyprus (ΡΙΚ 1, ΡΙΚ 2, ΡΙΚ HD, ΡΙΚ Sat, Omega, Sigma, ANT1 Cyprus)
 - **Series and shows:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr), Star (star.gr), Skai (skai.gr), Open (tvopen.gr). ERTFLIX (ERT's on-demand, with films) works only when you run Greekio yourself, see below.
 - ANT1 episodes play only for viewers in Greece. MAD TV is in the code but hidden for now, because its stream doesn't start in Stremio or Nuvio.
 
@@ -161,10 +171,11 @@ Some live feeds (ERT1/2/3, ERT News, ERT World, Βουλή, ANT1, MAK TV) send a
 ```
 src/addon.js           manifest + catalog/meta/stream handlers, shared by the server and the hosted build
 src/index.js           local server (npm start) around src/addon.js
-src/configure.js       the configure page
+src/configure.js       the configure page (English/Greek)
 src/channels/index.js  loads every module in src/channels/
 src/channels/*.js      one module per channel (megatv, ertflix, alpha, ant1, star, skai, open: series too; ert, mak, action24, vouli, mad, cyprus: live)
-src/lib/extras.js      optional extra channel groups (in the install URL: /kids-cyprus/manifest.json)
+src/lib/options.js     install options from the configure page (in the install URL: /kids-el-xskai/manifest.json)
+src/lib/extras.js      the optional extra channel groups
 src/lib/live.js        helper for live channels
 src/lib/base.js        the add-on's public address per request (for /assets links)
 src/lib/http.js        shared fetch / cache / text helpers

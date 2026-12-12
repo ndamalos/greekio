@@ -29,10 +29,5 @@ function liveItems () {
 const groupMap = () => Object.assign({}, ...channels.filter(c => c.liveGroups).map(c => c.liveGroups()))
 function liveGroup (id) { return groupMap()[id] }
 
-// The Live row for one install: main channels plus the extras it picked, in ORDER.
-function liveRow (extras = []) {
-  const groups = groupMap()
-  return liveItems().filter(m => !groups[m.id] || extras.includes(groups[m.id]))
-}
 
-module.exports = { channels, channelFor, liveItems, liveGroup, liveRow }
+module.exports = { channels, channelFor, liveItems, liveGroup }
