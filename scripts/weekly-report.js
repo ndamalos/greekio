@@ -7,6 +7,9 @@ const { gh } = require('./github')
 const REPO = process.env.REPO
 const TOKEN = process.env.GITHUB_TOKEN
 const TITLE = 'Greekio weekly report'
+// Play keys come from public requests: show them as inline code, so they can't add
+// links, images or @mentions to the comment.
+const code = (s) => '`' + String(s).replace(/[`\n\r]/g, '').slice(0, 60) + '`'
 
 async function main () {
   const auth = 'Basic ' + Buffer.from('stats:' + process.env.STATS_PASSWORD).toString('base64')
@@ -23,7 +26,7 @@ async function main () {
   if (s) {
     lines.push(`- **Users per day:** ${avg(week)} on average (the week before: ${avg(prev)}); busiest day ${Math.max(0, ...week.map(d => d.users))}`)
     lines.push(`- **Installs:** ${sum(week, 'installs')} · **Plays:** ${sum(week, 'plays')} · **Searches:** ${sum(week, 'searches')}`)
-    if (s.topPlays && s.topPlays.length) lines.push(`- **Most played:** ${s.topPlays.slice(0, 5).map(p => `${p.k} (${p.n})`).join(', ')}`)
+    if (s.topPlays && s.topPlays.length) lines.push(`- **Most played:** ${s.topPlays.slice(0, 5).map(p => `${code(p.k)} (${Number(p.n) || 0})`).join(', ')}`)
   } else lines.push('- Stats unavailable (could not read /stats.json).')
 
   const status = s && s.status
@@ -40,7 +43,7 @@ async function main () {
   lines.push('', `[Full stats](${config.site}/stats) · [Status](${config.site}/status)`)
 
   const found = await gh('GET', `/search/issues?q=${encodeURIComponent(`repo:${REPO} is:issue in:title "${TITLE}"`)}`, TOKEN)
-  let issue = found.items.find(i => i.title === TITLE)
+  let issue = found.items.find(i => i.title === TITLE && i.user && i.user.login.toLowerCase() === REPO.split('/')[0].toLowerCase()) // not an outsider's look-alike
   if (!issue) issue = await gh('POST', `/repos/${REPO}/issues`, TOKEN, { title: TITLE, body: 'A comment lands here every Monday with how Greekio is doing. Subscribe to this issue to get it by email.', assignees: [REPO.split('/')[0]] })
   if (issue.state === 'closed') await gh('PATCH', `/repos/${REPO}/issues/${issue.number}`, TOKEN, { state: 'open' })
   await gh('POST', `/repos/${REPO}/issues/${issue.number}/comments`, TOKEN, { body: lines.join('\n') })

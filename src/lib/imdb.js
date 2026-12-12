@@ -156,7 +156,8 @@ const SPARQL = `SELECT ?imdb ?elLabel ?enLabel (GROUP_CONCAT(DISTINCT ?alt; sepa
 async function greekShows () {
   return cached('wikidata:greek-tv', 24 * 60 * 60 * 1000, async () => {
     const j = await getJson('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(SPARQL))
-    return j.results.bindings.map(b => {
+    // Wikidata is edited by anyone: keep only well-formed IMDb ids (tt + digits).
+    return j.results.bindings.filter(b => /^tt\d{5,10}$/.test((b.imdb && b.imdb.value) || '')).map(b => {
       const v = (k) => (b[k] && b[k].value) || ''
       const names = [v('elLabel'), v('enLabel'), ...v('alts').split('|')].filter(Boolean)
       return { tt: v('imdb'), label: v('elLabel') || v('enLabel'), keys: [...new Set(names.map(loose))], nets: loose(v('nets')).split(' '), year: v('year') }

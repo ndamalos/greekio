@@ -85,6 +85,7 @@ function authorised (req, env) {
 async function cleanup (env) {
   if (!env.DB) return
   await env.DB.prepare("DELETE FROM visitors WHERE day < date('now', '-90 day')").run()
+  await env.DB.prepare("DELETE FROM events WHERE day < date('now', '-400 day')").run()
 }
 
 export { record, summary, page, authorised, cleanup }
