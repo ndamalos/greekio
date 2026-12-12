@@ -57,7 +57,7 @@ On a TV box without a keyboard, it's easiest to open the configure page on your 
 - **Language**: English or Greek (switch at the top). It sets the page and the add-on's row names.
 - **Rows on the Board**: turn the Live row, the Radio row or the Series rows off.
 - **Channels**: untick a channel to hide it from the rows (it is still found by search), or give a channel's series their own row ("MEGA Series", "Alpha Series", ...).
-- **Extra live channels**: ERT Kids, ERT Sports 1-4, Star International, Cyprus.
+- **Extra live channels**: ERT Kids, ERT Sports 1-4, Star International, Cyprus, Regional.
 - **Radio stations**: pick which stations the Radio row shows.
 
 Your choices go into the install address, for example `/kids-el-xaction24-rmegatv/manifest.json`, so nothing is stored anywhere. To change them, open Configure again and reinstall.
@@ -66,10 +66,10 @@ It's free and needs no account. Video streams straight from the broadcasters to 
 
 ## Channels
 
-- **Live:** ΕΡΤ1, ΕΡΤ2, ΕΡΤ3, ΕΡΤ News, ΕΡΤ World, MEGA News, ANT1, Alpha, Star, Skai, Open, MAK TV, Action24, Βουλή TV
+- **Live:** ΕΡΤ1, ΕΡΤ2, ΕΡΤ3, ΕΡΤ News, ΕΡΤ World, MEGA News, ANT1, Alpha, Star, Skai, Open, MAK TV, Action24, ONE, Kontra, Groovy, Βουλή TV
 - **Radio:** Hit 88.9, Music 89.2, Athens DeeJay 95.2, Μάχη 99.8, ΕΡΤ Πρώτο, ΕΡΤ Δεύτερο, ΕΡΤ Τρίτο, ΕΡΑ Σπορ, ΕΡΤ Kosmos, Menta 88.0, Λάμψη 92.3, Pepper 96.6, Love Radio 97.5, Real FM 97.8, Μελωδία 99.2, ΣΚΑΪ 100.3, Sfera 102.2. Each plays the station's own live stream, the one its website's player uses.
-- **Optional live extras** (picked on the configure page): ERT Kids; ERT Sports 1-4 (only while they broadcast; sports rights are stricter, so the page says it's at your own risk); Star International; Cyprus (ΡΙΚ 1, ΡΙΚ 2, ΡΙΚ HD, ΡΙΚ Sat, Omega, Sigma, ANT1 Cyprus)
-- **Series and shows:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr), Star (star.gr), Skai (skai.gr), Open (tvopen.gr). ERTFLIX (ERT's on-demand) comes from a catalogue snapshot refreshed about monthly from Greece (`npm run ertflix-snapshot`); its films only when you run Greekio yourself. Most ERTFLIX videos play only in Greece.
+- **Optional live extras** (picked on the configure page): ERT Kids; ERT Sports 1-4 (only while they broadcast; sports rights are stricter, so the page says it's at your own risk); Star International; Cyprus (ΡΙΚ 1, ΡΙΚ 2, ΡΙΚ HD, ΡΙΚ Sat, Omega, Sigma, ANT1 Cyprus); Regional (TV Creta, Θράκη Net, Aeolos TV, Syros TV1, Best TV, Vergina TV, Diavata TV, Pella TV, Ena Channel, Star Κεντρικής Ελλάδας, Alert TV, High TV, Euro TV, Gnomi TV)
+- **Series and shows:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr), Star (star.gr), Skai (skai.gr), Open (tvopen.gr), ΕΡΤ Αρχείο (archive.ert.gr: classic ERT series such as Λωξάντρα and Το μινόρε της αυγής, plus kids' series). ERTFLIX (ERT's on-demand) comes from a catalogue snapshot refreshed about monthly from Greece (`npm run ertflix-snapshot`); its films only when you run Greekio yourself. Most ERTFLIX videos play only in Greece.
 - ANT1 episodes play only for viewers in Greece. MAD TV is in the code but hidden for now, because its stream doesn't start in Stremio or Nuvio.
 
 ## How the hosted version works
@@ -226,7 +226,7 @@ src/addon.js           manifest + catalog/meta/stream handlers, shared by the se
 src/index.js           local server (npm start) around src/addon.js
 src/configure.js       the configure page (English/Greek)
 src/channels/index.js  loads every module in src/channels/
-src/channels/*.js      one module per channel (megatv, ertflix, alpha, ant1, star, skai, open: series too; ert, mak, action24, vouli, mad, cyprus: live)
+src/channels/*.js      one module per channel (megatv, ertflix, ertarchive, alpha, ant1, star, skai, open: series too; ert, mak, action24, one, kontra, groovy, vouli, mad, cyprus, regional: live)
 src/lib/options.js     install options from the configure page (in the install URL: /kids-el-xskai/manifest.json)
 src/lib/extras.js      the optional extra channel groups
 src/lib/live.js        helper for live channels
@@ -282,5 +282,7 @@ Greekio is free software under the [GNU Affero General Public License v3.0 or la
   - Wikimedia Commons, CC BY-SA 4.0: ["Mega News.png"](https://commons.wikimedia.org/wiki/File:Mega_News.png) and ["OpenLogo.svg"](https://commons.wikimedia.org/wiki/File:OpenLogo.svg). The tiles `mega-news.png` and `open.png` are derived from them and are also CC BY-SA 4.0.
   - Βουλή TV: the Hellenic Parliament's own logo (hellenicparliament.gr).
   - ERT Kids: the ERT Kids logo (image supplied by the project owner; assets/logo-sources/ertkids.png). MAD TV: mad.gr's own logo. Sigma: sigmatv.com's own logo.
+- ONE, Kontra, Groovy and the Regional channels have plain text tiles (the channel's name on a solid colour, `scripts/make-text-tiles.js`), because none of their logos has a free licence.
+- The Regional feed list was first taken from the playlist in [tninis/greek-tv-resources](https://github.com/tninis/greek-tv-resources) (facts only, no code or images) and checked again against the channels' players.
 - Radio tiles (`assets/logos/radio-*.png`, built by `scripts/make-radio-tiles.js`) are the stations' logos on a square background; the logos are the stations' trademarks. Sources are listed per file in `assets/logo-sources/radio/SOURCES.txt`: Wikimedia Commons, marked public domain, for Athens DeeJay, ΕΡΤ Πρώτο, Δεύτερο, Τρίτο, ΕΡΑ Σπορ, Kosmos, Λάμψη and ΣΚΑΪ 100.3; the stations' own websites for Hit, Music, Μάχη, Menta, Pepper, Love, Real FM, Μελωδία and Sfera.
 - IMDb ids in `data/imdb-map.json` come from Wikidata (CC0), IMDb and Cinemeta.
