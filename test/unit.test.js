@@ -102,3 +102,35 @@ test('liveFilter and filterQuality', () => {
   const one = [{ name: 'Greekio · Alpha' }]
   assert.deepStrictEqual(options.filterQuality(one, options.parse('q1080')), one)
 })
+
+const robots = require('../src/lib/robots')
+
+test('robots.txt parsing: our group or *, longest match, Allow on ties, crawl delay', () => {
+  const open = robots.parse('User-agent: *\nAllow: /\nDisallow: /templates/\nDisallow: /news')
+  assert.strictEqual(robots.allowedBy(open.rules, '/shows'), true)
+  assert.strictEqual(robots.allowedBy(open.rules, '/templates/data/player?cid=1'), false)
+  const ant1 = robots.parse('User-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nAllow: /\nCrawl-delay: 20')
+  assert.strictEqual(robots.allowedBy(ant1.rules, '/shows'), true)
+  assert.strictEqual(ant1.delay, 20)
+  const ours = robots.parse('User-agent: *\nDisallow: /\n\nUser-agent: Greekio\nDisallow: /private')
+  assert.strictEqual(robots.allowedBy(ours.rules, '/shows'), true, 'the Greekio group replaces *')
+  const wild = robots.parse('User-agent: *\nDisallow: /*?*feed=\nDisallow: /feed/\nAllow: /feed/$\nDisallow:')
+  assert.strictEqual(robots.allowedBy(wild.rules, '/x?a=1&feed=rss'), false)
+  assert.strictEqual(robots.allowedBy(wild.rules, '/feed/'), true)
+  assert.strictEqual(robots.allowedBy(wild.rules, '/feed/atom'), false)
+  assert.deepStrictEqual(robots.parse('').rules, [])
+})
+
+test('uaFetch says Greekio first, then retries as a browser when refused', async () => {
+  const http = require('../src/lib/http')
+  const seen = []
+  const real = global.fetch
+  global.fetch = async (url, opts) => { seen.push(opts.headers['User-Agent']); return new Response('', { status: seen.length === 1 ? 403 : 200 }) }
+  try {
+    const r = await http.uaFetch('https://example.test/x')
+    assert.strictEqual(r.status, 200)
+    assert.match(seen[0], /^Greekio\//)
+    assert.strictEqual(seen[1], http.BROWSER_UA)
+    assert.strictEqual(http.fallbackReport()['example.test'], 1)
+  } finally { global.fetch = real }
+})

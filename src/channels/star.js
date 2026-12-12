@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Star (star.gr/tv): live HLS, series and entertainment shows with their episodes (HLS, up to 1080p).
 // Reads the site's public HTML. A show's episodes are on its page and its "tag_<n>" listings.
-const { cached, getHtml, normalise, UA } = require('../lib/http')
+const { cached, getHtml, normalise, UA, uaFetch } = require('../lib/http')
 const { liveChannel } = require('../lib/live')
 
 const BASE = 'https://www.star.gr'
@@ -143,7 +143,7 @@ async function getStreams (id) {
     if (!key) return []
     let url = `https://deliver2.siliconweb.com/kwik/star.m3u8?key=${encodeURIComponent(key)}`
     // The kwik link redirects to the real playlist; hand the player the final URL.
-    const res = await fetch(url, { method: 'HEAD', redirect: 'manual', headers: { 'User-Agent': UA } }).catch(() => null)
+    const res = await uaFetch(url, { method: 'HEAD', redirect: 'manual', headers: { 'User-Agent': UA } }).catch(() => null)
     const loc = res && res.headers.get('location')
     if (loc) url = new URL(loc, url).toString()
     const title = tidy($('meta[property="og:title"]').attr('content'))

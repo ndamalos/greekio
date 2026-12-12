@@ -3,7 +3,7 @@
 // The site's own endpoints: /templates/data/PlayerDataGraphQL_v2 (one video) and
 // /templates/data/WEBTVvideosPerCategory (a show's videos, 15 a page, cursor paging).
 // antenna.gr plays only a show's latest episodes for free; older ones link to ANT1+ (account only).
-const { cached, getHtml, normalise, UA } = require('../lib/http')
+const { cached, getHtml, normalise, UA, siteFetch } = require('../lib/http')
 const { liveChannel } = require('../lib/live')
 
 const BASE = 'https://www.antenna.gr'
@@ -30,7 +30,7 @@ const slugOf = (href) => {
 
 async function playerData (cid) {
   return cached('ant1:player:' + cid, 12 * 60 * 60 * 1000, async () => {
-    const res = await fetch(`${BASE}/templates/data/PlayerDataGraphQL_v2?cid=${encodeURIComponent(cid)}`, { headers: { 'User-Agent': UA } })
+    const res = await siteFetch(`${BASE}/templates/data/PlayerDataGraphQL_v2?cid=${encodeURIComponent(cid)}`, { headers: { 'User-Agent': UA } })
     if (!res.ok) throw new Error(`${res.status} for player data ${cid}`)
     return res.json()
   })

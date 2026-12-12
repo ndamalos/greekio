@@ -2,7 +2,7 @@
 // Open (tvopen.gr): live HLS, shows and series with their episodes (HLS from Open's VOD CDN).
 // The site's own endpoints: /templates/data/showVideos (a show's videos, paged) and
 // /templates/data/player?cid= (one video's stream).
-const { cached, getHtml, normalise, UA } = require('../lib/http')
+const { cached, getHtml, normalise, UA, siteFetch } = require('../lib/http')
 const { liveChannel } = require('../lib/live')
 
 const BASE = 'https://www.tvopen.gr'
@@ -115,7 +115,7 @@ async function getStreams (id) {
   const cid = id.split(':')[3]
   if (!/^\d+$/.test(cid || '')) return []
   return cached('open:stream:' + id, 12 * 60 * 60 * 1000, async () => {
-    const res = await fetch(`${BASE}/templates/data/player?cid=${cid}`, { headers: { 'User-Agent': UA } })
+    const res = await siteFetch(`${BASE}/templates/data/player?cid=${cid}`, { headers: { 'User-Agent': UA } })
     if (!res.ok) return []
     const d = JSON.parse(await res.text())
     if (/contentremoved/.test(d.stream || '')) return []

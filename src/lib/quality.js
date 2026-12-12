@@ -9,7 +9,7 @@
 // the chosen variant carries its own audio: a variant whose AUDIO group points to a
 // separate audio playlist (EXT-X-MEDIA ... URI=) would play silent on its own. Subtitle
 // tracks that live only in the master (EXT-X-MEDIA TYPE=SUBTITLES) are not in the variant.
-const { UA, cached } = require('./http')
+const { UA, cached, uaFetch } = require('./http')
 
 const TARGET = 1080
 const TTL = 12 * 60 * 60 * 1000
@@ -52,7 +52,7 @@ function variantFor (stream) {
   const extra = stream.behaviorHints && stream.behaviorHints.proxyHeaders && stream.behaviorHints.proxyHeaders.request
   return cached('quality:' + stream.url, TTL, async () => {
     try {
-      const r = await fetch(stream.url, { headers: { 'User-Agent': UA, ...(extra || {}) }, signal: AbortSignal.timeout(10000) })
+      const r = await uaFetch(stream.url, { headers: { 'User-Agent': UA, ...(extra || {}) }, signal: AbortSignal.timeout(10000) })
       if (!r.ok) return null
       const text = await r.text()
       // Resolve against the address we were given when that works: after a redirect the
@@ -66,7 +66,7 @@ function variantFor (stream) {
 
 async function isPlaylist (url, extra) {
   try {
-    const r = await fetch(url, { headers: { 'User-Agent': UA, ...(extra || {}) }, signal: AbortSignal.timeout(10000) })
+    const r = await uaFetch(url, { headers: { 'User-Agent': UA, ...(extra || {}) }, signal: AbortSignal.timeout(10000) })
     return r.ok && (await r.text()).includes('#EXTM3U')
   } catch { return false }
 }

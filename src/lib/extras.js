@@ -12,7 +12,14 @@
 
 const GROUPS = [
   { key: 'kids', title: 'ERT Kids', en: 'ERT Kids' },
-  { key: 'sports', title: 'ERT Sports 1-4 (μόνο όταν μεταδίδουν)', en: 'ERT Sports 1-4 (only while they broadcast)' },
+  {
+    key: 'sports',
+    title: 'ERT Sports 1-4 (μόνο όταν μεταδίδουν)',
+    en: 'ERT Sports 1-4 (only while they broadcast)',
+    // Shown under the checkbox: sports rights are stricter, so this one is the user's call.
+    warnEl: 'Οι αθλητικές μεταδόσεις έχουν συχνά αυστηρότερα δικαιώματα. Τις ενεργοποιείς με δική σου ευθύνη.',
+    warnEn: 'Sports broadcasts often come with stricter rights. Turn them on at your own risk.'
+  },
   { key: 'starint', title: 'Star International', en: 'Star International' },
   { key: 'cyprus', title: 'Κύπρος: ΡΙΚ 1, ΡΙΚ 2, ΡΙΚ HD, ΡΙΚ Sat, Omega, Sigma, ANT1 Cyprus', en: 'Cyprus: RIK 1, RIK 2, RIK HD, RIK Sat, Omega, Sigma, ANT1 Cyprus' }
 ]

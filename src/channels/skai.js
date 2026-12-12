@@ -2,7 +2,7 @@
 // Skai (skai.gr/tv): live HLS, series, shows and documentaries with their episodes (HLS from videostream.skai.gr).
 // Reads the site's public HTML: each show/episode page carries its data as `var data = {...}`.
 const cheerio = require('cheerio')
-const { cached, normalise, UA } = require('../lib/http')
+const { cached, normalise, UA, siteFetch } = require('../lib/http')
 const { liveChannel } = require('../lib/live')
 
 const BASE = 'https://www.skai.gr'
@@ -25,7 +25,7 @@ async function text (path) {
   active++
   try {
     for (let attempt = 0; ; attempt++) {
-      const res = await fetch(BASE + path, { headers: { 'User-Agent': UA, 'Accept-Language': 'el-GR,el;q=0.9' } })
+      const res = await siteFetch(BASE + path, { headers: { 'User-Agent': UA, 'Accept-Language': 'el-GR,el;q=0.9' } })
       if (res.status === 429 && attempt < 4) { await sleep(1000 * 2 ** attempt); continue }
       if (res.status === 404) return null
       if (!res.ok) throw new Error(`${res.status} for ${path}`)

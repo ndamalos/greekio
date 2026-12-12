@@ -66,7 +66,8 @@ function configurePage (manifest, chans) {
           <td><input type="checkbox" data-show="${esc(c.key)}" checked aria-label="${esc(c.name)}"></td>
           <td>${c.series ? `<input type="checkbox" data-row="${esc(c.key)}" aria-label="${esc(c.name)}">` : ''}</td></tr>`).join('')
   const groups = GROUPS.map(g => `
-      <label><input type="checkbox" data-extra="${g.key}"> <span data-en="${esc(g.en)}" data-el="${esc(g.title)}">${esc(g.en)}</span></label>`).join('')
+      <label><input type="checkbox" data-extra="${g.key}"> <span data-en="${esc(g.en)}" data-el="${esc(g.title)}">${esc(g.en)}</span>${g.warnEn ? `
+        <small class="warn" data-en="${esc(g.warnEn)}" data-el="${esc(g.warnEl)}">${esc(g.warnEn)}</small>` : ''}</label>`).join('')
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(manifest.name)}: install</title>
@@ -94,6 +95,7 @@ function configurePage (manifest, chans) {
   td input[type=checkbox] { margin: 0; }
   input:disabled { opacity: .35; }
   .muted { color: var(--muted); font-size: .9rem; }
+  .warn { display: block; margin: .15rem 0 0 2rem; color: #f0b45b; font-size: .85rem; }
   code { display: block; word-break: break-all; background: #0b0c0e; padding: .7rem; border-radius: 8px; margin: .5rem 0 .7rem; }
   a.btn, button.btn { display: inline-block; margin: .2rem .4rem .2rem 0; padding: .65rem 1.1rem; border-radius: 8px; border: 0; background: var(--accent); color: #fff; text-decoration: none; font-size: 1rem; cursor: pointer; }
   button.alt { background: #33363e; }
