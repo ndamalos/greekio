@@ -131,6 +131,8 @@ async function checkShow (channel, show) {
 async function probe (url) {
   try {
     const r = await uaFetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15000) })
+    // Radio is an endless audio stream: the answer's type is enough, never read the body.
+    if (/^audio\//i.test(r.headers.get('content-type') || '')) { await r.body?.cancel(); return r.ok }
     return r.ok && (await r.text()).includes('#EXTM3U')
   } catch { return false }
 }

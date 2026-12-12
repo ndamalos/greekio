@@ -57,9 +57,9 @@ async function manifest (env, origin, opts) {
 }
 
 async function catalog (env, origin, type, id, extra, opts) {
-  if (id === 'gr-live') {
+  if (id === 'gr-live' || id === 'gr-radio') {
     const live = await data(env, origin, 'live.json') || []
-    return { metas: options.liveFilter(live, opts).map(f => f.meta), cacheMaxAge: 300 }
+    return { metas: options.liveFilter(live, opts, id === 'gr-radio' ? 'radio' : 'live').map(f => f.meta), cacheMaxAge: 300 }
   }
   if (id.startsWith('gr-shows') || id === 'gr-search') {
     const { metas = [], channels = [] } = await data(env, origin, 'catalog/gr-shows.json') || {}

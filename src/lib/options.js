@@ -7,6 +7,7 @@
 //   el                           Greek row names and description (default English)
 //   q1080 | qauto                only the "1080p" or only the "Auto" stream (default both)
 //   nolive | noseries            leave the Live row / the Series rows off the Board
+//   noradio                      leave the Radio row off the Board
 //   x<channel>                   hide a channel from the rows (it stays in search)
 //   r<channel>                   give a channel's series their own row
 //
@@ -16,8 +17,8 @@
 // Used by the local server (src/index.js, src/addon.js) and by the Worker.
 const extras = require('./extras')
 
-const FLAGS = ['el', 'q1080', 'qauto', 'nolive', 'noseries']
-const DEFAULTS = Object.freeze({ extras: [], lang: 'en', quality: 'both', noLive: false, noSeries: false, hide: [], rows: [] })
+const FLAGS = ['el', 'q1080', 'qauto', 'nolive', 'noseries', 'noradio']
+const DEFAULTS = Object.freeze({ extras: [], lang: 'en', quality: 'both', noLive: false, noSeries: false, noRadio: false, hide: [], rows: [] })
 
 // "kids-el-xskai" -> options, or null if any token is unknown (so "catalog", "meta" etc.
 // are never taken for options).
@@ -31,6 +32,7 @@ function parse (segment) {
     else if (t === 'qauto') o.quality = 'auto'
     else if (t === 'nolive') o.noLive = true
     else if (t === 'noseries') o.noSeries = true
+    else if (t === 'noradio') o.noRadio = true
     else if (/^x[a-z0-9]+$/.test(t)) o.hide.push(t.slice(1))
     else if (/^r[a-z0-9]+$/.test(t)) o.rows.push(t.slice(1))
     else return null
@@ -51,6 +53,7 @@ function format (o) {
     o.quality === 'auto' && 'qauto',
     o.noLive && 'nolive',
     o.noSeries && 'noseries',
+    o.noRadio && 'noradio',
     ...[...new Set(o.hide || [])].sort().map(k => 'x' + k),
     ...[...new Set(o.rows || [])].filter(k => !(o.hide || []).includes(k)).sort().map(k => 'r' + k)
   ].filter(Boolean).join('-')
@@ -65,8 +68,8 @@ const isDefault = (o) => format(o) === ''
 const splitSeries = (o) => o.noSeries || o.hide.length > 0 || o.rows.length > 0
 
 const TEXT = {
-  en: { live: 'Live', series: 'Series', movies: 'Movies', search: 'Greekio search', own: (n) => `${n} Series`, desc: 'Live TV and series from Greek channels. Channels: ' },
-  el: { live: 'Live', series: 'Σειρές', movies: 'Ταινίες', search: 'Αναζήτηση Greekio', own: (n) => `${n} Σειρές`, desc: 'Ζωντανή τηλεόραση και σειρές από ελληνικά κανάλια. Κανάλια: ' }
+  en: { live: 'Live', radio: 'Radio', series: 'Series', movies: 'Movies', search: 'Greekio search', own: (n) => `${n} Series`, desc: 'Live TV, radio and series from Greek channels. Channels: ' },
+  el: { live: 'Live', radio: 'Ραδιόφωνο', series: 'Σειρές', movies: 'Ταινίες', search: 'Αναζήτηση Greekio', own: (n) => `${n} Σειρές`, desc: 'Ζωντανή τηλεόραση, ραδιόφωνο και σειρές από ελληνικά κανάλια. Κανάλια: ' }
 }
 
 // The manifest for one install. chans: [{ key, name, series }] in row order.
@@ -75,6 +78,7 @@ function manifestFor (base, o, chans) {
   const search = [{ name: 'search', isRequired: false }]
   const catalogs = []
   if (!o.noLive) catalogs.push({ type: 'tv', id: 'gr-live', name: t.live })
+  if (!o.noRadio) catalogs.push({ type: 'tv', id: 'gr-radio', name: t.radio })
   if (!splitSeries(o)) {
     catalogs.push({ type: 'series', id: 'gr-shows', name: t.series, extra: search })
   } else {
@@ -111,10 +115,12 @@ function seriesCatalog (id, shows, o, search, prefiltered = false) {
   return []
 }
 
-// Live row: main channels plus the picked extras, minus hidden channels.
-// feeds: [{ meta, group }] (group = extras key or null).
-const liveFilter = (feeds, o) => feeds.filter(f =>
-  (!f.group || o.extras.includes(f.group)) && !o.hide.includes(String(f.meta.id).split(':')[0]))
+// Live row: main channels plus the picked extras, minus hidden channels. Radio row
+// (row 'radio'): the feeds in group 'radio'. feeds: [{ meta, group }] (group = extras
+// key, 'radio' or null).
+const liveFilter = (feeds, o, row = 'live') => feeds.filter(f => row === 'radio'
+  ? f.group === 'radio'
+  : f.group !== 'radio' && (!f.group || o.extras.includes(f.group)) && !o.hide.includes(String(f.meta.id).split(':')[0]))
 
 // "1080p only" / "Auto only": drops the other choice where lib/quality.js made both.
 function filterQuality (streams, o) {

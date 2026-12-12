@@ -68,16 +68,17 @@ test('options.parse / format round trip, unknown tokens rejected', () => {
 test('manifestFor: default rows, own rows, search-only catalog, language', () => {
   const base = { name: 'Greekio', behaviorHints: { configurable: true } }
   const d = options.manifestFor(base, options.DEFAULTS, CHANS)
-  assert.deepStrictEqual(ids(d), ['gr-live', 'gr-shows', 'gr-movies'])
-  assert.strictEqual(d.catalogs[1].name, 'Series')
+  assert.deepStrictEqual(ids(d), ['gr-live', 'gr-radio', 'gr-shows', 'gr-movies'])
+  assert.strictEqual(d.catalogs[2].name, 'Series')
   assert.strictEqual(d.behaviorHints.configurable, true)
-  const o = options.manifestFor(base, options.parse('el-nolive-rmegatv'), CHANS)
+  const o = options.manifestFor(base, options.parse('el-nolive-noradio-rmegatv'), CHANS)
   assert.deepStrictEqual(ids(o), ['gr-shows', 'gr-shows-megatv', 'gr-search', 'gr-movies'])
   assert.strictEqual(o.catalogs[1].name, 'MEGA Σειρές')
   assert.strictEqual(o.behaviorHints.configurable, false)
   assert.ok(!o.catalogs[0].extra, 'the Board row has no search, gr-search does')
-  assert.deepStrictEqual(ids(options.manifestFor(base, options.parse('rmegatv-rskai'), CHANS)), ['gr-live', 'gr-shows-megatv', 'gr-shows-skai', 'gr-search', 'gr-movies'])
-  assert.deepStrictEqual(ids(options.manifestFor(base, options.parse('noseries'), CHANS)), ['gr-live', 'gr-search', 'gr-movies'])
+  assert.deepStrictEqual(ids(options.manifestFor(base, options.parse('rmegatv-rskai'), CHANS)), ['gr-live', 'gr-radio', 'gr-shows-megatv', 'gr-shows-skai', 'gr-search', 'gr-movies'])
+  assert.deepStrictEqual(ids(options.manifestFor(base, options.parse('noseries-noradio'), CHANS)), ['gr-live', 'gr-search', 'gr-movies'])
+  assert.strictEqual(options.manifestFor(base, options.parse('el'), CHANS).catalogs[1].name, 'Ραδιόφωνο')
 })
 
 test('seriesCatalog: hidden channels stay searchable, own rows split out', () => {
@@ -94,7 +95,9 @@ test('seriesCatalog: hidden channels stay searchable, own rows split out', () =>
 
 test('liveFilter and filterQuality', () => {
   const feeds = [{ meta: { id: 'ert:ert1' }, group: null }, { meta: { id: 'ert:kids' }, group: 'kids' }, { meta: { id: 'skai:live' }, group: null }]
-  assert.deepStrictEqual(options.liveFilter(feeds, options.parse('kids-xskai')).map(f => f.meta.id), ['ert:ert1', 'ert:kids'])
+  const feeds2 = [...feeds, { meta: { id: 'radio:hit889' }, group: 'radio' }]
+  assert.deepStrictEqual(options.liveFilter(feeds2, options.parse('kids-xskai')).map(f => f.meta.id), ['ert:ert1', 'ert:kids'])
+  assert.deepStrictEqual(options.liveFilter(feeds2, options.DEFAULTS, 'radio').map(f => f.meta.id), ['radio:hit889'], 'radio only in its own row')
   const both = [{ name: 'Greekio · MEGA · 1080p' }, { name: 'Greekio · MEGA · Auto' }]
   assert.deepStrictEqual(options.filterQuality(both, options.parse('q1080')).map(s => s.name), ['Greekio · MEGA · 1080p'])
   assert.deepStrictEqual(options.filterQuality(both, options.parse('qauto')).map(s => s.name), ['Greekio · MEGA · Auto'])

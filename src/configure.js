@@ -16,6 +16,7 @@ const T = {
     rows: 'Rows on the Board',
     rowLive: 'Live channels',
     rowSeries: 'Series',
+    rowRadio: 'Radio (Greek stations)',
     channels: 'Channels',
     channelsNote: 'Untick a channel to hide it from the rows. Hidden channels still show up in search. "Own row" gives a channel\'s series a row of their own.',
     colChannel: 'Channel',
@@ -39,6 +40,7 @@ const T = {
     rows: 'Γραμμές στην αρχική',
     rowLive: 'Ζωντανά κανάλια',
     rowSeries: 'Σειρές',
+    rowRadio: 'Ραδιόφωνο (ελληνικοί σταθμοί)',
     channels: 'Κανάλια',
     channelsNote: 'Ξετίκαρε ένα κανάλι για να μη φαίνεται στις γραμμές της αρχικής. Θα το βρίσκεις ακόμα στην αναζήτηση. Το "Δική του γραμμή" δίνει στις σειρές ενός καναλιού δική τους γραμμή.',
     colChannel: 'Κανάλι',
@@ -116,6 +118,7 @@ function configurePage (manifest, chans) {
       <h2 data-t="rows"></h2>
       <label><input type="checkbox" id="live" checked> <span data-t="rowLive"></span></label>
       <label><input type="checkbox" id="series" checked> <span data-t="rowSeries"></span></label>
+      <label><input type="checkbox" id="radio" checked> <span data-t="rowRadio"></span></label>
     </section>
     <section>
       <h2 data-t="channels"></h2>
@@ -151,7 +154,7 @@ function configurePage (manifest, chans) {
   const $$ = (sel) => [...document.querySelectorAll(sel)]
   let lang = 'en'
 
-  // Same tokens as src/lib/options.js: extras, el, q1080|qauto, nolive, noseries, x<ch>, r<ch>.
+  // Same tokens as src/lib/options.js: extras, el, q1080|qauto, nolive, noseries, noradio, x<ch>, r<ch>.
   function readUrl () {
     const seg = location.pathname.replace(/\\/configure\\/?$/, '').split('/').filter(Boolean).pop() || ''
     for (const t of seg.split('-')) {
@@ -161,6 +164,7 @@ function configurePage (manifest, chans) {
       else if (t === 'q1080' || t === 'qauto') f.querySelector('input[name=q][value="' + (t === 'q1080' ? '1080p' : 'auto') + '"]').checked = true
       else if (t === 'nolive') box('#live')
       else if (t === 'noseries') box('#series')
+      else if (t === 'noradio') box('#radio')
       else if (/^x[a-z0-9]+$/.test(t)) box('[data-show="' + t.slice(1) + '"]')
       else if (/^r[a-z0-9]+$/.test(t)) box('[data-row="' + t.slice(1) + '"]')
     }
@@ -175,6 +179,7 @@ function configurePage (manifest, chans) {
       q === '1080p' && 'q1080', q === 'auto' && 'qauto',
       !document.getElementById('live').checked && 'nolive',
       !document.getElementById('series').checked && 'noseries',
+      !document.getElementById('radio').checked && 'noradio',
       ...hide.map(k => 'x' + k),
       ...on('[data-row]').map(b => b.dataset.row).filter(k => !hide.includes(k)).sort().map(k => 'r' + k)
     ].filter(Boolean).join('-')

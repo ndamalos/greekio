@@ -11,7 +11,8 @@ const files = {
   '/data/live.json': [
     { meta: { id: 'ert:ert1', type: 'tv', name: 'ΕΡΤ1' }, group: null, streams: [{ url: 'https://example/ert1.m3u8' }] },
     { meta: { id: 'ert:kids', type: 'tv', name: 'ERT Kids' }, group: 'kids', streams: [{ url: 'https://example/kids.m3u8' }] },
-    { meta: { id: 'ant1:live', type: 'tv', name: 'ANT1' }, group: null, streams: [{ url: 'https://example/ant1.m3u8' }] }
+    { meta: { id: 'ant1:live', type: 'tv', name: 'ANT1' }, group: null, streams: [{ url: 'https://example/ant1.m3u8' }] },
+    { meta: { id: 'radio:hit889', type: 'tv', name: 'Hit 88.9' }, group: 'radio', streams: [{ url: 'https://example/hit' }] }
   ],
   '/data/channels.json': [{ key: 'ert', name: 'ERT', series: false, live: true }, { key: 'megatv', name: 'MEGA', series: true, live: true }, { key: 'alpha', name: 'Alpha', series: true, live: true }],
   '/data/catalog/gr-shows.json': { metas: [{ id: 'tt1', name: 'Το Νησί' }, { id: 'alpha:series:x', name: 'Άλλο' }], channels: ['megatv', 'alpha'] },
@@ -41,6 +42,8 @@ test('manifest, with and without extras', async () => {
 test('live row follows the picked extras', async () => {
   assert.deepStrictEqual((await get('/catalog/tv/gr-live.json')).metas.map(m => m.id), ['ert:ert1', 'ant1:live'])
   assert.deepStrictEqual((await get('/kids/catalog/tv/gr-live.json')).metas.map(m => m.id), ['ert:ert1', 'ert:kids', 'ant1:live'])
+  assert.deepStrictEqual((await get('/catalog/tv/gr-radio.json')).metas.map(m => m.id), ['radio:hit889'])
+  assert.deepStrictEqual((await get('/stream/tv/radio:hit889.json')).streams.map(s => s.url), ['https://example/hit'])
 })
 
 test('series row and accent-free search', async () => {
@@ -63,8 +66,8 @@ test('ANT1 on demand is not looked up for viewers outside Greece', async () => {
 
 test('install options: rows per channel, hidden channels, search, quality', async () => {
   const m = await get('/el-xalpha-rmegatv/manifest.json')
-  assert.deepStrictEqual(m.catalogs.map(c => c.id), ['gr-live', 'gr-shows-megatv', 'gr-search', 'gr-movies'])
-  assert.strictEqual(m.catalogs[1].name, 'MEGA Σειρές')
+  assert.deepStrictEqual(m.catalogs.map(c => c.id), ['gr-live', 'gr-radio', 'gr-shows-megatv', 'gr-search', 'gr-movies'])
+  assert.strictEqual(m.catalogs[2].name, 'MEGA Σειρές')
   assert.deepStrictEqual((await get('/el-xalpha-rmegatv/catalog/series/gr-shows-megatv.json')).metas.map(x => x.id), ['tt1'])
   const s = await get('/xmegatv/catalog/series/gr-search/search=' + encodeURIComponent('νησι') + '.json')
   assert.deepStrictEqual(s.metas.map(x => x.id), ['tt1'], 'hidden channels are still found by search')
