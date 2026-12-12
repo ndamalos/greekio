@@ -23,9 +23,19 @@ Greekio is a [Stremio](https://www.stremio.com/) add-on (it works in Nuvio too) 
 
 ## Screenshots
 
-| Configure page (English) | Configure page (Greek, with options picked) |
+**Stremio**
+
+| Live channels | Greek series |
 |---|---|
-| <img src="docs/screenshots/configure.png" alt="Greekio configure page in English" width="380"> | <img src="docs/screenshots/configure-el.png" alt="Greekio configure page in Greek" width="380"> |
+| <img src="docs/screenshots/stremio-live.jpg" alt="Greekio's Live channels in Stremio" width="420"> | <img src="docs/screenshots/stremio-series.jpg" alt="Greekio's series in Stremio" width="420"> |
+| **A show's episodes** | **Greekio's streams (1080p and Auto)** |
+| <img src="docs/screenshots/stremio-episodes.jpg" alt="A show's episodes in Stremio" width="420"> | <img src="docs/screenshots/stremio-streams.jpg" alt="Greekio streams for an episode in Stremio" width="420"> |
+
+**Nuvio** and the **configure page**
+
+| Live channels in Nuvio | Configure page (English) | Configure page (Greek) |
+|---|---|---|
+| <img src="docs/screenshots/nuvio-live.jpg" alt="Greekio's Live channels in Nuvio" width="300"> | <img src="docs/screenshots/configure.png" alt="Greekio configure page in English" width="220"> | <img src="docs/screenshots/configure-el.png" alt="Greekio configure page in Greek" width="220"> |
 
 ## Install
 

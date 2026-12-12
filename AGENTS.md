@@ -28,7 +28,7 @@ scripts/ai-fix.js, ai-review.js, gemini.js, github.js, weekly-report.js  automat
 worker/                 Cloudflare Worker that serves the build (src/index.js routes, resolve.js, stats.js, shard.js)
 .github/                workflows, dependabot.yml, greekio.json (automation settings)
 test/                   offline tests: npm test
-docs/screenshots/       README screenshots (configure.png and configure-el.png are rendered from src/configure.js with headless Chrome, with location.origin swapped for the hosted URL; retake them when the page changes)
+docs/screenshots/       README screenshots (configure.png and configure-el.png are rendered from src/configure.js with headless Chrome, with location.origin swapped for the hosted URL; retake them when the page changes; stremio-*.jpg and nuvio-*.jpg are app screenshots from Nikos's PC, other add-ons' streams painted over)
 src/configure.js        /configure page (English/Greek): install options, shows the install URL; reads options from its own URL
 src/check.js            npm run check: probes every live feed and a sample of each channel
 src/map-imdb.js         npm run map-imdb: matches our shows to IMDb ids via Cinemeta
