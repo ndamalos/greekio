@@ -41,8 +41,11 @@ const CACHE_DAYS = Number(process.env.STREAM_CACHE_DAYS || 7)
 // nightly job has a 120-minute limit, which also covers the deploy).
 const BUDGET_MIN = Number(process.env.BUILD_BUDGET_MIN || 75)
 // Channels left out of the hosted build. ERTFLIX's API refuses GitHub's runners and
-// Cloudflare alike (Dec 2026), so it only works in the local server for now.
-const SKIP = (process.env.BUILD_SKIP || 'ertflix').split(',').map(s => s.trim()).filter(Boolean)
+// Cloudflare alike (Dec 2026), so the build reads data/ertflix-snapshot.json instead
+// (npm run ertflix-snapshot, run in Greece and committed); without that file it is skipped.
+const HAS_ERTFLIX_SNAPSHOT = fs.existsSync(path.join(ROOT, 'data', 'ertflix-snapshot.json'))
+if (HAS_ERTFLIX_SNAPSHOT && !process.env.ERTFLIX_SOURCE) process.env.ERTFLIX_SOURCE = 'snapshot'
+const SKIP = (process.env.BUILD_SKIP ?? (HAS_ERTFLIX_SNAPSHOT ? '' : 'ertflix')).split(',').map(s => s.trim()).filter(Boolean)
 // Resolved by the Worker at play time (geo-dependent or short-lived URLs).
 const WORKER_RESOLVE = ['ant1', 'mad']
 // Live feeds left out of the hosted build. MAD TV: the Worker gets Kick's playlist

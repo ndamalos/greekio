@@ -5,7 +5,23 @@
 // ertflix.gr runs on Nagra OpenTV. Like the website, the add-on first gets a guest
 // token (POST /ias/v2/anonymoustoken), then reads the same catalogue endpoints.
 // Only DRM-free videos (".../bpk-vod/vod-nodrm/...") are offered: the rest need Nagra DRM.
+const fs = require('fs')
+const path = require('path')
 const { cached, normalise, UA, siteFetch } = require('../lib/http')
+
+// ERTFLIX's API refuses GitHub's US runners and Cloudflare, so the hosted build reads a
+// snapshot instead: data/ertflix-snapshot.json, written by `npm run ertflix-snapshot`
+// on a computer in Greece (Nikos runs it about monthly) and committed. The stream URLs
+// in it carry no token and don't expire. ERTFLIX_SOURCE=snapshot makes this module
+// read only the snapshot (the build sets it when the file exists); otherwise it uses
+// the live API.
+const SNAPSHOT_FILE = path.join(__dirname, '..', '..', 'data', 'ertflix-snapshot.json')
+let snap = null
+function snapshot () {
+  if (process.env.ERTFLIX_SOURCE !== 'snapshot') return null
+  if (!snap) snap = JSON.parse(fs.readFileSync(SNAPSHOT_FILE, 'utf8'))
+  return snap
+}
 
 const API = 'https://api.ertflix.opentv.com'
 const IMG = 'https://imageservice.ertflix.opentv.com/images/v1/image'
@@ -108,6 +124,7 @@ const wallpaper = (id) => `${IMG}/movie/${id}/Wallpaper?aspect=16x9&width=1280`
 
 // --- catalogue ----------------------------------------------------------------
 async function seriesItems () {
+  if (snapshot()) return snapshot().series
   return cached('ertflix:series', 60 * 60 * 1000, async () => {
     const out = new Map()
     for (const c of await allRails(SERIES_RAILS)) {
@@ -128,6 +145,7 @@ async function seriesItems () {
 }
 
 async function movies () {
+  if (snapshot()) return snapshot().movies
   return cached('ertflix:movies', 60 * 60 * 1000, async () => {
     const out = new Map()
     for (const c of await allRails(MOVIE_RAILS)) {
@@ -164,6 +182,12 @@ async function searchMovies (query) {
 
 // --- meta ---------------------------------------------------------------------
 async function seriesMeta (id) {
+  const sn = snapshot()
+  if (sn) {
+    const meta = sn.metas[id]
+    if (!meta) return { meta: null, urls: new Map() }
+    return { meta, urls: new Map(meta.videos.map(v => [v.id, sn.urls[v.id]]).filter(([, u]) => u)) }
+  }
   return cached('ertflix:meta:' + id, 30 * 60 * 1000, async () => {
     const seriesId = id.split(':')[1]
     const card = (await seriesItems()).find(s => s.id === id) || {}
@@ -242,9 +266,30 @@ async function getStreams (id) {
   }]
 }
 
+// Everything the hosted build needs, from the live API (scripts/ertflix-snapshot.js).
+async function takeSnapshot (log = () => {}) {
+  const series = await seriesItems()
+  const metas = {}
+  const urls = {}
+  let i = 0
+  for (const s of series) {
+    try {
+      const { meta, urls: u } = await seriesMeta(s.id)
+      if (meta && meta.videos.length) {
+        metas[s.id] = meta
+        for (const [k, v] of u) urls[k] = v
+      }
+    } catch (e) { log(`${s.id}: ${e.message}`) }
+    if (++i % 10 === 0) log(`${i}/${series.length} series`)
+  }
+  return { built: new Date().toISOString(), series: series.filter(s => metas[s.id]), metas, urls, movies: await movies() }
+}
+
 module.exports = {
   key: KEY,
   name: 'ERTFLIX',
+  takeSnapshot,
+  SNAPSHOT_FILE,
   listSeries,
   searchSeries,
   searchMovies,
