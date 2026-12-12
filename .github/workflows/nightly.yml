@@ -36,6 +36,7 @@ jobs:
         run: node scripts/build-static.js
         env:
           BASE_URL: https://greekio.ndamalos.workers.dev
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       - name: Check health
         id: health
         run: |
