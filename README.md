@@ -163,7 +163,8 @@ Greekio is free software under the [GNU Affero General Public License v3.0 or la
 - The license covers Greekio's code only.
 - Channel names, logos, programmes, posters and streams belong to their respective owners and are not covered by it.
 - Live-channel tiles (`assets/logos/`, built by `scripts/make-logos.js`) are the channels' logos on a square background. The logos are the broadcasters' trademarks. Sources:
-  - Wikimedia Commons, marked public domain (text logos) and trademarked: "ERT1 logo 2020.svg", "ERT 2 Spor Logo 2025.svg", "ERT3 logo 2020.svg", "ERT NEWS 2025.svg", "ERT World Logo 2020.svg", "ANT1 logo.svg", "Alpha TV logo.svg", "Star Channel Greece logo.svg", "Skai TV logo.svg", "Makedonia TV 2023.svg", "Action 24 new logo.jpg".
+  - Wikimedia Commons, marked public domain (text logos) and trademarked: "ERT1 logo 2020.svg", "ERT 2 Spor Logo 2025.svg", "ERT3 logo 2020.svg", "ERT NEWS 2025.svg", "ERT World Logo 2020.svg", "ANT1 logo.svg", "Alpha TV logo.svg", "Star Channel Greece logo.svg", "Skai TV logo.svg", "Makedonia TV 2023.svg", "Action 24 new logo.jpg", "ERTSPORTS logo 2020.svg", "Logo RIK 1 2017.svg", "Logo RIK 2 2017.svg", "Logo RIK 2017.svg", "Logo RIK Sat 2017.svg", "Omega tv logo 2021.png".
   - Wikimedia Commons, CC BY-SA 4.0: ["Mega News.png"](https://commons.wikimedia.org/wiki/File:Mega_News.png) and ["OpenLogo.svg"](https://commons.wikimedia.org/wiki/File:OpenLogo.svg). The tiles `mega-news.png` and `open.png` are derived from them and are also CC BY-SA 4.0.
   - Βουλή TV: the Hellenic Parliament's own logo (hellenicparliament.gr).
+  - ERT Kids: ERT's own site icon (ert.gr). MAD TV: mad.gr's own logo. Sigma: sigmatv.com's own logo.
 - IMDb ids in `data/imdb-map.json` come from Wikidata (CC0), IMDb and Cinemeta.

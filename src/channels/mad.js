@@ -3,6 +3,8 @@
 // (kick.com/madtvgreece); Mad has no YouTube live. Kick's public channel API gives the
 // current HLS playlist with a viewer token, the same one Kick's player gets, so the URL
 // is looked up when someone presses play and cached briefly.
+// Dec 2026: Kick's API refuses Node's fetch (403 "blocked by security policy"), so this
+// returns no stream for now and availability hides the feed.
 const { liveOnly } = require('../lib/live')
 const { cached, UA } = require('../lib/http')
 
