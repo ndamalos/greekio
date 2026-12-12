@@ -66,7 +66,7 @@ Ids are always prefixed `<key>:`. VOD HLS streams set `behaviorHints.notWebReady
 | mak | MAK TV | | live HLS only |
 | action24 | Action24 | | live only |
 | vouli | Vouli TV | | live only (its on-demand is YouTube-only) |
-| mad | MAD TV | | live only. Mad's site embeds Kick (kick.com/madtvgreece); the playlist URL (with Kick's viewer token) comes from Kick's public channel API at play time, cached 5 min. No YouTube live. **Blocked from Node** (Dec 2026): Kick answers Node's fetch with 403 "Request blocked by security policy" (curl gets 200), so MAD currently has no stream and availability hides it |
+| mad | MAD TV | | live only. Mad's site embeds Kick (kick.com/madtvgreece); the playlist URL (with Kick's viewer token) comes from Kick's public channel API at play time, cached 5 min. No YouTube live. **Blocked from Node** (Dec 2026): Kick answers Node's fetch with 403 "Request blocked by security policy" (curl gets 200), so MAD currently has no stream and availability hides it. Kick's official developer API (api.kick.com) gives only stream metadata, no playback URL, so it is no fix |
 | cyprus | extra `cyprus`: ΡΙΚ 1/2/HD/Sat, Omega, Sigma, ANT1 Cyprus | | live only, cloudskep / sigmatv HLS. RIK 1/2/HD are Cyprus-only (HTTP 451 from Greece); Sigma isn't 24/7 |
 
 Only ERTFLIX has movies. Details per channel are in the comments at the top of each module and in README.md.
