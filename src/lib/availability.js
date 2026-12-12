@@ -12,7 +12,7 @@
 // Refresh: every episode once a day; each show's newest episodes and new ones every hour.
 const fs = require('fs')
 const path = require('path')
-const { UA } = require('./http')
+const { UA, uaFetch } = require('./http')
 
 const FILE = path.join(__dirname, '..', '..', 'data', 'availability.json')
 const CONCURRENCY = Number(process.env.AVAILABILITY_CONCURRENCY || 2)
@@ -72,7 +72,7 @@ async function urlWorks (url, stream) {
   const headers = { 'User-Agent': UA, Range: 'bytes=0-1023' }
   const extra = stream.behaviorHints && stream.behaviorHints.proxyHeaders && stream.behaviorHints.proxyHeaders.request
   try {
-    const r = await fetch(url, { headers: { ...headers, ...(extra || {}) }, signal: AbortSignal.timeout(15000) })
+    const r = await uaFetch(url, { headers: { ...headers, ...(extra || {}) }, signal: AbortSignal.timeout(15000) })
     if (!(r.status === 200 || r.status === 206)) { await r.body?.cancel(); return false }
     if (/\.m3u8(\?|$)/i.test(url)) return (await r.text()).includes('#EXTM3U')
     await r.body?.cancel()
@@ -130,7 +130,7 @@ async function checkShow (channel, show) {
 
 async function probe (url) {
   try {
-    const r = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15000) })
+    const r = await uaFetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15000) })
     return r.ok && (await r.text()).includes('#EXTM3U')
   } catch { return false }
 }

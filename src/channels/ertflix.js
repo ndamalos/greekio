@@ -5,7 +5,7 @@
 // ertflix.gr runs on Nagra OpenTV. Like the website, the add-on first gets a guest
 // token (POST /ias/v2/anonymoustoken), then reads the same catalogue endpoints.
 // Only DRM-free videos (".../bpk-vod/vod-nodrm/...") are offered: the rest need Nagra DRM.
-const { cached, normalise, UA } = require('../lib/http')
+const { cached, normalise, UA, siteFetch } = require('../lib/http')
 
 const API = 'https://api.ertflix.opentv.com'
 const IMG = 'https://imageservice.ertflix.opentv.com/images/v1/image'
@@ -42,7 +42,7 @@ const MAX_RAIL_PAGES = 10 // 100 items a page
 let token = null
 async function guestToken (fresh) {
   if (!fresh && token && token.until > Date.now()) return token.value
-  const res = await fetch(API + '/ias/v2/anonymoustoken', {
+  const res = await siteFetch(API + '/ias/v2/anonymoustoken', {
     method: 'POST',
     headers: { tenantId: 'nagra', 'Content-Type': 'application/json', 'User-Agent': UA },
     body: '{}'
@@ -55,7 +55,7 @@ async function guestToken (fresh) {
 
 async function api (path) {
   for (let attempt = 0; attempt < 2; attempt++) {
-    const res = await fetch(API + path, {
+    const res = await siteFetch(API + path, {
       headers: {
         Authorization: 'Bearer ' + await guestToken(attempt > 0),
         'nv-tenant-id': 'nagra',

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Quick live check of every channel against its website: npm run check
 const { channels, liveItems } = require('./channels')
-const { UA } = require('./lib/http')
+const { UA, uaFetch } = require('./lib/http')
 const availability = require('./lib/availability')
 const { variantFor } = require('./lib/quality')
 
@@ -10,13 +10,13 @@ async function probeHls (url) {
   try {
     // A plain file (MP4): only its first KB, not the whole video.
     if (!/\.m3u8(\?|$)/i.test(url)) {
-      const r = await fetch(url, { headers: { 'User-Agent': UA, Range: 'bytes=0-1023' }, signal: AbortSignal.timeout(15000) })
+      const r = await uaFetch(url, { headers: { 'User-Agent': UA, Range: 'bytes=0-1023' }, signal: AbortSignal.timeout(15000) })
       await r.body?.cancel()
       return r.status === 200 || r.status === 206 ? `OK (file, ${r.headers.get('content-type')})` : `HTTP ${r.status}`
     }
     let u = url
     for (let hop = 0; hop < 3; hop++) {
-      const r = await fetch(u, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30000) })
+      const r = await uaFetch(u, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30000) })
       if (!r.ok) return `HTTP ${r.status}`
       const text = await r.text()
       if (!text.includes('#EXTM3U')) return 'not an m3u8 playlist'
@@ -24,7 +24,7 @@ async function probeHls (url) {
       const next = new URL(lines[lines.length - 1], r.url).toString()
       if (text.includes('#EXT-X-STREAM-INF')) { u = next; continue }
       // Only the first KB of the segment: enough to prove it is served.
-      const seg = await fetch(next, { headers: { 'User-Agent': UA, Range: 'bytes=0-1023' }, signal: AbortSignal.timeout(15000) })
+      const seg = await uaFetch(next, { headers: { 'User-Agent': UA, Range: 'bytes=0-1023' }, signal: AbortSignal.timeout(15000) })
       await seg.arrayBuffer()
       return seg.ok ? 'OK' : `segment HTTP ${seg.status}`
     }

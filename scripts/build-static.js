@@ -23,6 +23,8 @@
 //
 // A small cache (.cache/streams.json, kept between nightly runs) avoids re-fetching
 // every episode page each night: entries younger than STREAM_CACHE_DAYS are reused.
+// It also keeps each show's last good meta (`meta:<id>`, up to 14 days) for shows that
+// can't be refreshed in time.
 // The first full build takes longer than one night allows (MEGA alone has thousands
 // of episodes), so lookups stop after BUILD_BUDGET_MIN and the cache fills up over
 // the next nights; it is saved every 5 minutes so a cut-off job keeps its progress.
@@ -46,7 +48,10 @@ const WORKER_RESOLVE = ['ant1', 'mad']
 // Live feeds left out of the hosted build. MAD TV: the Worker gets Kick's playlist
 // URL, but it never starts in Stremio or Nuvio (Dec 2026), so it stays hidden.
 const HIDE_LIVE = (process.env.BUILD_HIDE_LIVE ?? 'mad:live').split(',').map(s => s.trim()).filter(Boolean)
-const LIMITS = { skai: 2, default: 8 } // requests at a time, per channel
+// Requests at a time, per channel. antenna.gr's robots.txt asks for 20 s between
+// requests (lib/robots.js keeps to it), so ANT1 goes one show at a time.
+const LIMITS = { skai: 2, ant1: 1, default: 8 }
+const META_KEEP_DAYS = 14 // a show's last good meta stands in when it can't be refreshed
 const MAX_SHOWS = Number(process.env.BUILD_MAX_SHOWS || 0) // per channel, 0 = all (for quick test builds)
 
 process.env.AVAILABILITY = 'off'
@@ -141,12 +146,22 @@ async function main () {
     if (MAX_SHOWS) list = list.slice(0, MAX_SHOWS)
     const limit = LIMITS[c.key] || LIMITS.default
     console.log(`${c.key}: ${list.length} shows`)
+    // Each show's last good meta is kept in the cache. Shows refreshed longest ago go
+    // first; past the time budget, or when a refresh fails, the kept meta stands in, so a
+    // slow site (ANT1's crawl delay) refreshes its shows over several nights.
+    const kept = (id) => { const e = cache['meta:' + id]; return e && Date.now() - e.t < META_KEEP_DAYS * 864e5 ? e.meta : null }
+    list = [...list].sort((a, b) => ((cache['meta:' + a.id] || {}).t || 0) - ((cache['meta:' + b.id] || {}).t || 0))
     const metas = await pool(list, limit, async (card) => {
-      if (pastBudget()) { st(c.key).skippedShows = (st(c.key).skippedShows || 0) + 1; return null }
+      const old = kept(card.id)
+      if (pastBudget()) {
+        st(c.key).skippedShows = (st(c.key).skippedShows || 0) + 1
+        return old ? { card, meta: old } : null
+      }
       try {
         const meta = (await withTimeout(addon.meta({ id: card.id }), 5 * 60e3, `meta ${card.id}`)).meta
-        return meta && Array.isArray(meta.videos) ? { card, meta } : null
-      } catch (e) { err(c.key, `meta ${card.id}: ${e.message}`); return null }
+        if (meta && Array.isArray(meta.videos)) { cache['meta:' + card.id] = { t: Date.now(), meta }; return { card, meta } }
+        return old ? { card, meta: old } : null
+      } catch (e) { err(c.key, `meta ${card.id}: ${e.message}`); return old ? { card, meta: old } : null }
     })
     const episodes = metas.filter(Boolean).flatMap(({ meta }) => meta.videos)
     const ok = new Set()
@@ -204,6 +219,10 @@ async function main () {
     if (Object.keys(out).length) { write(`data/tt/${tt}.json`, out); ttCount++ }
   })
   status.imdbShows = ttCount
+  // Requests robots.txt disallows (fetched anyway, so nothing is lost) and requests that
+  // needed the browser user agent, per site host.
+  status.robotsDisallowed = require('../src/lib/robots').report()
+  status.browserFallback = require('../src/lib/http').fallbackReport()
 
   for (const [s, v] of Object.entries(streamShards)) write(`data/streams/${s}.json`, v)
   status.seconds = Math.round((Date.now() - started) / 1000)

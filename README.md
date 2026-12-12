@@ -35,6 +35,12 @@ Open **https://greekio.ndamalos.workers.dev/configure**, pick your options, and 
 https://greekio.ndamalos.workers.dev/manifest.json
 ```
 
+**In Stremio** (Android TV, phone, desktop): press "Install in Stremio" on the configure page, or go to Add-ons, paste the address into the search box at the top and press Install.
+
+**In Nuvio**: Nuvio installs Stremio add-ons the same way. Open Settings, then Addons (on some versions: Plugins/Addons), choose to add an add-on by URL, paste the address from the configure page and confirm. The Live and Series rows then show on Nuvio's home screen, and Greekio's streams appear on the shows' pages.
+
+On a TV box without a keyboard, it's easiest to open the configure page on your phone, press "Copy address" and send the address to the box (or install it in Stremio on your phone with the same Stremio account, which syncs add-ons to the box).
+
 ### Options on the configure page
 
 - **Language**: English or Greek (switch at the top). It sets the page and the add-on's row names.
@@ -50,7 +56,7 @@ It's free and needs no account. Video streams straight from the broadcasters to 
 ## Channels
 
 - **Live:** ΕΡΤ1, ΕΡΤ2, ΕΡΤ3, ΕΡΤ News, ΕΡΤ World, MEGA News, ANT1, Alpha, Star, Skai, Open, MAK TV, Action24, Βουλή TV
-- **Optional live extras** (picked on the configure page): ERT Kids; ERT Sports 1-4 (only while they broadcast); Star International; Cyprus (ΡΙΚ 1, ΡΙΚ 2, ΡΙΚ HD, ΡΙΚ Sat, Omega, Sigma, ANT1 Cyprus)
+- **Optional live extras** (picked on the configure page): ERT Kids; ERT Sports 1-4 (only while they broadcast; sports rights are stricter, so the page says it's at your own risk); Star International; Cyprus (ΡΙΚ 1, ΡΙΚ 2, ΡΙΚ HD, ΡΙΚ Sat, Omega, Sigma, ANT1 Cyprus)
 - **Series and shows:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr), Star (star.gr), Skai (skai.gr), Open (tvopen.gr). ERTFLIX (ERT's on-demand, with films) works only when you run Greekio yourself, see below.
 - ANT1 episodes play only for viewers in Greece. MAD TV is in the code but hidden for now, because its stream doesn't start in Stremio or Nuvio.
 
@@ -58,13 +64,48 @@ It's free and needs no account. Video streams straight from the broadcasters to 
 
 There's no server to keep running. Everything is on free plans:
 
-1. **Every night at 03:00 (Athens time)**, and on every change to `main`, a GitHub Actions job (`.github/workflows/nightly.yml`) runs `scripts/build-static.js`. It visits each channel's public website, lists the shows and episodes, checks which episodes have a working stream, and writes the answers as JSON files. A full build takes about half an hour. A cache carries stream lookups over between nights.
+1. **Every night at 03:00 (Athens time)**, and on every change to `main`, a GitHub Actions job (`.github/workflows/nightly.yml`) runs `scripts/build-static.js`. It visits each channel's public website, lists the shows and episodes, checks which episodes have a working stream, and writes the answers as JSON files. A full build takes about half an hour. A cache carries stream lookups and show lists over between nights. See "How Greekio treats the channels' websites" below.
 2. **A Cloudflare Worker** (`worker/`) serves those files at greekio.ndamalos.workers.dev. It also handles search, the configure page, `/status` (what the last build found), and `/stats` (password protected: daily visitors, installs and plays per channel, with no IP addresses stored). ANT1 episodes are looked up when someone presses play, from Cloudflare's Athens location, because ANT1 only serves them to Greece.
 3. **Health checks**: after each build, `scripts/health.js` compares it with the live site. If the build lost more than half of the shows, it doesn't deploy.
 4. **AI help (Google Gemini, free tier)**: if a channel breaks two nights in a row, Gemini drafts a fix as a draft pull request for a person to review (`ai-fix.yml`). Gemini also comments on new pull requests (`ai-review.yml`). Usage is capped well under the free limits (3 fixes a day, 10 a week, 5 reviews a day), and it stops for the day if Google says the limit is reached.
 5. **Weekly report**: every Monday a comment on the "Greekio weekly report" issue sums up the week's usage and anything waiting for review (`weekly-report.yml`). Dependabot keeps dependencies up to date.
 
 The settings for all of this are in `.github/greekio.json`. AGENTS.md has the details for developers.
+
+## How Greekio treats the channels' websites
+
+- **It says who it is.** Requests to the channels' sites carry the user agent `Greekio/<version> (+https://github.com/ndamalos/greekio)`. If a site refuses that (HTTP 401, 403 or 406), Greekio tries the same request once more as a regular Chrome browser, so the channel keeps working. The nightly `/status` shows how often that happened per site (`browserFallback`).
+- **robots.txt, as far as it costs nothing.** Greekio reads each site's robots.txt and keeps to its `Crawl-delay` (antenna.gr asks for 20 seconds between requests, so ANT1 is read slowly and its shows refresh over a few nights). It does **not** skip pages that robots.txt asks crawlers to avoid, because that would drop whole channels: tvopen.gr, for example, disallows `/templates/`, which is where Open's episode lists and players live. `/status` lists these requests per site (`robotsDisallowed`). If you run your own copy and want strict robots.txt, change `before()` in `src/lib/robots.js` to refuse disallowed URLs.
+- This only concerns the nightly reading of the sites. When you press play, the lookup is made for you, like your browser would, and the video always comes straight from the broadcaster.
+- **Outside Greece:** Greekio shows every channel to everyone. Some broadcasters (ANT1 on demand, some live feeds) only serve viewers in Greece; Greekio doesn't get around that. If you watch from abroad through a VPN, that's between you and the broadcaster.
+
+## Make your own Greekio
+
+Greekio is free software (AGPL-3.0), so anyone can run their own copy, change it and host it for free the same way. Ways to do it, from simplest:
+
+1. **Run it on your computer** (see "Run it yourself" below): `npm install`, `npm start`, and install `http://127.0.0.1:7000/manifest.json`.
+2. **Host your own copy for free** (GitHub Actions + Cloudflare, like the official one):
+   1. Fork this repository on GitHub.
+   2. Make a free Cloudflare account. Note your Account ID and create an API token with the "Edit Cloudflare Workers" template plus D1 edit permission.
+   3. In your fork, Settings, then Secrets and variables, then Actions, add `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and `STATS_PASSWORD` (any password, for `/stats`). `GEMINI_API_KEY` and `BOT_TOKEN` are only needed for the AI helpers and can be left out.
+   4. Replace `greekio.ndamalos.workers.dev` with your own `<name>.<your-subdomain>.workers.dev` in `.github/workflows/nightly.yml`, `.github/greekio.json` and `scripts/build-static.js`. If you'll publish your copy, also change the manifest `id` and `name` in `src/addon.js` so it doesn't clash with this one.
+   5. Run the "Nightly build" workflow from the Actions tab (or push to `main`). It builds, creates the stats database and deploys the Worker. Your install page is then at `https://<your worker>/configure`.
+
+**What you can change:**
+
+| What | Where |
+|---|---|
+| Which channels are built at all | `BUILD_SKIP` in `nightly.yml` (e.g. `ertflix,skai`), or delete a module in `src/channels/` |
+| Live channels left out | `BUILD_HIDE_LIVE` (live ids, e.g. `mad:live`) |
+| Order of channels in the rows | `ORDER` in `src/channels/index.js` |
+| Optional extra groups | `GROUPS` in `src/lib/extras.js`, and `group:` on a feed |
+| Install options, row names, languages | `src/lib/options.js` and `src/configure.js` |
+| Build time and caching | `BUILD_BUDGET_MIN`, `STREAM_CACHE_DAYS`, the page caps in `.env.example` |
+| Nightly time | the `cron` line in `.github/workflows/nightly.yml` |
+| AI helper limits, or turning them off | `.github/greekio.json` (leave out `GEMINI_API_KEY` to turn them off) |
+| A new channel | see "Adding a channel" below |
+
+Please keep the rules that keep Greekio fair to the broadcasters: link only to streams the broadcasters serve to anyone, and don't proxy or re-host video.
 
 ## Run it yourself
 
@@ -178,7 +219,8 @@ src/lib/options.js     install options from the configure page (in the install U
 src/lib/extras.js      the optional extra channel groups
 src/lib/live.js        helper for live channels
 src/lib/base.js        the add-on's public address per request (for /assets links)
-src/lib/http.js        shared fetch / cache / text helpers
+src/lib/http.js        shared fetch / cache / text helpers, user agent and browser fallback (siteFetch, uaFetch)
+src/lib/robots.js      robots.txt: Crawl-delay kept, disallowed requests counted
 src/lib/quality.js     "1080p" and "Auto" choices for on-demand HLS
 src/lib/imdb.js        IMDb matching (map lookups, Cinemeta, Wikidata)
 src/lib/availability.js hides what doesn't play (local server)
@@ -206,7 +248,7 @@ test/                  offline tests
    - `getMeta(id)`: full meta (with `videos` for series)
    - `getStreams(id)`: Stremio stream objects for a live, episode or movie id
    A live-only channel is three lines: `module.exports = liveOnly('<key>', '<Name>', [{ id: 'live', name, logo, url }])` (see `src/channels/ant1.js`). Add its key to `ORDER` in `src/channels/index.js` to place it in the Live row.
-3. Use `cached`, `getHtml` and `normalise` from `src/lib/http.js`.
+3. Use `cached`, `getHtml`, `siteFetch` and `normalise` from `src/lib/http.js` (`siteFetch`, not plain `fetch`, for the channel's own pages and APIs).
 4. Run `npm run check`.
 
 ## Disclaimer

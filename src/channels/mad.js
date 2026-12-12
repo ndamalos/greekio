@@ -6,13 +6,13 @@
 // Dec 2026: Kick's API refuses Node's fetch (403 "blocked by security policy"), so this
 // returns no stream for now and availability hides the feed.
 const { liveOnly } = require('../lib/live')
-const { cached, UA } = require('../lib/http')
+const { cached, UA, siteFetch } = require('../lib/http')
 
 const API = 'https://kick.com/api/v2/channels/madtvgreece/livestream'
 
 async function playbackUrl () {
   return cached('mad:live', 5 * 60 * 1000, async () => {
-    const r = await fetch(API, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(15000) })
+    const r = await siteFetch(API, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(15000) })
     if (!r.ok) throw new Error(`kick ${r.status}`)
     const j = await r.json()
     const url = j && j.data && j.data.playback_url
