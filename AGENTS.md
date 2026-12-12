@@ -23,7 +23,10 @@ What the add-on shows:
 src/addon.js            manifest and catalog/meta/stream handlers (IMDb, availability, quality); shared by server and static build
 src/index.js            local add-on server (Express + SDK router) around src/addon.js
 scripts/build-static.js static build for hosting (see Hosting)
-worker/                 Cloudflare Worker that serves the build
+scripts/health.js       nightly health check (failing channels, deploy guard)
+scripts/ai-fix.js, ai-review.js, gemini.js, github.js, weekly-report.js  automation (see Hosting)
+worker/                 Cloudflare Worker that serves the build (src/index.js routes, resolve.js, stats.js, shard.js)
+.github/                workflows, dependabot.yml, greekio.json (automation settings)
 test/                   offline tests: npm test
 src/configure.js        /configure page: checkboxes for the optional extras, shows the install URL
 src/check.js            npm run check: probes every live feed and a sample of each channel
@@ -34,7 +37,7 @@ src/lib/http.js         cached(), getHtml() (cheerio), normalise(), UA
 src/lib/live.js         liveChannel()/liveOnly() helpers, logos; one direct stream per live feed (fixed url or async resolve())
 src/lib/extras.js       optional extra channel groups picked at install (/kids-cyprus/manifest.json)
 src/lib/base.js         public base URL per request (X-Forwarded-Host aware), BASE_URL to fix it
-assets/greekio.png      add-on icon (Mati charm looking down-right), 512x512; master assets/greekio.svg. /manifest.json is served by a route in index.js that adds `logo`
+assets/greekio.png      add-on icon (Mati charm looking down-right), 512x512; master assets/greekio.svg. /manifest.json is served by a route in index.js (and in the Worker) that adds `logo`
 assets/logos/           512x512 live tiles served at /assets/logos/; rebuild with scripts/make-logos.js (ffmpeg)
 assets/logo-sources/    logo images with no public URL, used by make-logos.js as local sources
 src/lib/availability.js background index of what plays (data/availability.json)

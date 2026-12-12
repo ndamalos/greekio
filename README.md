@@ -8,17 +8,36 @@ Greekio is a [Stremio](https://www.stremio.com/) add-on (it works in Nuvio too) 
 - **One entry per show:** shows that also exist on IMDb appear once, under the IMDb (Cinemeta) entry, with Greekio's streams on it, so they merge with your other catalog add-ons.
 - **Only what plays:** shows, episodes and live channels without a working stream are hidden.
 
-It runs on its own: it reads the channels' public websites directly, with no other backend. Channels are added one module at a time.
+## Install
+
+Open **https://greekio.ndamalos.workers.dev/configure**, tick any extra channels you want, and press "Install in Stremio". Or paste this address in Stremio or Nuvio (Add-ons, then paste the URL):
+
+```
+https://greekio.ndamalos.workers.dev/manifest.json
+```
+
+It's free and needs no account. Video streams straight from the broadcasters to your player. Most channels only play from Greece.
 
 ## Channels
 
 - **Live:** ΕΡΤ1, ΕΡΤ2, ΕΡΤ3, ΕΡΤ News, ΕΡΤ World, MEGA News, ANT1, Alpha, Star, Skai, Open, MAK TV, Action24, Βουλή TV
-- **Series and shows:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr), Star (star.gr), Skai (skai.gr), Open (tvopen.gr), ERTFLIX (ERT's on-demand: series, shows, documentaries, kids)
-- **Movies (search):** ERTFLIX
+- **Optional live extras** (ticked on the configure page): ERT Kids; ERT Sports 1-4 (only while they broadcast); Star International; Cyprus (ΡΙΚ 1, ΡΙΚ 2, ΡΙΚ HD, ΡΙΚ Sat, Omega, Sigma, ANT1 Cyprus)
+- **Series and shows:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr), Star (star.gr), Skai (skai.gr), Open (tvopen.gr). ERTFLIX (ERT's on-demand, with films) works only when you run Greekio yourself, see below.
+- ANT1 episodes play only for viewers in Greece. MAD TV is in the code but hidden for now, because its stream doesn't start in Stremio or Nuvio.
 
-Most streams are geo-restricted to Greece.
+## How the hosted version works
 
-## Install and run
+There's no server to keep running. Everything is on free plans:
+
+1. **Every night at 03:00 (Athens time)**, and on every change to `main`, a GitHub Actions job (`.github/workflows/nightly.yml`) runs `scripts/build-static.js`. It visits each channel's public website, lists the shows and episodes, checks which episodes have a working stream, and writes the answers as JSON files. A full build takes about half an hour. A cache carries stream lookups over between nights.
+2. **A Cloudflare Worker** (`worker/`) serves those files at greekio.ndamalos.workers.dev. It also handles search, the configure page, `/status` (what the last build found), and `/stats` (password protected: daily visitors, installs and plays per channel, with no IP addresses stored). ANT1 episodes are looked up when someone presses play, from Cloudflare's Athens location, because ANT1 only serves them to Greece.
+3. **Health checks**: after each build, `scripts/health.js` compares it with the live site. If the build lost more than half of the shows, it doesn't deploy.
+4. **AI help (Google Gemini, free tier)**: if a channel breaks two nights in a row, Gemini drafts a fix as a draft pull request for a person to review (`ai-fix.yml`). Gemini also comments on new pull requests (`ai-review.yml`). Usage is capped well under the free limits (3 fixes a day, 10 a week, 5 reviews a day), and it stops for the day if Google says the limit is reached.
+5. **Weekly report**: every Monday a comment on the "Greekio weekly report" issue sums up the week's usage and anything waiting for review (`weekly-report.yml`). Dependabot keeps dependencies up to date.
+
+The settings for all of this are in `.github/greekio.json`. AGENTS.md has the details for developers.
+
+## Run it yourself
 
 Needs [Node.js](https://nodejs.org/) 18 or newer.
 
@@ -27,7 +46,7 @@ npm install
 npm start
 ```
 
-Then add `http://127.0.0.1:7000/manifest.json` in Stremio or Nuvio (Add-ons → paste the URL). Settings are environment variables, all optional; see [.env.example](.env.example).
+Then add `http://127.0.0.1:7000/manifest.json` in Stremio or Nuvio (Add-ons, then paste the URL), or open `http://127.0.0.1:7000/configure`. Settings are environment variables, all optional; see [.env.example](.env.example). The local server also includes ERTFLIX.
 
 **From a TV or phone:** Stremio installs add-ons only from `https://` addresses or from `127.0.0.1`, so other devices need an HTTPS address for the computer running Greekio. The quickest is a temporary Cloudflare tunnel:
 
@@ -35,12 +54,14 @@ Then add `http://127.0.0.1:7000/manifest.json` in Stremio or Nuvio (Add-ons → 
 cloudflared tunnel --url http://localhost:7000
 ```
 
-It prints a random `https://….trycloudflare.com` address; install `<that address>/manifest.json` on the TV. The address changes every time the tunnel restarts. (Nuvio may also accept the computer's plain LAN address, e.g. `http://192.168.1.10:7000/manifest.json`.)
+It prints a random `https://….trycloudflare.com` address; install `<that address>/manifest.json` on the TV. The address changes every time the tunnel restarts.
 
 ### Tools
 
 - `npm run check`: calls every channel's live website, tests every live stream down to a video segment, and prints each channel's series row, a sample episode stream, searches, and the availability index's status.
 - `npm run map-imdb`: refreshes `data/imdb-map.json` (see "One entry per show" below).
+- `npm test` and `npm run lint`: offline tests and ESLint (CI runs both on every pull request).
+- `npm run build:static`: the hosted build, into `dist/` (`BUILD_MAX_SHOWS=3` for a quick one).
 
 ## How it works
 
@@ -119,20 +140,28 @@ Long-running MEGA shows (news) are capped at 20 pages of 25 episodes; set `MEGA_
 ## Layout
 
 ```
-src/index.js           manifest + handlers, built from every channel
+src/addon.js           manifest + catalog/meta/stream handlers, shared by the server and the hosted build
+src/index.js           local server (npm start) around src/addon.js
+src/configure.js       the configure page
 src/channels/index.js  loads every module in src/channels/
-src/channels/megatv.js MEGA (series + live)
-src/channels/ertflix.js ERT on-demand (series + movies; ERT live is in ert.js)
-src/channels/*.js      other channels (alpha, ant1, star, skai, open: series too; ert, mak, action24, vouli: live)
-src/lib/live.js        helper for channels with a fixed live HLS URL
+src/channels/*.js      one module per channel (megatv, ertflix, alpha, ant1, star, skai, open: series too; ert, mak, action24, vouli, mad, cyprus: live)
+src/lib/extras.js      optional extra channel groups (in the install URL: /kids-cyprus/manifest.json)
+src/lib/live.js        helper for live channels
 src/lib/base.js        the add-on's public address per request (for /assets links)
-assets/logos/          square live-channel tiles (scripts/make-logos.js builds them)
 src/lib/http.js        shared fetch / cache / text helpers
 src/lib/quality.js     "1080p" and "Auto" choices for on-demand HLS
 src/lib/imdb.js        IMDb matching (map lookups, Cinemeta, Wikidata)
+src/lib/availability.js hides what doesn't play (local server)
 src/map-imdb.js        npm run map-imdb
+src/check.js           npm run check
 data/imdb-map.json     our series -> IMDb ids
-src/check.js           live check
+assets/logos/          square live-channel tiles (scripts/make-logos.js builds them)
+scripts/build-static.js the nightly hosted build
+scripts/health.js      nightly health check
+scripts/ai-*.js, scripts/gemini.js, scripts/weekly-report.js  automation
+worker/                the Cloudflare Worker
+.github/               workflows, Dependabot, automation settings (greekio.json)
+test/                  offline tests
 ```
 
 ## Adding a channel
@@ -153,6 +182,8 @@ src/check.js           live check
 ## Disclaimer
 
 Greekio hosts no video and stores no media. It only links to streams and pages that the broadcasters themselves make publicly available on their own websites and CDNs, the same ones their web players use. All programmes, names, logos and other content belong to their respective owners. Many streams are geo-restricted to Greece, and availability depends entirely on the broadcasters. Greekio is an independent project and is not affiliated with, endorsed by or connected to ERT, MEGA, ANT1, Alpha, Star, Skai, Open, MAK TV, Action24, the Hellenic Parliament (Βουλή TV) or any other broadcaster.
+
+If you own content that Greekio links to and want it removed, open an issue at https://github.com/ndamalos/greekio/issues and it will be taken out.
 
 ## License
 
