@@ -1,0 +1,30 @@
+# Lint and offline tests on every push and pull request. No secrets.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - name: Worker bundles
+        run: |
+          npm ci --prefix worker
+          mkdir -p dist/data && echo '{}' > dist/data/manifest.json
+          npx --prefix worker wrangler deploy --dry-run --config worker/wrangler.toml --outdir /tmp/worker-out
+        env:
+          WRANGLER_SEND_METRICS: 'false'

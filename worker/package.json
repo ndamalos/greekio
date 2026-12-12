@@ -1,0 +1,12 @@
+{
+  "name": "greekio-worker",
+  "private": true,
+  "description": "Greekio on Cloudflare Workers (deploy tooling only; the Worker has no runtime dependencies)",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// The Worker against a fake dist/ (no network, no Cloudflare): npm test
+import test from 'node:test'
+import assert from 'node:assert'
+import worker from '../worker/src/index.js'
+import shardMod from '../worker/src/shard.js'
+const { shardOf } = shardMod
+
+const files = {
+  '/data/manifest.json': { id: 'com.ndamalos.greekio', name: 'Greekio', catalogs: [], behaviorHints: { configurable: true } },
+  '/data/live.json': [
+    { meta: { id: 'ert:ert1', type: 'tv', name: 'ΕΡΤ1' }, group: null, streams: [{ url: 'https://example/ert1.m3u8' }] },
+    { meta: { id: 'ert:kids', type: 'tv', name: 'ERT Kids' }, group: 'kids', streams: [{ url: 'https://example/kids.m3u8' }] },
+    { meta: { id: 'ant1:live', type: 'tv', name: 'ANT1' }, group: null, streams: [{ url: 'https://example/ant1.m3u8' }] }
+  ],
+  '/data/catalog/gr-shows.json': { metas: [{ id: 'tt1', name: 'Το Νησί' }, { id: 'alpha:series:x', name: 'Άλλο' }] },
+  [`/data/meta/${shardOf('alpha:series:x')}.json`]: { 'alpha:series:x': { id: 'alpha:series:x', name: 'Άλλο', videos: [] } },
+  [`/data/streams/${shardOf('alpha:series:x:1')}.json`]: { 'alpha:series:x:1': [{ url: 'https://example/ep1.mp4' }] },
+  [`/data/streams/${shardOf('ant1:show:y:abc')}.json`]: { 'ant1:show:y:abc': { resolve: 'ant1' } },
+  '/data/tt/tt1.json': { '1:2': [{ url: 'https://example/tt.m3u8' }] }
+}
+const env = {
+  ASSETS: { fetch: async (req) => { const p = new URL(req.url).pathname; return p in files ? new Response(JSON.stringify(files[p])) : new Response('nf', { status: 404 }) } }
+}
+const ctx = { waitUntil () {} }
+const get = async (path, cf) => {
+  const req = new Request('https://greekio.test' + path)
+  if (cf) Object.defineProperty(req, 'cf', { value: cf })
+  const r = await worker.fetch(req, env, ctx)
+  assert.strictEqual(r.headers.get('access-control-allow-origin'), '*')
+  return r.json()
+}
+
+test('manifest, with and without extras', async () => {
+  assert.strictEqual((await get('/manifest.json')).behaviorHints.configurable, true)
+  assert.strictEqual((await get('/kids/manifest.json')).behaviorHints.configurable, false)
+})
+
+test('live row follows the picked extras', async () => {
+  assert.deepStrictEqual((await get('/catalog/tv/gr-live.json')).metas.map(m => m.id), ['ert:ert1', 'ant1:live'])
+  assert.deepStrictEqual((await get('/kids/catalog/tv/gr-live.json')).metas.map(m => m.id), ['ert:ert1', 'ert:kids', 'ant1:live'])
+})
+
+test('series row and accent-free search', async () => {
+  assert.strictEqual((await get('/catalog/series/gr-shows.json')).metas.length, 2)
+  const r = await get('/catalog/series/gr-shows/search=' + encodeURIComponent('νησι') + '.json')
+  assert.deepStrictEqual(r.metas.map(m => m.id), ['tt1'])
+})
+
+test('meta, episode and IMDb streams', async () => {
+  assert.strictEqual((await get('/meta/series/alpha%3Aseries%3Ax.json')).meta.name, 'Άλλο')
+  assert.strictEqual((await get('/stream/series/alpha%3Aseries%3Ax%3A1.json')).streams[0].url, 'https://example/ep1.mp4')
+  assert.strictEqual((await get('/stream/series/tt1%3A1%3A2.json')).streams[0].url, 'https://example/tt.m3u8')
+  assert.strictEqual((await get('/stream/tv/ert%3Aert1.json')).streams.length, 1)
+})
+
+test('ANT1 on demand is not looked up for viewers outside Greece', async () => {
+  const r = await get('/stream/series/ant1%3Ashow%3Ay%3Aabc.json', { country: 'US' })
+  assert.deepStrictEqual(r.streams, [])
+})

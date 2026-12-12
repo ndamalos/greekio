@@ -26,3 +26,9 @@ desktop.ini
 .vscode/
 .idea/
 *.swp
+
+# Static build and Worker
+dist/
+.wrangler/
+worker/.wrangler/
+worker/node_modules/
