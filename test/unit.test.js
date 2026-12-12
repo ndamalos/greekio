@@ -193,3 +193,15 @@ test('poster: sniff formats, AVIF size, WordPress 768 copy', async () => {
   assert.deepStrictEqual(await poster.safePoster(url, fake({ [url]: avif })), { url, format: 'avif' })
   assert.deepStrictEqual(await poster.safePoster(url, fake({ [url]: jpeg })), { url, format: 'jpeg' })
 })
+
+test('star refuses ids that are not star.gr path segments, without a request', async () => {
+  const star = require('../src/channels/star')
+  const realFetch = global.fetch
+  global.fetch = () => { throw new Error('no request expected') }
+  try {
+    assert.strictEqual(await star.getMeta('star:seires:(a+)+$'), null)
+    assert.strictEqual(await star.getMeta('star:seires:x"]y'), null)
+    assert.deepStrictEqual(await star.getStreams('star:seires:a:b.c'), [])
+    assert.deepStrictEqual(await star.getStreams('star:seires:a'), [])
+  } finally { global.fetch = realFetch }
+})

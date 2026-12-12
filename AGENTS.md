@@ -67,7 +67,7 @@ Each file in `src/channels/` exports an object with `key`, `name` and any of:
 
 Fetch a channel's own pages and APIs with `getHtml()` or `siteFetch()` (lib/http.js); CDN playlists and checks use `uaFetch()`. Rules (Nikos, Dec 2026): send the honest `Greekio/<version>` user agent first and retry once with a Chrome user agent if the site answers 401/403/406; keep each site's robots.txt Crawl-delay; never drop content because of robots.txt Disallow (only count it). Known: tvopen.gr disallows `/templates/` (Open's episode APIs), antenna.gr has `Crawl-delay: 20`, megatv.com disallows 8 show pages, star.gr disallows `/webtv` and `/videos`. The build writes the counts to status.json (`robotsDisallowed`, `browserFallback`). Play-time lookups in the Worker (worker/src/resolve.js) use the same user agent fallback but no robots.txt.
 
-Ids are always prefixed `<key>:`. VOD HLS streams set `behaviorHints.notWebReady: true`; MP4 streams and live streams don't. Cache stream lookups (12h is the norm) and page lists with `cached()` from lib/http.js.
+Ids are always prefixed `<key>:`. Ids also arrive straight from requests (the local server takes any id), so check each part (e.g. `/^[a-z0-9-]+$/`) before it goes into a URL, CSS selector or RegExp, and escape every RegExp special character (star.js `validId`/`escapeRe`). `package.json` `overrides` pin patched `path-to-regexp` and `tmp` under stremio-addon-sdk; css-what's fix (8.x) is ESM-only and cheerio can't load it yet, so its alerts stay open. VOD HLS streams set `behaviorHints.notWebReady: true`; MP4 streams and live streams don't. Cache stream lookups (12h is the norm) and page lists with `cached()` from lib/http.js.
 
 ## Channels and their sources
 

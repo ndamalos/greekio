@@ -26,6 +26,11 @@ const tidy = (s) => (s || '').replace(/\s+/g, ' ').trim()
 // Show:    star:<section>:<slug>            -> /tv/<section>/<slug>
 // Episode: star:<section>:<slug>:<epSlug>   -> /tv/<section>/<slug>/<epSlug>
 const showPath = (id) => { const [, sec, slug] = id.split(':'); return `/tv/${sec}/${slug}` }
+// Ids come from requests too (local server), so every part must look like a star.gr
+// path segment before it goes into a URL, a CSS selector or a RegExp.
+const SEGMENT = /^[a-z0-9-]+$/
+const validId = (id, parts) => { const p = String(id).split(':').slice(1); return p.length === parts && p.every(x => SEGMENT.test(x)) }
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\/-]/g, '\\$&')
 
 // Cards: <a class="swiper-slide__link" href> + picture + .verticalSlider__info p (title).
 function parseCards ($, re) {
@@ -83,6 +88,7 @@ const dateOf = (title, slug) => {
 async function getMeta (id) {
   const lm = live.liveMeta(id)
   if (lm) return lm
+  if (!validId(id, 2)) return null
   return cached('star:meta:' + id, 30 * 60 * 1000, async () => {
     const path = showPath(id)
     const $ = await html(path)
@@ -94,7 +100,7 @@ async function getMeta (id) {
 
     const tags = [...new Set($(`a[href^="${path}/tag_"]`).map((_, a) => $(a).attr('href')).get())].slice(0, MAX_TAG_PAGES)
     const pages = [$, ...(await Promise.all(tags.map(t => html(t).catch(() => null)))).filter(Boolean)]
-    const re = new RegExp(`^${path.replace(/[/-]/g, '\\$&')}/([a-z0-9-]+)$`)
+    const re = new RegExp(`^${escapeRe(path)}/([a-z0-9-]+)$`)
     const seen = new Map()
     for (const p of pages) {
       for (const c of parseCards(p, re)) {
@@ -135,7 +141,7 @@ async function getStreams (id) {
   const ls = live.liveStreams(id)
   if (ls) return ls
   const parts = id.split(':')
-  if (parts.length < 4) return []
+  if (!validId(id, 3)) return []
   return cached('star:stream:' + id, 12 * 60 * 60 * 1000, async () => {
     const $ = await html(`/tv/${parts[1]}/${parts[2]}/${parts[3]}`)
     if (!$) return []
