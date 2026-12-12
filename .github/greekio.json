@@ -1,0 +1,16 @@
+{
+  "_comment": "Settings for the GitHub automations. See AGENTS.md, Hosting and automation.",
+  "site": "https://greekio.ndamalos.workers.dev",
+  "ai": {
+    "models": ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"],
+    "fixAfterFailedNights": 2,
+    "maxFixesPerDay": 3,
+    "maxFixesPerWeek": 10,
+    "maxReviewsPerDay": 5,
+    "maxPromptChars": 60000
+  },
+  "tokens": [
+    { "name": "BOT_TOKEN (GitHub fine-grained, greekio-bot)", "expires": "2027-03-12", "renew": "https://github.com/settings/personal-access-tokens" },
+    { "name": "CLOUDFLARE_API_TOKEN (greekio-github-actions)", "expires": "2027-12-12", "renew": "https://dash.cloudflare.com/profile/api-tokens" }
+  ]
+}
