@@ -134,3 +134,10 @@ test('uaFetch says Greekio first, then retries as a browser when refused', async
     assert.strictEqual(http.fallbackReport()['example.test'], 1)
   } finally { global.fetch = real }
 })
+
+test('quality descriptions say fixed vs adaptive', () => {
+  const { describe } = require('../src/lib/quality')
+  assert.strictEqual(describe('Επεισόδιο 2\nHLS · έως 1080p', 'HLS · 1080p only (fixed)'), 'Επεισόδιο 2\nHLS · 1080p only (fixed)')
+  assert.strictEqual(describe('Title', 'HLS · Auto'), 'Title\nHLS · Auto')
+  assert.strictEqual(describe(undefined, 'HLS · Auto'), 'HLS · Auto')
+})

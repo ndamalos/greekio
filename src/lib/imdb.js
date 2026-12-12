@@ -5,12 +5,16 @@
 // data/imdb-map.json holds
 //   overrides: { "<our id>": "tt…" | null }        manual, always win (null = never match)
 //   shows:     { "<our id>": { imdb, name, status, … } }  filled by `npm run map-imdb`
+// .cache/imdb-new.json (not committed, kept between nightly builds) holds the matches the
+// nightly build made for shows that are not in the committed map yet (see matchNew in
+// scripts/build-static.js); the committed map always wins.
 // Only shows with status "ok" (or an override) are used at runtime.
 const fs = require('fs')
 const path = require('path')
 const { cached, normalise } = require('./http')
 
 const MAP_FILE = path.join(__dirname, '..', '..', 'data', 'imdb-map.json')
+const NEW_FILE = path.join(__dirname, '..', '..', '.cache', 'imdb-new.json')
 const CINEMETA = 'https://v3-cinemeta.strem.io'
 const UA = 'Greekio/0.3 (Stremio add-on for Greek TV channels)'
 
@@ -21,13 +25,29 @@ function loadMap () {
     return { overrides: m.overrides || {}, shows: m.shows || {} }
   } catch { return { overrides: {}, shows: {} } }
 }
+// Nightly matches for shows the committed map doesn't know.
+function loadNew () {
+  try { return JSON.parse(fs.readFileSync(NEW_FILE, 'utf8')) || {} } catch { return {} }
+}
+function saveNew (shows) {
+  fs.mkdirSync(path.dirname(NEW_FILE), { recursive: true })
+  fs.writeFileSync(NEW_FILE, JSON.stringify(shows, null, 1))
+}
+// The committed map plus the nightly matches for ids it doesn't have.
+function runtimeMap () {
+  const m = loadMap()
+  for (const [id, e] of Object.entries(loadNew())) {
+    if (!(id in m.shows) && !(id in m.overrides)) m.shows[id] = e
+  }
+  return m
+}
 function saveMap (map) {
   fs.mkdirSync(path.dirname(MAP_FILE), { recursive: true })
   const sorted = (o) => Object.fromEntries(Object.keys(o).sort().map(k => [k, o[k]]))
   fs.writeFileSync(MAP_FILE, JSON.stringify({ overrides: sorted(map.overrides), shows: sorted(map.shows) }, null, 2) + '\n')
 }
 
-let map = loadMap()
+let map = runtimeMap()
 let forward = new Map() // our id -> tt
 let reverse = new Map() // tt -> [our ids]
 function index () {
@@ -44,7 +64,9 @@ function index () {
   }
 }
 index()
-function reload () { map = loadMap(); index() }
+function reload () { map = runtimeMap(); index() }
+// True when the committed map or an override already decides this show.
+const committed = (() => { const m = loadMap(); return (id) => id in m.shows || id in m.overrides })()
 
 const imdbFor = (ourId) => forward.get(ourId)
 const oursFor = (tt) => reverse.get(tt) || []
@@ -212,6 +234,9 @@ module.exports = {
   MAP_FILE,
   loadMap,
   saveMap,
+  loadNew,
+  saveNew,
+  committed,
   reload,
   imdbFor,
   oursFor,
