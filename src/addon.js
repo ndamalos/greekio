@@ -42,7 +42,12 @@ const manifest = {
   // Install options (lib/options.js). The "Configure" button opens /configure, which
   // builds a short install URL such as /kids-el-xskai/manifest.json.
   config: extras.GROUPS.map(g => ({ key: g.key, type: 'checkbox', title: g.title })),
-  behaviorHints: { configurable: true }
+  behaviorHints: { configurable: true },
+  // Proves to stremio-addons.net that this add-on is ours (its "Claim addon" step).
+  stremioAddonsConfig: {
+    issuer: 'https://stremio-addons.net',
+    signature: 'eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..AE_weOmy0lKuJMFkBpPSiQ.pljwSoeQP5UKvVIGjNbsFIWY18QsOQovN8rj8iQGDRHgOB1AYzL5jsgyxi-fqonN5uMlEJhnsD144KMmUcN8o9S2GwaiRee8nxyamqBga_D4GJH5bsYODFtSvGAmW85F.mP795IX2A04VXcgX_gbtlw'
+  }
 }
 // Channels for the configure page and the per-channel rows, in row order.
 // main: has series or a live feed outside the extras groups.
