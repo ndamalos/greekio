@@ -72,6 +72,6 @@ test('install options: rows per channel, hidden channels, search, quality', asyn
   const s = await get('/xmegatv/catalog/series/gr-search/search=' + encodeURIComponent('νησι') + '.json')
   assert.deepStrictEqual(s.metas.map(x => x.id), ['tt1'], 'hidden channels are still found by search')
   assert.deepStrictEqual((await get('/xmegatv/catalog/series/gr-shows.json')).metas.map(x => x.id), ['alpha:series:x'])
-  assert.strictEqual((await get('/stream/series/megatv%3A1%3As%3A2.json')).streams.length, 2)
-  assert.deepStrictEqual((await get('/q1080/stream/series/megatv%3A1%3As%3A2.json')).streams.map(x => x.url), ['https://example/1080.m3u8'])
+  assert.strictEqual((await get('/stream/series/megatv%3A1%3As%3A2.json')).streams.length, 1, 'cached 1080p choice dropped')
+  assert.strictEqual((await get('/q1080/stream/series/megatv%3A1%3As%3A2.json')).streams.length, 1, 'old q1080 links still work, one Auto stream')
 })

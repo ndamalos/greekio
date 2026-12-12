@@ -25,10 +25,6 @@ const T = {
     colShow: 'Show',
     colRow: 'Own row',
     extras: 'Extra live channels',
-    quality: 'Episode quality',
-    qBoth: '1080p and Auto (you choose when you press play)',
-    q1080: '1080p only (best on Android TV boxes)',
-    qAuto: 'Auto only (adapts to your connection)',
     install: 'Install',
     installBtn: 'Install in Stremio',
     copy: 'Copy address',
@@ -51,10 +47,6 @@ const T = {
     colShow: 'Εμφάνιση',
     colRow: 'Δική του γραμμή',
     extras: 'Επιπλέον ζωντανά κανάλια',
-    quality: 'Ποιότητα επεισοδίων',
-    qBoth: '1080p και Auto (διαλέγεις όταν πατάς play)',
-    q1080: 'Μόνο 1080p (καλύτερο για Android TV box)',
-    qAuto: 'Μόνο Auto (προσαρμόζεται στη σύνδεσή σου)',
     install: 'Εγκατάσταση',
     installBtn: 'Εγκατάσταση στο Stremio',
     copy: 'Αντιγραφή διεύθυνσης',
@@ -149,12 +141,6 @@ function configurePage (manifest, chans, stations = []) {
       <div class="stations">${radio}
       </div>
     </section>` : ''}
-    <section>
-      <h2 data-t="quality"></h2>
-      <label><input type="radio" name="q" value="both" checked> <span data-t="qBoth"></span></label>
-      <label><input type="radio" name="q" value="1080p"> <span data-t="q1080"></span></label>
-      <label><input type="radio" name="q" value="auto"> <span data-t="qAuto"></span></label>
-    </section>
   </form>
   <section>
     <h2 data-t="install"></h2>
@@ -171,14 +157,13 @@ function configurePage (manifest, chans, stations = []) {
   const $$ = (sel) => [...document.querySelectorAll(sel)]
   let lang = 'en'
 
-  // Same tokens as src/lib/options.js: extras, el, q1080|qauto, nolive, noseries, noradio, x<ch>, r<ch>, n<station>.
+  // Same tokens as src/lib/options.js: extras, el, nolive, noseries, noradio, x<ch>, r<ch>, n<station>.
   function readUrl () {
     const seg = location.pathname.replace(/\\/configure\\/?$/, '').split('/').filter(Boolean).pop() || ''
     for (const t of seg.split('-')) {
       const box = (sel) => { const b = f.querySelector(sel); if (b) b.checked = !b.checked }
       if (EXTRAS.includes(t)) box('[data-extra="' + t + '"]')
       else if (t === 'el') lang = 'el'
-      else if (t === 'q1080' || t === 'qauto') f.querySelector('input[name=q][value="' + (t === 'q1080' ? '1080p' : 'auto') + '"]').checked = true
       else if (t === 'nolive') box('#live')
       else if (t === 'noseries') box('#series')
       else if (t === 'noradio') box('#radio')
@@ -190,11 +175,9 @@ function configurePage (manifest, chans, stations = []) {
   function segment () {
     const on = (sel) => $$(sel).filter(b => b.checked)
     const hide = $$('[data-show]').filter(b => !b.checked).map(b => b.dataset.show).sort()
-    const q = f.querySelector('input[name=q]:checked').value
     return [
       ...on('[data-extra]').map(b => b.dataset.extra),
       lang === 'el' && 'el',
-      q === '1080p' && 'q1080', q === 'auto' && 'qauto',
       !document.getElementById('live').checked && 'nolive',
       !document.getElementById('series').checked && 'noseries',
       !document.getElementById('radio').checked && 'noradio',

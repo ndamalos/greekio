@@ -55,11 +55,10 @@ test('options.parse / format round trip, unknown tokens rejected', () => {
   const o = options.parse('cyprus-kids-el-q1080-noseries-xskai-rmegatv-rskai')
   assert.deepStrictEqual(o.extras, ['kids', 'cyprus'])
   assert.strictEqual(o.lang, 'el')
-  assert.strictEqual(o.quality, '1080p')
   assert.strictEqual(o.noSeries, true)
   assert.deepStrictEqual(o.hide, ['skai'])
   assert.deepStrictEqual(o.rows, ['megatv'], 'a hidden channel gets no own row')
-  assert.strictEqual(options.format(o), 'kids-cyprus-el-q1080-noseries-xskai-rmegatv')
+  assert.strictEqual(options.format(o), 'kids-cyprus-el-noseries-xskai-rmegatv')
   assert.deepStrictEqual(options.parse('kids-cyprus').extras, ['kids', 'cyprus'], 'old extras URLs still work')
   for (const s of ['catalog', 'meta', 'configure', 'kids-zzz', '', 'manifest.json']) assert.strictEqual(options.parse(s), null, s)
   assert.strictEqual(options.format(options.DEFAULTS), '')
@@ -104,11 +103,9 @@ test('liveFilter and filterQuality', () => {
   assert.strictEqual(options.format(nm), 'nmusic892')
   assert.strictEqual(options.splitSeries(nm), false, 'leaving out a station keeps the Series row as it is')
   const both = [{ name: 'Greekio · MEGA · 1080p' }, { name: 'Greekio · MEGA · Auto' }]
-  assert.deepStrictEqual(options.filterQuality(both, options.parse('q1080')).map(s => s.name), ['Greekio · MEGA · 1080p'])
-  assert.deepStrictEqual(options.filterQuality(both, options.parse('qauto')).map(s => s.name), ['Greekio · MEGA · Auto'])
-  assert.strictEqual(options.filterQuality(both, options.DEFAULTS).length, 2)
+  assert.deepStrictEqual(options.filterQuality(both).map(s => s.name), ['Greekio · MEGA · Auto'], 'old cached builds: only Auto')
   const one = [{ name: 'Greekio · Alpha' }]
-  assert.deepStrictEqual(options.filterQuality(one, options.parse('q1080')), one)
+  assert.deepStrictEqual(options.filterQuality(one), one)
 })
 
 const robots = require('../src/lib/robots')
@@ -143,8 +140,11 @@ test('uaFetch says Greekio first, then retries as a browser when refused', async
   } finally { global.fetch = real }
 })
 
-test('quality descriptions say fixed vs adaptive', () => {
-  const { describe } = require('../src/lib/quality')
+test('episodes get one Auto stream', async () => {
+  const { describe, withQuality } = require('../src/lib/quality')
+  const out = await withQuality([{ url: 'https://x/master.m3u8', description: 'Επεισόδιο 2\nHLS · έως 1080p' }, { url: 'https://x/a.mp4' }], 'Greekio · MEGA')
+  assert.deepStrictEqual(out.map(s => s.name), ['Greekio · MEGA', 'Greekio · MEGA'])
+  assert.strictEqual(out[0].description, 'Επεισόδιο 2\nHLS · Auto (adapts to your connection, up to the best quality)')
   assert.strictEqual(describe('Επεισόδιο 2\nHLS · έως 1080p', 'HLS · 1080p only (fixed)'), 'Επεισόδιο 2\nHLS · 1080p only (fixed)')
   assert.strictEqual(describe('Title', 'HLS · Auto'), 'Title\nHLS · Auto')
   assert.strictEqual(describe(undefined, 'HLS · Auto'), 'HLS · Auto')

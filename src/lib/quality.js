@@ -1,14 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Quality choices for on-demand HLS: "1080p" first, "Auto" (the adaptive master) second.
+// On-demand HLS: one "Auto" stream, the broadcaster's adaptive master playlist (Nikos,
+// Dec 2026: one choice, the player climbs to the best quality the connection allows).
+// Until then Greekio offered a fixed "1080p" variant as well; old builds' cached streams
+// can still hold both, and options.filterQuality keeps only Auto.
 //
-// Players on Android boxes often start an adaptive stream low and stay there. Offering
-// the 1080p variant playlist on its own gives a fixed top quality, with the master as
-// the fallback. Applies to every channel's episodes and movies; live stays "Auto" only.
-//
-// The 1080p choice is offered only when the master has at least two video variants and
-// the chosen variant carries its own audio: a variant whose AUDIO group points to a
-// separate audio playlist (EXT-X-MEDIA ... URI=) would play silent on its own. Subtitle
-// tracks that live only in the master (EXT-X-MEDIA TYPE=SUBTITLES) are not in the variant.
+// pickVariant/variantFor (the best variant of a master) stay for npm run check, which
+// fetches a sample down to one segment.
 const { UA, cached, uaFetch } = require('./http')
 
 const TARGET = 1080
@@ -73,8 +70,8 @@ async function isPlaylist (url, extra) {
 
 const isHls = (s) => s && s.url && /\.m3u8(\?|$)/i.test(s.url)
 
-// The last description line says what the choice does: the channel modules write
-// "HLS · έως 1080p" ("up to"), which is true only of Auto.
+// The last description line says what the stream does (the channel modules write
+// "HLS · έως 1080p").
 function describe (description, line) {
   const lines = String(description || '').split('\n')
   if (/^HLS\b/.test(lines[lines.length - 1] || '')) lines.pop()
@@ -83,22 +80,11 @@ function describe (description, line) {
 
 // streams: one channel's streams for an episode or movie. label: e.g. "Greekio · MEGA".
 async function withQuality (streams, label) {
-  const out = []
-  for (const s of streams) {
-    const v = isHls(s) ? await variantFor(s) : null
-    if (!v) { out.push({ ...s, name: label }); continue }
-    const bh = s.behaviorHints || {}
-    const fixed = `${v.height}p`
-    out.push({
-      ...s,
-      url: v.url,
-      name: `${label} · ${fixed}`,
-      description: describe(s.description, `HLS · ${fixed} only (fixed)`),
-      behaviorHints: { ...bh, ...(bh.bingeGroup ? { bingeGroup: `${bh.bingeGroup}-${fixed}` } : {}) }
-    })
-    out.push({ ...s, name: `${label} · Auto`, description: describe(s.description, `HLS · Auto (adapts to your connection, up to ${fixed})`) })
-  }
-  return out
+  return streams.map(s => isHls(s)
+    ? { ...s, name: label, description: describe(s.description, AUTO_LINE) }
+    : { ...s, name: label })
 }
+
+const AUTO_LINE = 'HLS · Auto (adapts to your connection, up to the best quality)'
 
 module.exports = { withQuality, pickVariant, variantFor, describe }

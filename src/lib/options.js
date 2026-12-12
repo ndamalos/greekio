@@ -5,21 +5,21 @@
 //
 //   kids sports starint cyprus   optional extra live channels (lib/extras.js)
 //   el                           Greek row names and description (default English)
-//   q1080 | qauto                only the "1080p" or only the "Auto" stream (default both)
+//   q1080 | qauto                accepted from old links and ignored (episodes have one Auto stream)
 //   nolive | noseries            leave the Live row / the Series rows off the Board
 //   noradio                      leave the Radio row off the Board
 //   x<channel>                   hide a channel from the rows (it stays in search)
 //   n<station>                   leave a radio station (id after "radio:") out of the Radio row
 //   r<channel>                   give a channel's series their own row
 //
-//   /kids-el-q1080-xskai-rmegatv/manifest.json
+//   /kids-el-xskai-rmegatv/manifest.json
 //
 // Every channel is still fetched and built; options only decide what the Board shows.
 // Used by the local server (src/index.js, src/addon.js) and by the Worker.
 const extras = require('./extras')
 
 const FLAGS = ['el', 'q1080', 'qauto', 'nolive', 'noseries', 'noradio']
-const DEFAULTS = Object.freeze({ extras: [], lang: 'en', quality: 'both', noLive: false, noSeries: false, noRadio: false, hide: [], rows: [], noStations: [] })
+const DEFAULTS = Object.freeze({ extras: [], lang: 'en', noLive: false, noSeries: false, noRadio: false, hide: [], rows: [], noStations: [] })
 
 // "kids-el-xskai" -> options, or null if any token is unknown (so "catalog", "meta" etc.
 // are never taken for options).
@@ -29,8 +29,7 @@ function parse (segment) {
   for (const t of segment.split('-')) {
     if (extras.KEYS.includes(t)) o.extras.push(t)
     else if (t === 'el') o.lang = 'el'
-    else if (t === 'q1080') o.quality = '1080p'
-    else if (t === 'qauto') o.quality = 'auto'
+    else if (t === 'q1080' || t === 'qauto') { /* old links: one Auto stream now */ }
     else if (t === 'nolive') o.noLive = true
     else if (t === 'noseries') o.noSeries = true
     else if (t === 'noradio') o.noRadio = true
@@ -52,8 +51,6 @@ function format (o) {
   return [
     ...extras.KEYS.filter(k => (o.extras || []).includes(k)),
     o.lang === 'el' && 'el',
-    o.quality === '1080p' && 'q1080',
-    o.quality === 'auto' && 'qauto',
     o.noLive && 'nolive',
     o.noSeries && 'noseries',
     o.noRadio && 'noradio',
@@ -126,13 +123,13 @@ const liveFilter = (feeds, o, row = 'live') => feeds.filter(f => row === 'radio'
   ? f.group === 'radio' && !(o.noStations || []).includes(String(f.meta.id).split(':')[1])
   : f.group !== 'radio' && (!f.group || o.extras.includes(f.group)) && !o.hide.includes(String(f.meta.id).split(':')[0]))
 
-// "1080p only" / "Auto only": drops the other choice where lib/quality.js made both.
-function filterQuality (streams, o) {
-  if (!Array.isArray(streams) || o.quality === 'both') return streams
+// One Auto stream per episode: streams built before that (cached in the static build)
+// can still hold a fixed "· 1080p" choice next to "· Auto"; keep only Auto.
+function filterQuality (streams) {
+  if (!Array.isArray(streams)) return streams
   const is = (s, q) => String(s && s.name).endsWith(' · ' + q)
-  if (!streams.some(s => is(s, '1080p')) || !streams.some(s => is(s, 'Auto'))) return streams
-  const drop = o.quality === '1080p' ? 'Auto' : '1080p'
-  return streams.filter(s => !is(s, drop))
+  if (!streams.some(s => is(s, 'Auto'))) return streams
+  return streams.filter(s => !/ · \d+p$/.test(String(s && s.name)))
 }
 
 const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
