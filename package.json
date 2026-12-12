@@ -17,12 +17,12 @@
   },
   "dependencies": {
     "cheerio": "^1.0.0",
-    "express": "^4.22.3",
+    "express": "^5.3.0",
     "stremio-addon-sdk": "^1.6.10"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
-    "eslint": "^9.39.5",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
     "globals": "^17.15.0"
   }
 }
