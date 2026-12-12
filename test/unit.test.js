@@ -230,3 +230,27 @@ test('ertarchive parses an archive.ert.gr post', () => {
   assert.strictEqual(_test.displayName('ΑΓΝΩΣΤΟΣ, Ο'), 'Ο ΑΓΝΩΣΤΟΣ')
   assert.strictEqual(_test.parsePost({ id: 1, title: { rendered: 'x' }, content: { rendered: '<p>no player</p>' } }), null)
 })
+
+test('regional channels are an opt-in extra with tiles on disk', () => {
+  const fs = require('fs')
+  const path = require('path')
+  const options = require('../src/lib/options')
+  const { channels, liveGroup } = require('../src/channels')
+  const regional = channels.find(c => c.key === 'regional')
+  const feeds = regional.live()
+  assert.ok(feeds.length >= 10)
+  for (const m of feeds) {
+    assert.strictEqual(liveGroup(m.id), 'regional', m.id)
+    assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets', 'logos', path.basename(m.poster))), m.poster)
+  }
+  for (const key of ['one', 'kontra', 'groovy']) {
+    const m = channels.find(c => c.key === key).live()[0]
+    assert.strictEqual(liveGroup(m.id), undefined, key + ' is in the main Live row')
+  }
+  const o = options.parse('regional-el-xskai')
+  assert.deepStrictEqual(o.extras, ['regional'])
+  assert.deepStrictEqual(o.rows, [], '"regional" is an extra, not a row token')
+  const all = feeds.map(meta => ({ meta, group: 'regional' }))
+  assert.strictEqual(options.liveFilter(all, options.parse('el')).length, 0, 'off by default')
+  assert.strictEqual(options.liveFilter(all, o).length, feeds.length)
+})
