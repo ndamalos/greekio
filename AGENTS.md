@@ -8,7 +8,7 @@ Whenever you change something this file describes (a channel, a shared lib, a sc
 
 ## What the project is
 
-Greekio is a Stremio add-on for Greek TV that also works in Nuvio. (Renamed from "Greek TV" in Dec 2026: that name belongs to an old, unmaintained add-on. Manifest id `com.ndamalos.greekio`. Repo: github.com/ndamalos/greekio, public; local folder Documents\GitHub\Greekio.) The goal is to let people whose TV isn't smart, but who have an Android TV box, watch Greek channels: live TV and the free on-demand episodes the broadcasters put on their own websites.
+Greekio is a Stremio add-on for Greek TV that also works in Nuvio. (Renamed from "Greek TV" in Dec 2026: that name belongs to an old, unmaintained add-on. Manifest id `com.ndamalos.greekio`. Repo: github.com/ndamalos/greekio, public; local folder still Documents\GitHub\GreekTv; renaming it to Greekio is planned.) The goal is to let people whose TV isn't smart, but who have an Android TV box, watch Greek channels: live TV and the free on-demand episodes the broadcasters put on their own websites.
 
 What the add-on shows:
 - A **Live** row. Live must play inside Stremio, never by opening a browser.
@@ -65,7 +65,7 @@ Ids are always prefixed `<key>:`. VOD HLS streams set `behaviorHints.notWebReady
 |---|---|---|---|
 | ert | ERT1, ERT2 Sport, ERT3, ERT News, ERT World; extras: ERT Kids (`kids`), ERT Sports 1-4 (`sports`) | (see ertflix) | ERT HLS (audio is a separate track; players handle it) |
 | ertflix | | series, shows, docs, kids, films | ERTFLIX API with a guest token (POST ias/v2/anonymoustoken, tenant nagra); only `/vod-nodrm/` HLS |
-| megatv | MEGA | series, shows | megatv.com HLS with Greek subtitles (owned by the MEGA thread) |
+| megatv | MEGA News (the main MEGA live has no usable stream) | series, shows | megatv.com HLS with Greek subtitles (owned by the MEGA thread) |
 | ant1 | ANT1 | shows | antenna.gr: free `/watch/` episodes only, via PlayerDataGraphQL_v2 and WEBTVvideosPerCategory; MP4. Skip the numeric "ANT1 Trailers" category |
 | alpha | Alpha | series, shows | alphatv.gr episode pages, `[data-video-url]` MP4 (siliconweb host rewritten to alphavod.alphatv.gr) |
 | star | Star; extra: Star International (`starint`) | series, shows | star.gr show and tag pages; `[data-video]` key to deliver2.siliconweb.com/kwik HLS |
