@@ -8,7 +8,9 @@ const BASE = 'https://www.star.gr'
 const KEY = 'star'
 
 const live = liveChannel(KEY, [
-  { id: 'live', name: 'Star', logo: 'star.png', url: 'https://livestar.siliconweb.com/starvod/star4/star4newhd.m3u8' }
+  { id: 'live', name: 'Star', logo: 'star.png', url: 'https://livestar.siliconweb.com/starvod/star4/star4newhd.m3u8' },
+  // Optional extra: Star's international feed, which also plays outside Greece.
+  { id: 'international', name: 'Star International', logo: 'star-international.png', group: 'starint', url: 'https://livestar.siliconweb.com/starvod/star_int/star_inthd.m3u8' }
 ])
 
 // Board sections: series and entertainment.
@@ -158,6 +160,7 @@ module.exports = {
   key: KEY,
   name: 'Star',
   live: live.live,
+  liveGroups: live.groups,
   listSeries,
   searchSeries,
   searchMovies,

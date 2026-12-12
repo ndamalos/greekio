@@ -11,7 +11,8 @@
 // - Wikimedia Commons files below are marked public domain (logos too simple for copyright,
 //   "PD-textlogo") and trademarked, except OpenLogo.svg and Mega_News.png (CC BY-SA 4.0:
 //   the tiles made from them are CC BY-SA 4.0 too).
-// - ertnews.gr's own site icon; hellenicparliament.gr's Βουλή TV logo.
+// - ertnews.gr's own site icon; hellenicparliament.gr's Βουλή TV logo; ert.gr's site icon
+//   (ERT Kids), mad.gr's logo and sigmatv.com's logo.
 // The logos are the broadcasters' trademarks.
 const fs = require('fs')
 const os = require('os')
@@ -40,7 +41,19 @@ const TILES = [
   { file: 'open.png', src: thumb('5/55/OpenLogo.svg'), bg: WHITE }, // File:OpenLogo.svg (CC BY-SA 4.0)
   { file: 'mtv.png', src: thumb('7/7a/Makedonia_TV_2023.svg'), bg: WHITE }, // File:Makedonia TV 2023.svg
   { file: 'action24.png', src: WM + '9/9a/Action_24_new_logo.jpg', bg: WHITE }, // File:Action 24 new logo.jpg
-  { file: 'vouli.png', src: 'https://www.hellenicparliament.gr/UserFiles/683211ad-ac7d-4669-b8d1-bc1bef970455/bouliTV_1.png', bg: '#00345A' } // its own blue box, on the same blue
+  { file: 'vouli.png', src: 'https://www.hellenicparliament.gr/UserFiles/683211ad-ac7d-4669-b8d1-bc1bef970455/bouliTV_1.png', bg: '#00345A' }, // its own blue box, on the same blue
+  // Optional extras (lib/extras.js) and MAD TV
+  { file: 'ertkids.png', src: 'assets/logo-sources/ertkids.png', bg: WHITE, fit: 0.92 }, // ERT Kids logo, image supplied by Nikos (none on Commons)
+  { file: 'ertsports.png', src: thumb('c/ce/ERTSPORTS_logo_2020.svg'), bg: WHITE }, // File:ERTSPORTS logo 2020.svg (one tile for Sports 1-4)
+  { file: 'star-international.png', src: thumb('3/39/Star_Channel_Greece_logo.svg'), bg: WHITE }, // File:Star Channel Greece logo.svg, as star.png
+  { file: 'mad.png', src: 'https://www.mad.gr/wp-content/uploads/2026/04/madgrlogo1200x1200.png', bg: WHITE, crop: '1200:640:0:280', fit: 0.9 }, // mad.gr's own logo
+  { file: 'rik1.png', src: thumb('e/e5/Logo_RIK_1_2017.svg'), bg: WHITE }, // File:Logo RIK 1 2017.svg
+  { file: 'rik2.png', src: thumb('1/14/Logo_RIK_2_2017.svg'), bg: WHITE }, // File:Logo RIK 2 2017.svg
+  { file: 'rikhd.png', src: thumb('f/f1/Logo_RIK_2017.svg'), bg: WHITE }, // File:Logo RIK 2017.svg (RIK's main logo; no RIK HD file)
+  { file: 'riksat.png', src: thumb('a/ad/Logo_RIK_Sat_2017.svg'), bg: WHITE }, // File:Logo RIK Sat 2017.svg
+  { file: 'omega.png', src: thumb('5/5f/Omega_tv_logo_2021.png').replace(/\.png\.png$/, '.png'), bg: WHITE, fit: 1 }, // File:Omega tv logo 2021.png (already square with margins)
+  { file: 'sigma.png', src: 'https://www.sigmatv.com/application/themes/default/img/redesign/sigma_logo.png', bg: '#4FA9CC', crop: '305:305:50:0', fit: 1 }, // sigmatv.com's own logo, its blue square
+  { file: 'ant1cy.png', src: thumb('7/70/ANT1_logo.svg'), bg: WHITE } // File:ANT1 logo.svg (ANT1 Cyprus uses the ANT1 logo)
 ]
 
 const SIZE = 512
@@ -68,8 +81,10 @@ async function download (url, file) {
   const only = process.argv.slice(2)
   for (const t of TILES) {
     if (only.length && !only.includes(t.file)) continue
-    const src = path.join(CACHE, t.file + path.extname(new URL(t.src).pathname))
-    await download(t.src, src)
+    // A src that isn't a URL is a file in the repo (assets/logo-sources/), used as is.
+    const local = !/^https?:/.test(t.src)
+    const src = local ? path.join(__dirname, '..', t.src) : path.join(CACHE, t.file + path.extname(new URL(t.src).pathname))
+    if (!local) await download(t.src, src)
     const box = Math.round(SIZE * (t.fit || FIT))
     const filter = `[1:v]format=rgba,${t.crop ? `crop=${t.crop},` : ''}scale=${box}:${box}:force_original_aspect_ratio=decrease:flags=lanczos[l];[0:v][l]overlay=(W-w)/2:(H-h)/2:format=auto,format=rgb24`
     const run = spawnSync(FFMPEG, ['-v', 'error', '-y', '-f', 'lavfi', '-i', `color=c=${t.bg}:s=${SIZE}x${SIZE}`, '-i', src,

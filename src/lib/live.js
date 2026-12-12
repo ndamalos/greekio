@@ -7,7 +7,10 @@ const { baseUrl } = require('./base')
 // scripts/make-logos.js from the Wikimedia Commons / broadcaster logos listed there).
 const LOGOS = '/assets/logos/'
 
-// feeds: [{ id, name, logo, url }]  (id is the part after "<key>:", logo a file in assets/logos/ or a full URL)
+// feeds: [{ id, name, logo, url, group?, resolve? }]
+//   id: the part after "<key>:"; logo: a file in assets/logos/ or a full URL
+//   group: optional extra (see lib/extras.js); left out of the Live row unless the user picked it
+//   resolve: async () => url, for feeds whose playlist URL changes (used instead of url)
 function liveChannel (key, feeds) {
   const items = feeds.map(f => ({
     ...f,
@@ -29,12 +32,16 @@ function liveChannel (key, feeds) {
   })
   return {
     live: () => items.map(metaOf),
+    // id -> extras group, for the feeds that have one
+    groups: () => Object.fromEntries(items.filter(f => f.group).map(f => [f.fullId, f.group])),
     liveMeta: (id) => { const f = items.find(i => i.fullId === id); return f ? metaOf(f) : null },
     // Returns null for ids that are not ours, otherwise the streams.
+    // Fixed URLs answer at once; resolve() feeds return a promise (callers await getStreams).
     liveStreams: (id) => {
       const f = items.find(i => i.fullId === id)
       if (!f) return null
-      return [{ url: f.url, name: f.name, description: 'Ζωντανά · HLS' }]
+      const streamOf = url => url ? [{ url, name: f.name, description: 'Ζωντανά · HLS' }] : []
+      return f.resolve ? f.resolve().then(streamOf, () => []) : streamOf(f.url)
     }
   }
 }
@@ -51,6 +58,7 @@ function liveOnly (key, name, feeds) {
     key,
     name,
     live: ch.live,
+    liveGroups: ch.groups,
     getMeta: async (id) => ch.liveMeta(id),
     getStreams: async (id) => ch.liveStreams(id) || []
   }
