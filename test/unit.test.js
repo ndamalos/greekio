@@ -144,3 +144,23 @@ test('quality descriptions say fixed vs adaptive', () => {
   assert.strictEqual(describe('Title', 'HLS · Auto'), 'Title\nHLS · Auto')
   assert.strictEqual(describe(undefined, 'HLS · Auto'), 'HLS · Auto')
 })
+
+test('EPG: Digea and ERT parsing, now/next lines', () => {
+  const epg = require('../src/lib/epg')
+  const epgNow = require('../src/lib/epg-now')
+  const d = epg.parseDigea([
+    { channel_id: '3100', utc_offset: '2', actual_time: '2026-12-12 13:00:00', end_time: '2026-12-12 15:00:00', title: '[K8] Ειδήσεις' },
+    { channel_id: '9999', utc_offset: '2', actual_time: '2026-12-12 13:00:00', end_time: '2026-12-12 14:00:00', title: 'Άλλο' }
+  ])
+  assert.deepStrictEqual(Object.keys(d), ['alpha:live'])
+  assert.deepStrictEqual(d['alpha:live'][0], [Date.parse('2026-12-12T11:00:00Z'), Date.parse('2026-12-12T13:00:00Z'), 'Ειδήσεις'])
+  const cheerio = require('cheerio')
+  const $ = cheerio.load('<article id="broadcast_1" data-start-time="2026-12-12 15:00:00+0200" data-end-time="2026-12-12 16:00:00+0200"><strong class="section-title fs-lg">Ό,τι Αξίζει</strong></article>')
+  assert.deepStrictEqual(epg.parseErt($), [[Date.parse('2026-12-12T13:00:00Z'), Date.parse('2026-12-12T14:00:00Z'), 'Ό,τι Αξίζει']])
+  const guide = { 'alpha:live': [...d['alpha:live'], ...epg.parseErt($)] }
+  const at = Date.parse('2026-12-12T12:00:00Z') // 14:00 Athens
+  assert.strictEqual(epgNow.lines(guide['alpha:live'], 'el', at), 'Τώρα: Ειδήσεις (13:00–15:00)\nΜετά: Ό,τι Αξίζει (15:00)')
+  const m = epgNow.withNow({ id: 'alpha:live', description: 'Alpha ζωντανά' }, guide, 'en', at)
+  assert.strictEqual(m.description, 'Now: Ειδήσεις (13:00–15:00)\nNext: Ό,τι Αξίζει (15:00)\nAlpha ζωντανά')
+  assert.strictEqual(epgNow.withNow({ id: 'x:live', description: 'X' }, guide, 'en', at).description, 'X')
+})

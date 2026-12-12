@@ -11,6 +11,7 @@ import { shardOf } from './shard.js'
 import { resolveMarker } from './resolve.js'
 import { record, summary, page, authorised, cleanup } from './stats.js'
 import options from '../../src/lib/options.js'
+import epgNow from '../../src/lib/epg-now.js'
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' }
 
@@ -59,7 +60,8 @@ async function manifest (env, origin, opts) {
 async function catalog (env, origin, type, id, extra, opts) {
   if (id === 'gr-live' || id === 'gr-radio') {
     const live = await data(env, origin, 'live.json') || []
-    return { metas: options.liveFilter(live, opts, id === 'gr-radio' ? 'radio' : 'live').map(f => f.meta), cacheMaxAge: 300 }
+    const guide = id === 'gr-live' ? await data(env, origin, 'epg.json') : null
+    return { metas: options.liveFilter(live, opts, id === 'gr-radio' ? 'radio' : 'live').map(f => epgNow.withNow(f.meta, guide, opts.lang)), cacheMaxAge: 300 }
   }
   if (id.startsWith('gr-shows') || id === 'gr-search') {
     const { metas = [], channels = [] } = await data(env, origin, 'catalog/gr-shows.json') || {}
@@ -69,11 +71,13 @@ async function catalog (env, origin, type, id, extra, opts) {
   return { metas: [], cacheMaxAge: 1800 } // movies: search only, none in the hosted build yet
 }
 
-async function meta (env, origin, id) {
+async function meta (env, origin, id, opts) {
   const shard = await data(env, origin, `meta/${shardOf(id)}.json`) || {}
   if (shard[id]) return { meta: shard[id], cacheMaxAge: 1800 }
   const live = (await data(env, origin, 'live.json') || []).find(f => f.meta.id === id)
-  return { meta: live ? live.meta : null, cacheMaxAge: 1800 }
+  if (!live) return { meta: null, cacheMaxAge: 1800 }
+  // Live tiles: "Now / Next" from the guide, so a short cache.
+  return { meta: epgNow.withNow(live.meta, await data(env, origin, 'epg.json'), opts.lang), cacheMaxAge: 300 }
 }
 
 async function expand (list, id, country) {
@@ -150,7 +154,7 @@ async function handle (req, env, ctx) {
     body = await catalog(env, origin, type, id, extra, opts)
     ctx.waitUntil(record(env, req, extra.search ? 'search' : null, extra.search ? normalise(extra.search).trim() : null))
   } else if (resource === 'meta') {
-    body = await meta(env, origin, id)
+    body = await meta(env, origin, id, opts)
   } else {
     body = await stream(env, origin, type, id, country, opts)
     ctx.waitUntil(record(env, req, 'play', playKey(type, id)))

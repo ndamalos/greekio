@@ -15,7 +15,7 @@
 
 Greekio is a [Stremio](https://www.stremio.com/) add-on (it works in Nuvio too) for Greek TV: live channels, Greek radio, and the free on-demand episodes that Greek broadcasters publish on their own websites. It was made for people whose TV isn't smart but who have an Android TV box, so they can watch Greek channels without each channel's app.
 
-- **Live** row: Greek channels live, playing inside Stremio/Nuvio.
+- **Live** row: Greek channels live, playing inside Stremio/Nuvio, with what's on now and next (from Digea's and ERT's programme guides).
 - **Radio** row: Greek radio stations live (Hit 88.9, Music 89.2, Athens DeeJay 95.2, Μάχη 99.8, ERT's stations and more).
 - **Σειρές** row: series and shows from every channel, with name and poster, searchable. Each one lists its episodes and plays the channel's own stream (up to 1080p), with Greek subtitles where the site has them.
 - **Ταινίες**: films, found through search only.

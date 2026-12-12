@@ -7,6 +7,8 @@ const { withQuality } = require('./lib/quality')
 const availability = require('./lib/availability')
 const extras = require('./lib/extras')
 const options = require('./lib/options')
+const epg = require('./lib/epg')
+const epgNow = require('./lib/epg-now')
 const { channels, channelFor, liveItems, liveGroup } = require('./channels')
 const pkg = require('../package.json')
 
@@ -94,6 +96,7 @@ async function catalog ({ id, extra, config }) {
   if (id === 'gr-live' || id === 'gr-radio') {
     metas = options.liveFilter(liveItems().map(m => ({ meta: m, group: liveGroup(m.id) || null })), o, id === 'gr-radio' ? 'radio' : 'live')
       .map(f => f.meta).filter(m => !availability.liveHidden(m.id))
+    if (id === 'gr-live') metas = metas.map(m => epgNow.withNow(m, guide(), o.lang))
   } else if (id.startsWith('gr-shows') || id === 'gr-search') {
     const shows = search ? await fromAll('searchSeries', search) : await fromAll('listSeries')
     metas = options.seriesCatalog(id, withImdbIdsKeyed(shows.filter(m => !availability.showHidden(m.id))), o, search, true)
@@ -102,10 +105,23 @@ async function catalog ({ id, extra, config }) {
   return { metas, cacheMaxAge: id === 'gr-live' || id === 'gr-radio' ? 300 : 1800 }
 }
 
-async function meta ({ id }) {
+async function meta ({ id, type, config }) {
   const c = channelFor(id)
   const m = c ? availability.filterMeta(await c.getMeta(id)) : null
+  if (m && type === 'tv') return { meta: epgNow.withNow(m, guide(), options.from(config).lang), cacheMaxAge: 300 }
   return { meta: m, cacheMaxAge: 1800 }
+}
+
+// Local server: the TV guide, refreshed in the background every 3 hours (the static
+// build writes it once a night instead). Never makes a request wait.
+let guideData = null
+let guideAt = 0
+function guide () {
+  if (process.env.EPG !== 'off' && Date.now() - guideAt > 3 * 3600e3) {
+    guideAt = Date.now()
+    epg.build().then(g => { guideData = g }, e => console.error('epg:', e.message))
+  }
+  return guideData
 }
 
 async function stream ({ type, id, config }) {

@@ -57,6 +57,7 @@ const IMDB_NEW_MAX = Number(process.env.IMDB_NEW_MAX || 30) // new shows matched
 const IMDB_RETRY_DAYS = Number(process.env.IMDB_RETRY_DAYS || 14) // retry an unmatched new show after this
 
 process.env.AVAILABILITY = 'off'
+process.env.EPG = 'off' // the build writes data/epg.json itself; no background refresh
 if (!process.env.BASE_URL) process.env.BASE_URL = 'https://greekio.ndamalos.workers.dev'
 
 const chModule = require('../src/channels')
@@ -125,6 +126,13 @@ async function main () {
     st(c.key).live = (st(c.key).live || 0) + 1
   }
   write('data/live.json', live)
+
+  // TV guide for "What's on now" on the live tiles (lib/epg.js; the Worker picks now/next).
+  const epgErrors = []
+  const guide = await require('../src/lib/epg').build(Date.now(), epgErrors).catch(e => { epgErrors.push(e.message); return {} })
+  write('data/epg.json', guide)
+  status.epg = { channels: Object.keys(guide).length, programmes: Object.values(guide).reduce((n, l) => n + l.length, 0), errors: epgErrors.slice(0, 10) }
+  console.log(`epg: ${status.epg.channels} channels, ${status.epg.programmes} programmes, ${epgErrors.length} errors`)
 
   // Channels in this build (for per-install manifests and the configure page): every
   // channel with series, and live-only channels with at least one feed left.
