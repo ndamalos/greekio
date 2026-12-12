@@ -8,7 +8,7 @@ Whenever you change something this file describes (a channel, a shared lib, a sc
 
 ## What the project is
 
-Greekio is a Stremio add-on for Greek TV that also works in Nuvio. (Renamed from "Greek TV" in Dec 2026: that name belongs to an old, unmaintained add-on. Manifest id `com.ndamalos.greekio`. Repo: github.com/ndamalos/greekio, public; local folder Documents\GitHub\Greekio.) The goal is to let people whose TV isn't smart, but who have an Android TV box, watch Greek channels: live TV and the free on-demand episodes the broadcasters put on their own websites.
+Greekio is a Stremio add-on for Greek TV that also works in Nuvio. (Renamed from "Greek TV" in Dec 2026: that name belongs to an old, unmaintained add-on. Manifest id `com.ndamalos.greekio`. Repo: github.com/ndamalos/greekio, public; local folder still Documents\GitHub\GreekTv; renaming it to Greekio is planned.) The goal is to let people whose TV isn't smart, but who have an Android TV box, watch Greek channels: live TV and the free on-demand episodes the broadcasters put on their own websites.
 
 What the add-on shows:
 - A **Live** row. Live must play inside Stremio, never by opening a browser.
@@ -23,7 +23,10 @@ What the add-on shows:
 src/addon.js            manifest and catalog/meta/stream handlers (IMDb, availability, quality); shared by server and static build
 src/index.js            local add-on server (Express + SDK router) around src/addon.js
 scripts/build-static.js static build for hosting (see Hosting)
-worker/                 Cloudflare Worker that serves the build
+scripts/health.js       nightly health check (failing channels, deploy guard)
+scripts/ai-fix.js, ai-review.js, gemini.js, github.js, weekly-report.js  automation (see Hosting)
+worker/                 Cloudflare Worker that serves the build (src/index.js routes, resolve.js, stats.js, shard.js)
+.github/                workflows, dependabot.yml, greekio.json (automation settings)
 test/                   offline tests: npm test
 src/configure.js        /configure page: checkboxes for the optional extras, shows the install URL
 src/check.js            npm run check: probes every live feed and a sample of each channel
@@ -34,7 +37,7 @@ src/lib/http.js         cached(), getHtml() (cheerio), normalise(), UA
 src/lib/live.js         liveChannel()/liveOnly() helpers, logos; one direct stream per live feed (fixed url or async resolve())
 src/lib/extras.js       optional extra channel groups picked at install (/kids-cyprus/manifest.json)
 src/lib/base.js         public base URL per request (X-Forwarded-Host aware), BASE_URL to fix it
-assets/greekio.png      add-on icon (Mati charm looking down-right), 512x512; master assets/greekio.svg. /manifest.json is served by a route in index.js that adds `logo`
+assets/greekio.png      add-on icon (Mati charm looking down-right), 512x512; master assets/greekio.svg. /manifest.json is served by a route in index.js (and in the Worker) that adds `logo`
 assets/logos/           512x512 live tiles served at /assets/logos/; rebuild with scripts/make-logos.js (ffmpeg)
 assets/logo-sources/    logo images with no public URL, used by make-logos.js as local sources
 src/lib/availability.js background index of what plays (data/availability.json)
@@ -62,7 +65,7 @@ Ids are always prefixed `<key>:`. VOD HLS streams set `behaviorHints.notWebReady
 |---|---|---|---|
 | ert | ERT1, ERT2 Sport, ERT3, ERT News, ERT World; extras: ERT Kids (`kids`), ERT Sports 1-4 (`sports`) | (see ertflix) | ERT HLS (audio is a separate track; players handle it) |
 | ertflix | | series, shows, docs, kids, films | ERTFLIX API with a guest token (POST ias/v2/anonymoustoken, tenant nagra); only `/vod-nodrm/` HLS |
-| megatv | MEGA | series, shows | megatv.com HLS with Greek subtitles (owned by the MEGA thread) |
+| megatv | MEGA News (the main MEGA live has no usable stream) | series, shows | megatv.com HLS with Greek subtitles (owned by the MEGA thread) |
 | ant1 | ANT1 | shows | antenna.gr: free `/watch/` episodes only, via PlayerDataGraphQL_v2 and WEBTVvideosPerCategory; MP4. Skip the numeric "ANT1 Trailers" category |
 | alpha | Alpha | series, shows | alphatv.gr episode pages, `[data-video-url]` MP4 (siliconweb host rewritten to alphavod.alphatv.gr) |
 | star | Star; extra: Star International (`starint`) | series, shows | star.gr show and tag pages; `[data-video]` key to deliver2.siliconweb.com/kwik HLS |
@@ -71,7 +74,7 @@ Ids are always prefixed `<key>:`. VOD HLS streams set `behaviorHints.notWebReady
 | mak | MAK TV | | live HLS only |
 | action24 | Action24 | | live only |
 | vouli | Vouli TV | | live only (its on-demand is YouTube-only) |
-| mad | MAD TV | | live only. Mad's site embeds Kick (kick.com/madtvgreece); the playlist URL (with Kick's viewer token) comes from Kick's public channel API at play time, cached 5 min. No YouTube live. **Blocked from Node** (Dec 2026): Kick answers Node's fetch with 403 "Request blocked by security policy" (curl gets 200), so the local server has no MAD stream and availability hides it there. The hosted Worker makes the same plain request (honest user agent) and Kick answers it, so MAD plays in the hosted add-on (tested Dec 2026). Kick's official developer API (api.kick.com) gives only stream metadata, no playback URL, so it is no fix |
+| mad | MAD TV | | live only. Mad's site embeds Kick (kick.com/madtvgreece); the playlist URL (with Kick's viewer token) comes from Kick's public channel API at play time, cached 5 min. No YouTube live. **Blocked from Node** (Dec 2026): Kick answers Node's fetch with 403 "Request blocked by security policy" (curl gets 200), so the local server has no MAD stream and availability hides it there. The hosted Worker makes the same plain request (honest user agent) and Kick answers it, but the playlist it returns never starts in Stremio or Nuvio desktop (only buffers; tested Dec 2026), so the hosted build hides MAD too (`BUILD_HIDE_LIVE`). Kick's official developer API (api.kick.com) gives only stream metadata, no playback URL, so it is no fix |
 | cyprus | extra `cyprus`: ΡΙΚ 1/2/HD/Sat, Omega, Sigma, ANT1 Cyprus | | live only, cloudskep / sigmatv HLS. RIK 1/2/HD are Cyprus-only (HTTP 451 from Greece); Sigma isn't 24/7 |
 
 Only ERTFLIX has movies. Details per channel are in the comments at the top of each module and in README.md.
@@ -117,7 +120,7 @@ To test a stream, fetch the playlist down to one segment (that's what check.js d
 
 Greekio runs free, with no server: a nightly GitHub Actions build plus one Cloudflare Worker. Install URL: `https://greekio.ndamalos.workers.dev/manifest.json` (or `/<extras>/manifest.json`; `/configure` builds it).
 
-- **Build** (`scripts/build-static.js`, `npm run build:static`): runs the add-on's own handlers (`src/addon.js`, shared with the local server in src/index.js) over every channel and writes JSON to `dist/`: manifest, live feeds, the Series catalog, metas and streams sharded by `worker/src/shard.js`, `tt/<id>.json` for IMDb-matched shows, `status.json`. Episodes with no stream and shows with no episodes are left out. `.cache/streams.json` (kept between runs by actions/cache) reuses stream lookups younger than `STREAM_CACHE_DAYS` (7, refreshes spread over the nights). Channels build in parallel; within a channel, episodes are looked up a few at a time (skai 2, others 8). Lookups stop after `BUILD_BUDGET_MIN` (75) and the rest use stale cache or stay hidden, so the first full build fills in over several nights; the cache is saved every 5 minutes. Env: `BASE_URL`, `BUILD_SKIP` (default `ertflix`), `BUILD_MAX_SHOWS` (per channel, for quick test builds), `STREAM_CACHE_DAYS`, `BUILD_BUDGET_MIN`.
+- **Build** (`scripts/build-static.js`, `npm run build:static`): runs the add-on's own handlers (`src/addon.js`, shared with the local server in src/index.js) over every channel and writes JSON to `dist/`: manifest, live feeds, the Series catalog, metas and streams sharded by `worker/src/shard.js`, `tt/<id>.json` for IMDb-matched shows, `status.json`. Episodes with no stream and shows with no episodes are left out. `.cache/streams.json` (kept between runs by actions/cache) reuses stream lookups younger than `STREAM_CACHE_DAYS` (7, refreshes spread over the nights). Channels build in parallel; within a channel, episodes are looked up a few at a time (skai 2, others 8). Lookups stop after `BUILD_BUDGET_MIN` (75) and the rest use stale cache or stay hidden, so the first full build fills in over several nights; the cache is saved every 5 minutes. Env: `BASE_URL`, `BUILD_SKIP` (default `ertflix`), `BUILD_MAX_SHOWS` (per channel, for quick test builds), `STREAM_CACHE_DAYS`, `BUILD_BUDGET_MIN`, `BUILD_HIDE_LIVE` (live ids left out, default `mad:live`).
 - **Geo**: GitHub's runners are in the US. Listing shows works from there for every site, but ANT1 gives a "noGR" video and the ERTFLIX API answers 403. A Worker serving a Greek viewer runs in Cloudflare's Athens colo and is seen as Greece (tested Dec 2026). So ANT1 episodes and MAD TV are `{ resolve }` markers that the Worker looks up at play time (`worker/src/resolve.js`): ANT1 only when `request.cf.country` is GR, otherwise no stream. No proxying, no spoofed headers, honest user agent. ERTFLIX is left out of the hosted build (its guest-token endpoint refuses Cloudflare too); it still works in the local server.
 - **Worker** (`worker/`, wrangler.toml): serves the add-on routes from `dist/` (static assets binding), `/configure`, `/status`, and `/stats` (HTTP Basic, password = the `STATS_PASSWORD` secret). Search filters the Series catalog, accent-free. Stats live in D1 (`greekio-stats`, `worker/schema.sql`): per-day visitor hashes (IP + user agent + daily salt, no IPs stored) and per-day counts of installs, stream lookups ("plays") per channel, and searches. Free plan: 100k requests a day.
 - **Workflows** (`.github/workflows/`): `ci.yml` (lint, `npm test`, Worker bundle dry run; no secrets), `nightly.yml` (03:00 Athens and every push to main: build, `scripts/health.js`, deploy; refuses to deploy if under half of the live site's shows; only workflow with the Cloudflare secrets), `ai-fix.yml` (after a channel fails `fixAfterFailedNights` nights in a row: Gemini proposes a fix as a draft PR labelled `ai-fix`, via `BOT_TOKEN`), `ai-review.yml` (Gemini comment on new PRs from this repo, or `/review` by the owner; scripts are taken from main), `weekly-report.yml` (Monday comment on the "Greekio weekly report" issue), plus `dependabot.yml`.
