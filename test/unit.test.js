@@ -61,7 +61,7 @@ test('options.parse / format round trip, unknown tokens rejected', () => {
   assert.deepStrictEqual(o.rows, ['megatv'], 'a hidden channel gets no own row')
   assert.strictEqual(options.format(o), 'kids-cyprus-el-q1080-noseries-xskai-rmegatv')
   assert.deepStrictEqual(options.parse('kids-cyprus').extras, ['kids', 'cyprus'], 'old extras URLs still work')
-  for (const s of ['catalog', 'meta', 'configure', 'kids-nope', '', 'manifest.json']) assert.strictEqual(options.parse(s), null, s)
+  for (const s of ['catalog', 'meta', 'configure', 'kids-zzz', '', 'manifest.json']) assert.strictEqual(options.parse(s), null, s)
   assert.strictEqual(options.format(options.DEFAULTS), '')
 })
 
@@ -98,6 +98,11 @@ test('liveFilter and filterQuality', () => {
   const feeds2 = [...feeds, { meta: { id: 'radio:hit889' }, group: 'radio' }]
   assert.deepStrictEqual(options.liveFilter(feeds2, options.parse('kids-xskai')).map(f => f.meta.id), ['ert:ert1', 'ert:kids'])
   assert.deepStrictEqual(options.liveFilter(feeds2, options.DEFAULTS, 'radio').map(f => f.meta.id), ['radio:hit889'], 'radio only in its own row')
+  const feeds3 = [...feeds2, { meta: { id: 'radio:music892' }, group: 'radio' }]
+  const nm = options.parse('nmusic892')
+  assert.deepStrictEqual(options.liveFilter(feeds3, nm, 'radio').map(f => f.meta.id), ['radio:hit889'], 'n<station> leaves a station out')
+  assert.strictEqual(options.format(nm), 'nmusic892')
+  assert.strictEqual(options.splitSeries(nm), false, 'leaving out a station keeps the Series row as it is')
   const both = [{ name: 'Greekio · MEGA · 1080p' }, { name: 'Greekio · MEGA · Auto' }]
   assert.deepStrictEqual(options.filterQuality(both, options.parse('q1080')).map(s => s.name), ['Greekio · MEGA · 1080p'])
   assert.deepStrictEqual(options.filterQuality(both, options.parse('qauto')).map(s => s.name), ['Greekio · MEGA · Auto'])

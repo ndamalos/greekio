@@ -7,7 +7,7 @@ const availability = require('./lib/availability')
 const options = require('./lib/options')
 const { configurePage } = require('./configure')
 const { channels, liveItems } = require('./channels')
-const { manifest, channelList, catalog, meta, stream, fromAll } = require('./addon')
+const { manifest, channelList, stationList, catalog, meta, stream, fromAll } = require('./addon')
 
 const builder = new addonBuilder(manifest)
 builder.defineCatalogHandler(catalog)
@@ -19,7 +19,7 @@ builder.defineStreamHandler(stream)
 const app = express()
 app.use(base.middleware)
 // The page reads any options already in its own URL (/<options>/configure).
-app.get(['/configure', '/:options/configure'], (req, res) => res.type('html').send(configurePage(manifest, channelList())))
+app.get(['/configure', '/:options/configure'], (req, res) => res.type('html').send(configurePage(manifest, channelList(), stationList())))
 app.use(options.middleware)
 app.use('/assets', express.static(path.join(__dirname, '..', 'assets'), { maxAge: '7d' }))
 // The manifest with the add-on icon (assets/greekio.png) as an absolute URL for this request.

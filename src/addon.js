@@ -51,6 +51,9 @@ const channelList = (list = channels) => list.map(c => {
   const live = c.live ? [].concat(c.live()) : []
   return { key: c.key, name: c.name, series, main: series || live.some(m => !liveGroup(m.id)) }
 })
+// Radio stations for the configure page: [{ id, name, logo }], id without "radio:".
+const stationList = (items = liveItems()) => items.filter(m => liveGroup(m.id) === 'radio')
+  .map(m => ({ id: m.id.split(':')[1], name: m.name, logo: m.logo }))
 manifest.catalogs = options.manifestFor(manifest, options.DEFAULTS, channelList()).catalogs
 
 // Series matched to IMDb use the tt id (keeping our Greek name and poster), once each.
@@ -134,4 +137,4 @@ async function stream ({ type, id, config }) {
   return { streams: options.filterQuality(await withQuality(streams, `Greekio · ${c.name}`), o), cacheMaxAge: 3600 }
 }
 
-module.exports = { manifest, channelList, catalog, meta, stream, fromAll, withImdbIds, withImdbIdsKeyed, imdbStreams }
+module.exports = { manifest, channelList, stationList, catalog, meta, stream, fromAll, withImdbIds, withImdbIdsKeyed, imdbStreams }

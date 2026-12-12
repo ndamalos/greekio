@@ -138,7 +138,7 @@ async function main () {
   // channel with series, and live-only channels with at least one feed left.
   const hosted = addon.channelList(channels.filter(c => c.listSeries || live.some(f => channelFor(f.meta.id) === c)))
   write('data/channels.json', hosted)
-  write('configure.html', configurePage(addon.manifest, hosted))
+  write('configure.html', configurePage(addon.manifest, hosted, live.filter(f => f.group === 'radio').map(f => ({ id: f.meta.id.split(':')[1], name: f.meta.name, logo: f.meta.logo }))))
 
   // Series, per channel and all channels at once (each is a different site):
   // 1. list the shows and fetch each show's meta (episode list), `limit` at a time;

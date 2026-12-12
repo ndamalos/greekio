@@ -43,7 +43,7 @@ src/lib/extras.js       optional extra channel groups (one kind of install optio
 src/lib/base.js         public base URL per request (X-Forwarded-Host aware), BASE_URL to fix it
 assets/greekio.png      add-on icon (Mati charm looking down-right), 512x512; master assets/greekio.svg. /manifest.json is served by a route in index.js (and in the Worker) that adds `logo`
 assets/logos/           512x512 live tiles served at /assets/logos/; rebuild with scripts/make-logos.js (ffmpeg)
-scripts/make-radio-tiles.js  text tiles for the Radio row (assets/logos/radio-*.png, ImageMagick)
+scripts/make-radio-tiles.js  Radio row tiles (assets/logos/radio-*.png): station logos from assets/logo-sources/radio/ (SOURCES.txt) on a square, rendered with Playwright's Chromium
 assets/logo-sources/    logo images with no public URL, used by make-logos.js as local sources
 src/lib/availability.js background index of what plays (data/availability.json)
 src/lib/quality.js      "1080p" + "Auto" stream choices for on-demand HLS
@@ -108,6 +108,7 @@ Only ERTFLIX has movies. Details per channel are in the comments at the top of e
 - `nolive`, `noseries`, `noradio`: leave the Live row / the Series rows / the Radio row off the Board.
 - `x<channel>`: hide a channel from the Live and Series rows; it stays in search, meta and streams.
 - `r<channel>`: that channel's series get their own row (`gr-shows-<channel>`).
+- `n<station>`: leave a radio station (its id after `radio:`, e.g. `nmusic892`) out of the Radio row. The configure page lists every station with a checkbox (`configurePage(manifest, chans, stations)`; `addon.stationList()`, and the build passes the hosted stations).
 
 Example: `/kids-el-q1080-xaction24-rmegatv/manifest.json`. Old extras-only URLs (`/kids-cyprus/...`) still work. Every channel is still fetched and built; options only filter. With no options the catalogs are the default `gr-live`, `gr-radio`, `gr-shows` (with search), `gr-movies`. When any series option is set (`noseries`, `x...`, `r...`), `gr-shows` loses its search and a search-only `gr-search` catalog covers every channel, so hidden channels stay searchable without duplicate results. `manifestFor()` builds each install's manifest (configured installs get `configurable: false`). On the server, a middleware turns the segment into the SDK's `config`; the Worker parses it per request and needs `data/channels.json` (channel names and which have series) and the `channels` array in `data/catalog/gr-shows.json` (a tt id doesn't show its channel).
 

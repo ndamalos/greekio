@@ -1,0 +1,25 @@
+Radio station logos, downloaded 2026-12-12 (used by scripts/make-radio-tiles.js for assets/logos/radio-*.png).
+Columns: id | file | source page | direct file URL | licence | size | background
+
+hit889 | hit889.png | https://www.hit889.gr (site header logo) | https://mm.aiircdn.com/633/5e1f27df3e370.png | station's own, no licence stated | 288x260 PNG | transparent (rounded red tile, transparent corners)
+music892 | music892.png | https://music892.gr (site icon) | https://music892.gr/wp-content/uploads/2024/07/cropped-logo-1.png | station's own, no licence stated | 512x512 PNG | transparent (yellow "89.2 music" shape)
+  alt: white horizontal wordmark, 1226x241 WebP, transparent: https://music892.gr/wp-content/uploads/2025/05/cropped-cropped-music-89.2-horizontal-white.png
+deejay952 | deejay952.svg | https://commons.wikimedia.org/wiki/File:Athens_Dee_Jay_(logo).svg | https://upload.wikimedia.org/wikipedia/commons/e/e7/Athens_Dee_Jay_%28logo%29.svg | Public domain | SVG 283x217 | opaque (orange/white blocks are the logo)
+maxi998 | maxi998.jpg | https://maxhfm.gr (site icon) | https://maxhfm.gr/wp-content/uploads/2025/01/MAXH-%CE%9C-512.jpg | station's own, no licence stated | 512x512 JPG | opaque. NOTE: only the "M" mark, no name/frequency; no full wordmark found
+ertproto | ertproto.png | https://commons.wikimedia.org/wiki/File:First_Programme_(ERA_1)_logo.png | https://upload.wikimedia.org/wikipedia/commons/5/5c/First_Programme_%28ERA_1%29_logo.png | Public domain | 375x329 PNG | transparent (dark navy logo: needs a light tile)
+ertdeftero | ertdeftero.png | https://commons.wikimedia.org/wiki/File:Second_Programme_(ERA_2)_logo.png | https://upload.wikimedia.org/wikipedia/commons/f/f3/Second_Programme_%28ERA_2%29_logo.png | Public domain | 1570x869 PNG | transparent
+erttrito | erttrito.svg | https://commons.wikimedia.org/wiki/File:Third_Programme_(ERA_3)_logo.svg | https://upload.wikimedia.org/wikipedia/commons/1/12/Third_Programme_%28ERA_3%29_logo.svg | Public domain | SVG 782x774 | transparent
+erasport | erasport.svg | https://commons.wikimedia.org/wiki/File:ERA_Sport_logo.svg | https://upload.wikimedia.org/wikipedia/commons/d/db/ERA_Sport_logo.svg | Public domain | SVG 512x512 | transparent (dark blue text: needs a light tile)
+ertkosmos | ertkosmos.svg | https://commons.wikimedia.org/wiki/File:Kosmos_logo.svg | https://upload.wikimedia.org/wikipedia/commons/f/f3/Kosmos_logo.svg | Public domain | SVG 512x361 | transparent
+menta880 | menta880.png | https://menta88.gr (og:image) | http://www.menta88.gr/wp-content/uploads/2017/08/logow.png | station's own, no licence stated | 200x200 PNG | opaque green square. Small; site's other copy is 150x126 JPG
+lampsi923 | lampsi923.svg | https://commons.wikimedia.org/wiki/File:%CE%9B%CE%AC%CE%BC%CF%88%CE%B7_92,3.svg | https://upload.wikimedia.org/wikipedia/commons/c/c9/%CE%9B%CE%AC%CE%BC%CF%88%CE%B7_92%2C3.svg | Public domain | SVG 1239x1182, but it only wraps an embedded PNG (not true vector) | opaque white
+pepper966 | pepper966.png | https://www.pepper966.gr (og:image) | https://www.pepper966.gr/wp-content/uploads/2018/06/logo-pepper.png | station's own, no licence stated | 250x250 PNG | opaque light-blue square
+  alt: 250x250 JPG with gradient: https://www.pepper966.gr/wp-content/uploads/2020/01/Pepper-radio-new-logo.jpg
+love975 | love975.png | https://www.loveradio.gr (header) | https://www.loveradio.gr/images/2020/01/12/love_logo_strogillo_3.png | station's own, no licence stated | 480x480 PNG | transparent (yellow circle)
+real978 | real978.png | https://www.real.gr/realfm/ (header) | https://www.real.gr/wp-content/uploads/2025/02/logofmw.png | station's own, no licence stated | 106x83 PNG | transparent ("real" in WHITE + "fm 97.8" orange: needs a dark tile). Low resolution; nothing bigger found
+melodia992 | melodia992.png | https://www.melodia.gr (og:image) | https://mm.aiircdn.com/632/5e185a3184ae6.png | station's own, no licence stated | 2835x2835 PNG | transparent around a white circle
+skai1003 | skai1003.webp | https://commons.wikimedia.org/wiki/File:Skai1003.webp | https://upload.wikimedia.org/wikipedia/commons/2/21/Skai1003.webp | Public domain | 500x500 WebP | opaque blue square ("ΣΚΑΪ 100.3 FM")
+sfera1022 | sfera1022.webp | https://sfera.gr (site icon) | https://sfera.gr/wp-content/uploads/2024/01/cropped-sfera-1022-logo-1.webp | station's own, no licence stated | 512x512 WebP | transparent around a red circle
+
+Rejected: File:Logo-RealFM_RGB_1.png on Commons is a different "RealFM" (an estate-managers association), not the radio station.
+File:Skai_radio_logo.svg (Commons, PD) is an older wide "ΣΚΑΪ 100,3" banner, 178x36; kept Skai1003.webp instead.
