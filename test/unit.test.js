@@ -205,3 +205,30 @@ test('star refuses ids that are not star.gr path segments, without a request', a
     assert.deepStrictEqual(await star.getStreams('star:seires:a'), [])
   } finally { global.fetch = realFetch }
 })
+
+test('ertflix reads its snapshot when ERTFLIX_SOURCE=snapshot', async () => {
+  const fs = require('fs')
+  const path = require('path')
+  const file = path.join(__dirname, '..', 'data', 'ertflix-snapshot.json')
+  const had = fs.existsSync(file)
+  const backup = had && fs.readFileSync(file)
+  const vid = 'ertflix:S1:E1'
+  fs.writeFileSync(file, JSON.stringify({
+    built: 'x',
+    series: [{ id: 'ertflix:S1', type: 'series', name: 'Έρημη Χώρα' }],
+    metas: { 'ertflix:S1': { id: 'ertflix:S1', type: 'series', name: 'Έρημη Χώρα', videos: [{ id: vid, season: 1, episode: 1 }] } },
+    urls: { [vid]: 'https://ert-ucdn.broadpeak-aas.com/bpk-vod/vod-nodrm/default/x/index.m3u8' },
+    movies: []
+  }))
+  process.env.ERTFLIX_SOURCE = 'snapshot'
+  try {
+    const ertflix = require('../src/channels/ertflix')
+    assert.strictEqual((await ertflix.listSeries()).length, 1)
+    assert.strictEqual((await ertflix.getMeta('ertflix:S1')).videos.length, 1)
+    assert.match((await ertflix.getStreams(vid))[0].url, /vod-nodrm/)
+    assert.deepStrictEqual(await ertflix.getStreams('ertflix:S1:nope'), [])
+  } finally {
+    delete process.env.ERTFLIX_SOURCE
+    if (had) fs.writeFileSync(file, backup); else fs.unlinkSync(file)
+  }
+})

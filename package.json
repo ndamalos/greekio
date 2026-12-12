@@ -10,7 +10,8 @@
     "map-imdb": "node src/map-imdb.js",
     "test": "node --test test/*.test.js test/*.test.mjs",
     "lint": "eslint .",
-    "build:static": "node scripts/build-static.js"
+    "build:static": "node scripts/build-static.js",
+    "ertflix-snapshot": "node scripts/ertflix-snapshot.js"
   },
   "engines": {
     "node": ">=18"
