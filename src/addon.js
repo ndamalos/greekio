@@ -6,7 +6,8 @@ const imdb = require('./lib/imdb')
 const { withQuality } = require('./lib/quality')
 const availability = require('./lib/availability')
 const extras = require('./lib/extras')
-const { channels, channelFor, liveRow } = require('./channels')
+const options = require('./lib/options')
+const { channels, channelFor, liveItems, liveGroup } = require('./channels')
 const pkg = require('../package.json')
 
 // Calls fn on every channel that has it, skipping channels that fail.
@@ -25,7 +26,7 @@ const manifest = {
   id: 'com.ndamalos.greekio',
   version: pkg.version,
   name: 'Greekio',
-  description: 'Ζωντανή τηλεόραση και σειρές από ελληνικά κανάλια. Κανάλια: ' + channels.map(c => c.name).join(', '),
+  description: options.TEXT.en.desc + channels.map(c => c.name).join(', '),
   // Meta only for our own ids; streams also for IMDb ids (tt…), so shows we matched
   // to IMDb appear once in Stremio: Cinemeta's entry, with our streams on it.
   resources: [
@@ -34,26 +35,32 @@ const manifest = {
     { name: 'stream', types: ['tv', 'series', 'movie'], idPrefixes: ['tt', ...channels.map(c => c.key + ':')] }
   ],
   types: ['tv', 'series', 'movie'],
-  catalogs: [
-    { type: 'tv', id: 'gr-live', name: 'Live' },
-    { type: 'series', id: 'gr-shows', name: 'Σειρές', extra: [{ name: 'search', isRequired: false }] },
-    // Search only: not shown on the Board.
-    { type: 'movie', id: 'gr-movies', name: 'Ταινίες', extra: [{ name: 'search', isRequired: true }] }
-  ],
-  // Optional extra channels (lib/extras.js). The "Configure" button opens /configure,
-  // which builds a short install URL such as /kids-cyprus/manifest.json.
+  // Default catalogs (Live, Series, movie search); manifestFor() changes them per install.
+  catalogs: [],
+  // Install options (lib/options.js). The "Configure" button opens /configure, which
+  // builds a short install URL such as /kids-el-xskai/manifest.json.
   config: extras.GROUPS.map(g => ({ key: g.key, type: 'checkbox', title: g.title })),
   behaviorHints: { configurable: true }
 }
+// Channels for the configure page and the per-channel rows, in row order.
+// main: has series or a live feed outside the extras groups.
+const channelList = (list = channels) => list.map(c => {
+  const series = typeof c.listSeries === 'function'
+  const live = c.live ? [].concat(c.live()) : []
+  return { key: c.key, name: c.name, series, main: series || live.some(m => !liveGroup(m.id)) }
+})
+manifest.catalogs = options.manifestFor(manifest, options.DEFAULTS, channelList()).catalogs
 
 // Series matched to IMDb use the tt id (keeping our Greek name and poster), once each.
-function withImdbIds (metas) {
+// Keyed: [{ meta, ch }] with the channel key, which a tt id no longer shows.
+function withImdbIdsKeyed (metas) {
   const seen = new Set()
   return metas.map(m => {
     const tt = imdb.imdbFor(m.id)
-    return tt ? { ...m, id: tt } : m
-  }).filter(m => !seen.has(m.id) && seen.add(m.id))
+    return { meta: tt ? { ...m, id: tt } : m, ch: String(m.id).split(':')[0] }
+  }).filter(x => !seen.has(x.meta.id) && seen.add(x.meta.id))
 }
+const withImdbIds = (metas) => withImdbIdsKeyed(metas).map(x => x.meta)
 
 // tt…:S:E -> our stream for the same episode (episodes matched by broadcast order).
 async function imdbStreams (id) {
@@ -81,14 +88,16 @@ async function imdbStreams (id) {
 
 async function catalog ({ id, extra, config }) {
   const search = extra && extra.search
+  const o = options.from(config)
   let metas = []
   // Hide what cannot be played (see src/lib/availability.js).
-  if (id === 'gr-live') metas = liveRow(extras.picked(config)).filter(m => !availability.liveHidden(m.id))
-  else if (id === 'gr-shows') {
+  if (id === 'gr-live') {
+    metas = options.liveFilter(liveItems().map(m => ({ meta: m, group: liveGroup(m.id) || null })), o)
+      .map(f => f.meta).filter(m => !availability.liveHidden(m.id))
+  } else if (id.startsWith('gr-shows') || id === 'gr-search') {
     const shows = search ? await fromAll('searchSeries', search) : await fromAll('listSeries')
-    metas = withImdbIds(shows.filter(m => !availability.showHidden(m.id)))
-  }
-  else if (id === 'gr-movies' && search) metas = await fromAll('searchMovies', search)
+    metas = options.seriesCatalog(id, withImdbIdsKeyed(shows.filter(m => !availability.showHidden(m.id))), o, search, true)
+  } else if (id === 'gr-movies' && search) metas = await fromAll('searchMovies', search)
   // Short cache: Stremio keeps catalog responses for this long, even across reinstalls.
   return { metas, cacheMaxAge: id === 'gr-live' ? 300 : 1800 }
 }
@@ -99,13 +108,14 @@ async function meta ({ id }) {
   return { meta: m, cacheMaxAge: 1800 }
 }
 
-async function stream ({ type, id }) {
-  if (/^tt\d+/.test(id)) return { streams: await imdbStreams(id), cacheMaxAge: 3600 }
+async function stream ({ type, id, config }) {
+  const o = options.from(config)
+  if (/^tt\d+/.test(id)) return { streams: options.filterQuality(await imdbStreams(id), o), cacheMaxAge: 3600 }
   const c = channelFor(id)
   const streams = c ? await c.getStreams(id) : []
   // Episodes and movies: "1080p" and "Auto" choices for HLS. Live stays a single stream.
   if (type === 'tv' || !c) return { streams, cacheMaxAge: 60 }
-  return { streams: await withQuality(streams, `Greekio · ${c.name}`), cacheMaxAge: 3600 }
+  return { streams: options.filterQuality(await withQuality(streams, `Greekio · ${c.name}`), o), cacheMaxAge: 3600 }
 }
 
-module.exports = { manifest, catalog, meta, stream, fromAll, withImdbIds, imdbStreams }
+module.exports = { manifest, channelList, catalog, meta, stream, fromAll, withImdbIds, withImdbIdsKeyed, imdbStreams }

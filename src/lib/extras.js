@@ -6,14 +6,15 @@
 //   /kids-sports/manifest.json, /cyprus/manifest.json, /kids-sports-starint-cyprus/manifest.json
 // Short and typable on a TV box, and each combination is just a folder, so it also works
 // when the add-on is served as static files. /configure builds the URL with checkboxes.
+// They are one kind of install option; lib/options.js parses the whole segment.
 //
 // A live feed joins a group with `group: '<key>'` in its channel module (see lib/live.js).
 
 const GROUPS = [
-  { key: 'kids', title: 'ERT Kids' },
-  { key: 'sports', title: 'ERT Sports 1-4 (μόνο όταν μεταδίδουν)' },
-  { key: 'starint', title: 'Star International' },
-  { key: 'cyprus', title: 'Κύπρος: ΡΙΚ 1, ΡΙΚ 2, ΡΙΚ HD, ΡΙΚ Sat, Omega, Sigma, ANT1 Cyprus' }
+  { key: 'kids', title: 'ERT Kids', en: 'ERT Kids' },
+  { key: 'sports', title: 'ERT Sports 1-4 (μόνο όταν μεταδίδουν)', en: 'ERT Sports 1-4 (only while they broadcast)' },
+  { key: 'starint', title: 'Star International', en: 'Star International' },
+  { key: 'cyprus', title: 'Κύπρος: ΡΙΚ 1, ΡΙΚ 2, ΡΙΚ HD, ΡΙΚ Sat, Omega, Sigma, ANT1 Cyprus', en: 'Cyprus: RIK 1, RIK 2, RIK HD, RIK Sat, Omega, Sigma, ANT1 Cyprus' }
 ]
 const KEYS = GROUPS.map(g => g.key)
 
@@ -27,15 +28,5 @@ function parse (segment) {
 
 const segmentFor = (keys) => KEYS.filter(k => keys.includes(k)).join('-')
 
-// Express middleware: /<groups>/... -> /<sdk config>/... so the SDK router passes
-// { extras: [...] } to the handlers as `config`.
-function middleware (req, res, next) {
-  const m = req.url.match(/^\/([^/?]+)(\/.*)$/)
-  const keys = m && parse(m[1])
-  if (keys) req.url = '/' + encodeURIComponent(JSON.stringify({ extras: keys })) + m[2]
-  next()
-}
 
-const picked = (config) => (config && Array.isArray(config.extras)) ? config.extras : []
-
-module.exports = { GROUPS, KEYS, parse, segmentFor, middleware, picked }
+module.exports = { GROUPS, KEYS, parse, segmentFor }

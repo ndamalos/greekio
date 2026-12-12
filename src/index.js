@@ -4,10 +4,10 @@ const express = require('express')
 const { addonBuilder, getRouter } = require('stremio-addon-sdk')
 const base = require('./lib/base')
 const availability = require('./lib/availability')
-const extras = require('./lib/extras')
+const options = require('./lib/options')
 const { configurePage } = require('./configure')
 const { channels, liveItems } = require('./channels')
-const { manifest, catalog, meta, stream, fromAll } = require('./addon')
+const { manifest, channelList, catalog, meta, stream, fromAll } = require('./addon')
 
 const builder = new addonBuilder(manifest)
 builder.defineCatalogHandler(catalog)
@@ -18,17 +18,19 @@ builder.defineStreamHandler(stream)
 // request's public address so metas can link to /assets absolutely.
 const app = express()
 app.use(base.middleware)
-app.get(['/configure', '/:extras/configure'], (req, res) => res.type('html').send(configurePage(manifest, extras.parse(req.params.extras) || [])))
-app.use(extras.middleware)
+// The page reads any options already in its own URL (/<options>/configure).
+app.get(['/configure', '/:options/configure'], (req, res) => res.type('html').send(configurePage(manifest, channelList())))
+app.use(options.middleware)
 app.use('/assets', express.static(path.join(__dirname, '..', 'assets'), { maxAge: '7d' }))
 // The manifest with the add-on icon (assets/greekio.png) as an absolute URL for this request.
-// Installs with extras (/<groups>/manifest.json, rewritten by extras.middleware) get the
-// same icon; they are already configured, so no Configure button.
+// Installs with options (/<options>/manifest.json, rewritten by options.middleware) get
+// their own rows and names (lib/options.js); they are already configured, so no
+// Configure button.
 app.get(['/manifest.json', '/:config/manifest.json'], (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*')
-  const m = { ...manifest, logo: `${base.baseUrl()}/assets/greekio.png` }
-  if (req.params.config) m.behaviorHints = { ...manifest.behaviorHints, configurable: false }
-  res.json(m)
+  let o = options.DEFAULTS
+  try { if (req.params.config) o = options.from(JSON.parse(req.params.config)) } catch {}
+  res.json({ ...options.manifestFor(manifest, o, channelList()), logo: `${base.baseUrl()}/assets/greekio.png` })
 })
 app.use(getRouter(builder.getInterface()))
 app.get('/', (_, res) => res.redirect('/configure'))

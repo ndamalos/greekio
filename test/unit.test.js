@@ -42,3 +42,63 @@ test('manifest is valid for Stremio', () => {
   assert.ok(manifest.catalogs.some(c => c.id === 'gr-live'))
   assert.ok(manifest.catalogs.some(c => c.id === 'gr-shows'))
 })
+
+const options = require('../src/lib/options')
+const CHANS = [
+  { key: 'ert', name: 'ERT', series: false, live: true },
+  { key: 'megatv', name: 'MEGA', series: true, live: true },
+  { key: 'skai', name: 'Skai', series: true, live: true }
+]
+const ids = (m) => m.catalogs.map(c => c.id)
+
+test('options.parse / format round trip, unknown tokens rejected', () => {
+  const o = options.parse('cyprus-kids-el-q1080-noseries-xskai-rmegatv-rskai')
+  assert.deepStrictEqual(o.extras, ['kids', 'cyprus'])
+  assert.strictEqual(o.lang, 'el')
+  assert.strictEqual(o.quality, '1080p')
+  assert.strictEqual(o.noSeries, true)
+  assert.deepStrictEqual(o.hide, ['skai'])
+  assert.deepStrictEqual(o.rows, ['megatv'], 'a hidden channel gets no own row')
+  assert.strictEqual(options.format(o), 'kids-cyprus-el-q1080-noseries-xskai-rmegatv')
+  assert.deepStrictEqual(options.parse('kids-cyprus').extras, ['kids', 'cyprus'], 'old extras URLs still work')
+  for (const s of ['catalog', 'meta', 'configure', 'kids-nope', '', 'manifest.json']) assert.strictEqual(options.parse(s), null, s)
+  assert.strictEqual(options.format(options.DEFAULTS), '')
+})
+
+test('manifestFor: default rows, own rows, search-only catalog, language', () => {
+  const base = { name: 'Greekio', behaviorHints: { configurable: true } }
+  const d = options.manifestFor(base, options.DEFAULTS, CHANS)
+  assert.deepStrictEqual(ids(d), ['gr-live', 'gr-shows', 'gr-movies'])
+  assert.strictEqual(d.catalogs[1].name, 'Series')
+  assert.strictEqual(d.behaviorHints.configurable, true)
+  const o = options.manifestFor(base, options.parse('el-nolive-rmegatv'), CHANS)
+  assert.deepStrictEqual(ids(o), ['gr-shows', 'gr-shows-megatv', 'gr-search', 'gr-movies'])
+  assert.strictEqual(o.catalogs[1].name, 'MEGA Σειρές')
+  assert.strictEqual(o.behaviorHints.configurable, false)
+  assert.ok(!o.catalogs[0].extra, 'the Board row has no search, gr-search does')
+  assert.deepStrictEqual(ids(options.manifestFor(base, options.parse('rmegatv-rskai'), CHANS)), ['gr-live', 'gr-shows-megatv', 'gr-shows-skai', 'gr-search', 'gr-movies'])
+  assert.deepStrictEqual(ids(options.manifestFor(base, options.parse('noseries'), CHANS)), ['gr-live', 'gr-search', 'gr-movies'])
+})
+
+test('seriesCatalog: hidden channels stay searchable, own rows split out', () => {
+  const shows = [{ meta: { id: 'tt1', name: 'Νησί' }, ch: 'megatv' }, { meta: { id: 'skai:1', name: 'Άλλο νησί' }, ch: 'skai' }]
+  const o = options.parse('xskai')
+  assert.deepStrictEqual(options.seriesCatalog('gr-shows', shows, o).map(m => m.id), ['tt1'])
+  assert.deepStrictEqual(options.seriesCatalog('gr-search', shows, o, 'νησι').map(m => m.id), ['tt1', 'skai:1'])
+  assert.deepStrictEqual(options.seriesCatalog('gr-shows', shows, o, 'νησι'), [])
+  const r = options.parse('rmegatv')
+  assert.deepStrictEqual(options.seriesCatalog('gr-shows-megatv', shows, r).map(m => m.id), ['tt1'])
+  assert.deepStrictEqual(options.seriesCatalog('gr-shows', shows, r).map(m => m.id), ['skai:1'])
+  assert.deepStrictEqual(options.seriesCatalog('gr-shows', shows, options.DEFAULTS, 'αλλο').map(m => m.id), ['skai:1'])
+})
+
+test('liveFilter and filterQuality', () => {
+  const feeds = [{ meta: { id: 'ert:ert1' }, group: null }, { meta: { id: 'ert:kids' }, group: 'kids' }, { meta: { id: 'skai:live' }, group: null }]
+  assert.deepStrictEqual(options.liveFilter(feeds, options.parse('kids-xskai')).map(f => f.meta.id), ['ert:ert1', 'ert:kids'])
+  const both = [{ name: 'Greekio · MEGA · 1080p' }, { name: 'Greekio · MEGA · Auto' }]
+  assert.deepStrictEqual(options.filterQuality(both, options.parse('q1080')).map(s => s.name), ['Greekio · MEGA · 1080p'])
+  assert.deepStrictEqual(options.filterQuality(both, options.parse('qauto')).map(s => s.name), ['Greekio · MEGA · Auto'])
+  assert.strictEqual(options.filterQuality(both, options.DEFAULTS).length, 2)
+  const one = [{ name: 'Greekio · Alpha' }]
+  assert.deepStrictEqual(options.filterQuality(one, options.parse('q1080')), one)
+})
