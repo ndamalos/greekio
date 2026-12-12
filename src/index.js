@@ -6,7 +6,9 @@ const base = require('./lib/base')
 const imdb = require('./lib/imdb')
 const { withQuality } = require('./lib/quality')
 const availability = require('./lib/availability')
-const { channels, channelFor, liveItems } = require('./channels')
+const extras = require('./lib/extras')
+const { configurePage } = require('./configure')
+const { channels, channelFor, liveItems, liveRow } = require('./channels')
 const pkg = require('../package.json')
 
 // Calls fn on every channel that has it, skipping channels that fail.
@@ -40,7 +42,10 @@ const manifest = {
     // Search only: not shown on the Board.
     { type: 'movie', id: 'gr-movies', name: 'Ταινίες', extra: [{ name: 'search', isRequired: true }] }
   ],
-  behaviorHints: { configurable: false }
+  // Optional extra channels (lib/extras.js). The "Configure" button opens /configure,
+  // which builds a short install URL such as /kids-cyprus/manifest.json.
+  config: extras.GROUPS.map(g => ({ key: g.key, type: 'checkbox', title: g.title })),
+  behaviorHints: { configurable: true }
 }
 
 const builder = new addonBuilder(manifest)
@@ -78,11 +83,11 @@ async function imdbStreams (id) {
   return lists.flat()
 }
 
-builder.defineCatalogHandler(async ({ id, extra }) => {
+builder.defineCatalogHandler(async ({ id, extra, config }) => {
   const search = extra && extra.search
   let metas = []
   // Hide what cannot be played (see src/lib/availability.js).
-  if (id === 'gr-live') metas = liveItems().filter(m => !availability.liveHidden(m.id))
+  if (id === 'gr-live') metas = liveRow(extras.picked(config)).filter(m => !availability.liveHidden(m.id))
   else if (id === 'gr-shows') {
     const shows = search ? await fromAll('searchSeries', search) : await fromAll('listSeries')
     metas = withImdbIds(shows.filter(m => !availability.showHidden(m.id)))
@@ -111,9 +116,11 @@ builder.defineStreamHandler(async ({ type, id }) => {
 // request's public address so metas can link to /assets absolutely.
 const app = express()
 app.use(base.middleware)
+app.get(['/configure', '/:extras/configure'], (req, res) => res.type('html').send(configurePage(manifest, extras.parse(req.params.extras) || [])))
+app.use(extras.middleware)
 app.use('/assets', express.static(path.join(__dirname, '..', 'assets'), { maxAge: '7d' }))
 app.use(getRouter(builder.getInterface()))
-app.get('/', (_, res) => res.redirect('/manifest.json'))
+app.get('/', (_, res) => res.redirect('/configure'))
 
 const port = Number(process.env.PORT || 7000)
 app.listen(port, () => console.log(`Greekio: http://127.0.0.1:${port}/manifest.json`))

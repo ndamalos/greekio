@@ -21,12 +21,14 @@ What the add-on shows:
 
 ```
 src/index.js            add-on server: manifest, catalog/meta/stream handlers, IMDb and availability filters
+src/configure.js        /configure page: checkboxes for the optional extras, shows the install URL
 src/check.js            npm run check: probes every live feed and a sample of each channel
 src/map-imdb.js         npm run map-imdb: matches our shows to IMDb ids via Cinemeta
 src/channels/index.js   loads every module in the folder; ORDER sets the order in rows
 src/channels/<key>.js   one module per channel
 src/lib/http.js         cached(), getHtml() (cheerio), normalise(), UA
-src/lib/live.js         liveChannel()/liveOnly() helpers, logos; one direct stream per live feed
+src/lib/live.js         liveChannel()/liveOnly() helpers, logos; one direct stream per live feed (fixed url or async resolve())
+src/lib/extras.js       optional extra channel groups picked at install (/kids-cyprus/manifest.json)
 src/lib/base.js         public base URL per request (X-Forwarded-Host aware), BASE_URL to fix it
 assets/logos/           512x512 live tiles served at /assets/logos/; rebuild with scripts/make-logos.js (ffmpeg)
 src/lib/availability.js background index of what plays (data/availability.json)
@@ -52,17 +54,19 @@ Ids are always prefixed `<key>:`. VOD HLS streams set `behaviorHints.notWebReady
 
 | Key | Live | On demand | Source |
 |---|---|---|---|
-| ert | ERT1, ERT2 Sport, ERT3, ERT News | (see ertflix) | ERT HLS (audio is a separate track; players handle it) |
+| ert | ERT1, ERT2 Sport, ERT3, ERT News, ERT World; extras: ERT Kids (`kids`), ERT Sports 1-4 (`sports`) | (see ertflix) | ERT HLS (audio is a separate track; players handle it) |
 | ertflix | | series, shows, docs, kids, films | ERTFLIX API with a guest token (POST ias/v2/anonymoustoken, tenant nagra); only `/vod-nodrm/` HLS |
 | megatv | MEGA | series, shows | megatv.com HLS with Greek subtitles (owned by the MEGA thread) |
 | ant1 | ANT1 | shows | antenna.gr: free `/watch/` episodes only, via PlayerDataGraphQL_v2 and WEBTVvideosPerCategory; MP4. Skip the numeric "ANT1 Trailers" category |
 | alpha | Alpha | series, shows | alphatv.gr episode pages, `[data-video-url]` MP4 (siliconweb host rewritten to alphavod.alphatv.gr) |
-| star | Star | series, shows | star.gr show and tag pages; `[data-video]` key to deliver2.siliconweb.com/kwik HLS |
+| star | Star; extra: Star International (`starint`) | series, shows | star.gr show and tag pages; `[data-video]` key to deliver2.siliconweb.com/kwik HLS |
 | skai | Skai | series, shows, docs | skai.gr `var data = {...}` JSON. **Rate-limited**: at most 2 requests at a time, back off on 429. Sneak previews and trailers return no stream |
 | open | Open | shows | tvopen.gr templates/data/showVideos and player JSON (HLS and MP4) |
 | mak | MAK TV | | live HLS only |
 | action24 | Action24 | | live only |
 | vouli | Vouli TV | | live only (its on-demand is YouTube-only) |
+| mad | MAD TV | | live only. Mad's site embeds Kick (kick.com/madtvgreece); the playlist URL (with Kick's viewer token) comes from Kick's public channel API at play time, cached 5 min. No YouTube live |
+| cyprus | extra `cyprus`: ΡΙΚ 1/2/HD/Sat, Omega, Sigma, ANT1 Cyprus | | live only, cloudskep / sigmatv HLS. RIK 1/2/HD are Cyprus-only; Sigma isn't 24/7 |
 
 Only ERTFLIX has movies. Details per channel are in the comments at the top of each module and in README.md.
 
@@ -74,11 +78,15 @@ Only ERTFLIX has movies. Details per channel are in the comments at the top of e
 - **Live logos**: Stremio shows live posters as square tiles and crops wide images, so each channel has a square tile in assets/logos/ (logo at ~80% on a solid background). A feed's `logo` is the tile's file name; live.js turns it into `<base URL>/assets/logos/<file>`. To add one, add a line to TILES in scripts/make-logos.js (prefer Wikimedia Commons, note the licence in README Notice) and run it.
 - **Live streams** (lib/live.js): one direct link to the broadcaster's playlist, no `notWebReady` (it routes through Stremio's streaming server, which rejects live HLS). Feeds with audio as a separate HLS rendition (ERT, Βουλή, ANT1, MAK) play with sound in Stremio and Nuvio on Android TV, phone and desktop (tested Dec 2026), so there is no ffmpeg remux.
 
+## Optional extra channels
+
+The default install shows the main channels. Extras are opt-in groups (lib/extras.js: `kids`, `sports`, `starint`, `cyprus`). The install URL carries them in its first path segment, joined by `-` in that fixed order: `/kids-sports-starint-cyprus/manifest.json`. A middleware turns that into the SDK's `config` (`{ extras: [...] }`); the Live catalog shows main channels plus the picked groups (`liveRow()` in channels/index.js). Meta and stream requests work for every id regardless. `/configure` (also Stremio's Configure button, and `/`) builds the URL with checkboxes. To make a feed optional, give it `group: '<key>'`; a new group needs a line in GROUPS. For static hosting each combination is one folder (2^4 = 16 Live catalogs; everything else is identical).
+
 ## Run and test
 
 ```
 npm install
-npm start                 # http://127.0.0.1:7000/manifest.json, install that URL in Stremio or Nuvio
+npm start                 # http://127.0.0.1:7000/manifest.json (or /configure), install that URL in Stremio or Nuvio
 npm run check             # live feeds and a sample stream per channel
 npm run map-imdb          # refresh data/imdb-map.json
 ```
@@ -106,5 +114,6 @@ Leading direction:
 
 Open questions:
 - Can GitHub runners reach the Greek-only sites (geo-blocking)?
+- MAD TV's playlist URL carries a Kick token, so it needs a lookup at play time (a Worker), not a nightly static file.
 
 Video always streams straight from the broadcasters to the player. Nuvio plugins can't make Live and Series rows, so this stays a Stremio add-on (Nuvio installs it the same way). Update this section when hosting is decided.
