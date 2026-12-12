@@ -72,7 +72,7 @@ function authorised (req, env) {
   const h = req.headers.get('authorization') || ''
   const m = h.match(/^Basic\s+(.+)$/i)
   if (!m) return false
-  let decoded = ''
+  let decoded
   try { decoded = atob(m[1]) } catch { return false }
   const pass = decoded.slice(decoded.indexOf(':') + 1)
   // constant-time-ish compare
