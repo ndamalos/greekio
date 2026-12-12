@@ -6,7 +6,7 @@ on:
   schedule:
     - cron: '0 1 * * *' # 03:00 Athens (winter), 04:00 in summer
   push:
-    branches: [main, hosting]
+    branches: [main]
     paths-ignore: ['**.md', 'test/**', '.github/dependabot.yml']
   workflow_dispatch:
 permissions:
@@ -48,7 +48,7 @@ jobs:
           path: .cache
           key: nightly-${{ github.run_id }}
       - name: Deploy to Cloudflare
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/hosting'
+        if: github.ref == 'refs/heads/main'
         working-directory: worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
