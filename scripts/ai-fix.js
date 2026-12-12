@@ -41,12 +41,17 @@ async function siteSample (source) {
   }
 }
 
-function git (...args) { return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }) }
+// Git hooks are switched off: the AI-written module runs in smoke() below and could plant one.
+function git (...args) { return execFileSync('git', ['-c', 'core.hooksPath=/dev/null', ...args], { cwd: ROOT, encoding: 'utf8' }) }
+
+// The AI-written code runs with no secrets: only PATH and a throwaway HOME, so a module
+// shaped by a hostile web page (prompt injection) cannot read BOT_TOKEN or GEMINI_API_KEY.
+const CLEAN_ENV = { PATH: process.env.PATH, HOME: fs.mkdtempSync(path.join(require('os').tmpdir(), 'smoke-')) }
 
 async function smoke (key) {
   try {
     return execFileSync('node', ['-e', `require('./src/channels/${key}.js').listSeries ? require('./src/channels/${key}.js').listSeries().then(l => console.log('listSeries: ' + l.length + ' shows')) : console.log('live only')`],
-      { cwd: ROOT, encoding: 'utf8', timeout: 120000 }).trim()
+      { cwd: ROOT, encoding: 'utf8', timeout: 120000, env: CLEAN_ENV }).trim()
   } catch (e) {
     return 'smoke test failed: ' + String(e.stderr || e.message).slice(0, 500)
   }
@@ -80,7 +85,7 @@ async function fixChannel (key, errors) {
   const branch = `ai-fix/${key}-${day()}`
   git('checkout', '-B', branch, 'origin/main')
   fs.writeFileSync(path.join(ROOT, file), code.endsWith('\n') ? code : code + '\n')
-  try { execFileSync('node', ['--check', file], { cwd: ROOT }) } catch { console.log(`${key}: the proposed file has a syntax error, not opening a PR`); git('checkout', '--', file); return false }
+  try { execFileSync('node', ['--check', file], { cwd: ROOT, env: CLEAN_ENV }) } catch { console.log(`${key}: the proposed file has a syntax error, not opening a PR`); git('checkout', '--', file); return false }
   const result = await smoke(key)
   git('-c', 'user.name=greekio-bot', '-c', 'user.email=greekio-bot@users.noreply.github.com', 'commit', '-am', `${key}: AI-proposed scraper fix (${answer.model})`)
   git('push', '--force', `https://x-access-token:${TOKEN}@github.com/${REPO}.git`, `HEAD:refs/heads/${branch}`)

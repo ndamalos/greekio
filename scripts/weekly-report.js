@@ -40,7 +40,7 @@ async function main () {
   lines.push('', `[Full stats](${config.site}/stats) · [Status](${config.site}/status)`)
 
   const found = await gh('GET', `/search/issues?q=${encodeURIComponent(`repo:${REPO} is:issue in:title "${TITLE}"`)}`, TOKEN)
-  let issue = found.items.find(i => i.title === TITLE)
+  let issue = found.items.find(i => i.title === TITLE && i.user && i.user.login.toLowerCase() === REPO.split('/')[0].toLowerCase()) // not an outsider's look-alike
   if (!issue) issue = await gh('POST', `/repos/${REPO}/issues`, TOKEN, { title: TITLE, body: 'A comment lands here every Monday with how Greekio is doing. Subscribe to this issue to get it by email.', assignees: [REPO.split('/')[0]] })
   if (issue.state === 'closed') await gh('PATCH', `/repos/${REPO}/issues/${issue.number}`, TOKEN, { state: 'open' })
   await gh('POST', `/repos/${REPO}/issues/${issue.number}/comments`, TOKEN, { body: lines.join('\n') })
