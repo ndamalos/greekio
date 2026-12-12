@@ -9,6 +9,7 @@
 // a dependency of the add-on, so install it on its own if `require('playwright')` fails.
 const fs = require('fs')
 const path = require('path')
+/* global document */ // used inside page.waitForFunction, which runs in the browser
 const { chromium } = require('playwright')
 
 const SRC = path.join(__dirname, '..', 'assets', 'logo-sources', 'radio')
