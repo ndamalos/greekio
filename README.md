@@ -13,9 +13,10 @@
   <img alt="Node 18+" src="https://img.shields.io/badge/node-%3E%3D18-339933?logo=node.js&logoColor=white">
 </p>
 
-Greekio is a [Stremio](https://www.stremio.com/) add-on (it works in Nuvio too) for Greek TV: live channels and the free on-demand episodes that Greek broadcasters publish on their own websites. It was made for people whose TV isn't smart but who have an Android TV box, so they can watch Greek channels without each channel's app.
+Greekio is a [Stremio](https://www.stremio.com/) add-on (it works in Nuvio too) for Greek TV: live channels, Greek radio, and the free on-demand episodes that Greek broadcasters publish on their own websites. It was made for people whose TV isn't smart but who have an Android TV box, so they can watch Greek channels without each channel's app.
 
 - **Live** row: Greek channels live, playing inside Stremio/Nuvio.
+- **Radio** row: Greek radio stations live (Hit 88.9, Music 89.2, Athens DeeJay 95.2, Μάχη 99.8, ERT's stations and more).
 - **Σειρές** row: series and shows from every channel, with name and poster, searchable. Each one lists its episodes and plays the channel's own stream (up to 1080p), with Greek subtitles where the site has them.
 - **Ταινίες**: films, found through search only.
 - **One entry per show:** shows that also exist on IMDb appear once, under the IMDb (Cinemeta) entry, with Greekio's streams on it, so they merge with your other catalog add-ons.
@@ -54,7 +55,7 @@ On a TV box without a keyboard, it's easiest to open the configure page on your 
 ### Options on the configure page
 
 - **Language**: English or Greek (switch at the top). It sets the page and the add-on's row names.
-- **Rows on the Board**: turn the Live row or the Series rows off.
+- **Rows on the Board**: turn the Live row, the Radio row or the Series rows off.
 - **Channels**: untick a channel to hide it from the rows (it is still found by search), or give a channel's series their own row ("MEGA Series", "Alpha Series", ...).
 - **Extra live channels**: ERT Kids, ERT Sports 1-4, Star International, Cyprus.
 - **Episode quality**: both 1080p and Auto (default), 1080p only, or Auto only.
@@ -66,6 +67,7 @@ It's free and needs no account. Video streams straight from the broadcasters to 
 ## Channels
 
 - **Live:** ΕΡΤ1, ΕΡΤ2, ΕΡΤ3, ΕΡΤ News, ΕΡΤ World, MEGA News, ANT1, Alpha, Star, Skai, Open, MAK TV, Action24, Βουλή TV
+- **Radio:** Hit 88.9, Music 89.2, Athens DeeJay 95.2, Μάχη 99.8, ΕΡΤ Πρώτο, ΕΡΤ Δεύτερο, ΕΡΤ Τρίτο, ΕΡΑ Σπορ, ΕΡΤ Kosmos, Menta 88.0, Λάμψη 92.3, Pepper 96.6, Love Radio 97.5, Real FM 97.8, Μελωδία 99.2, ΣΚΑΪ 100.3, Sfera 102.2. Each plays the station's own live stream, the one its website's player uses.
 - **Optional live extras** (picked on the configure page): ERT Kids; ERT Sports 1-4 (only while they broadcast; sports rights are stricter, so the page says it's at your own risk); Star International; Cyprus (ΡΙΚ 1, ΡΙΚ 2, ΡΙΚ HD, ΡΙΚ Sat, Omega, Sigma, ANT1 Cyprus)
 - **Series and shows:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr), Star (star.gr), Skai (skai.gr), Open (tvopen.gr). ERTFLIX (ERT's on-demand, with films) works only when you run Greekio yourself, see below.
 - ANT1 episodes play only for viewers in Greece. MAD TV is in the code but hidden for now, because its stream doesn't start in Stremio or Nuvio.
@@ -211,7 +213,7 @@ The server keeps an availability index (`src/lib/availability.js`, saved to `dat
 
 ### Quality: 1080p and Auto
 
-For episodes and movies whose stream is an HLS playlist with several qualities (MEGA, Star, ERTFLIX), Greekio offers two choices: **1080p** first, a fixed top quality (the highest the source has if there is no 1080p), then **Auto**, the adaptive stream, as a fallback. Android boxes often start an adaptive stream low and stay there; the fixed one avoids that. MP4 sources (Alpha, ANT1) and single-quality streams (Skai, Open) stay one choice, and live channels stay on Auto.
+For episodes and movies whose stream is an HLS playlist with several qualities (MEGA, Star, ERTFLIX), Greekio offers two choices: **1080p** first, a fixed top quality (the highest the source has if there is no 1080p; its description says "1080p only (fixed)"), then **Auto**, the adaptive stream that follows your connection, as a fallback. Android boxes often start an adaptive stream low and stay there; the fixed one avoids that. MP4 sources (Alpha, ANT1) and single-quality streams (Skai, Open) stay one choice, and live channels stay on Auto.
 
 ### Live sound
 
@@ -280,4 +282,5 @@ Greekio is free software under the [GNU Affero General Public License v3.0 or la
   - Wikimedia Commons, CC BY-SA 4.0: ["Mega News.png"](https://commons.wikimedia.org/wiki/File:Mega_News.png) and ["OpenLogo.svg"](https://commons.wikimedia.org/wiki/File:OpenLogo.svg). The tiles `mega-news.png` and `open.png` are derived from them and are also CC BY-SA 4.0.
   - Βουλή TV: the Hellenic Parliament's own logo (hellenicparliament.gr).
   - ERT Kids: the ERT Kids logo (image supplied by the project owner; assets/logo-sources/ertkids.png). MAD TV: mad.gr's own logo. Sigma: sigmatv.com's own logo.
+- Radio tiles (`assets/logos/radio-*.png`, built by `scripts/make-radio-tiles.js`) are plain text (name and frequency), not the stations' logos.
 - IMDb ids in `data/imdb-map.json` come from Wikidata (CC0), IMDb and Cinemeta.

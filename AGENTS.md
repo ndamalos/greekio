@@ -12,6 +12,7 @@ Greekio is a Stremio add-on for Greek TV that also works in Nuvio. (Renamed from
 
 What the add-on shows:
 - A **Live** row. Live must play inside Stremio, never by opening a browser.
+- A **Radio** row (Greek radio stations' own live audio streams), on by default, off with `noradio`.
 - A **Series** row with name and poster for each show.
 - **Movies** only through search, with no row.
 - Only free, DRM-free content the broadcaster serves to anyone. No paid tiers (ANT1+, etc.) and no DRM.
@@ -42,6 +43,7 @@ src/lib/extras.js       optional extra channel groups (one kind of install optio
 src/lib/base.js         public base URL per request (X-Forwarded-Host aware), BASE_URL to fix it
 assets/greekio.png      add-on icon (Mati charm looking down-right), 512x512; master assets/greekio.svg. /manifest.json is served by a route in index.js (and in the Worker) that adds `logo`
 assets/logos/           512x512 live tiles served at /assets/logos/; rebuild with scripts/make-logos.js (ffmpeg)
+scripts/make-radio-tiles.js  text tiles for the Radio row (assets/logos/radio-*.png, ImageMagick)
 assets/logo-sources/    logo images with no public URL, used by make-logos.js as local sources
 src/lib/availability.js background index of what plays (data/availability.json)
 src/lib/quality.js      "1080p" + "Auto" stream choices for on-demand HLS
@@ -80,6 +82,7 @@ Ids are always prefixed `<key>:`. VOD HLS streams set `behaviorHints.notWebReady
 | action24 | Action24 | | live only |
 | vouli | Vouli TV | | live only (its on-demand is YouTube-only) |
 | mad | MAD TV | | live only. Mad's site embeds Kick (kick.com/madtvgreece); the playlist URL (with Kick's viewer token) comes from Kick's public channel API at play time, cached 5 min. No YouTube live. **Blocked from Node** (Dec 2026): Kick answers Node's fetch with 403 "Request blocked by security policy" (curl gets 200), so the local server has no MAD stream and availability hides it there. The hosted Worker makes the same plain request (honest user agent) and Kick answers it, but the playlist it returns never starts in Stremio or Nuvio desktop (only buffers; tested Dec 2026), so the hosted build hides MAD too (`BUILD_HIDE_LIVE`). Kick's official developer API (api.kick.com) gives only stream metadata, no playback URL, so it is no fix |
+| radio | Radio row (`gr-radio`): Hit 88.9, Music 89.2, Athens DeeJay 95.2, Μάχη 99.8, ERT Πρώτο/Δεύτερο/Τρίτο/ΕΡΑ Σπορ/Kosmos, Menta, Λάμψη, Pepper, Love, Real FM, Μελωδία, ΣΚΑΪ, Sfera | | stations' own Icecast/Shoutcast streams (MP3/AAC, not HLS), found on their player pages (Dec 2026). Feeds have `group: 'radio'` and `kind: 'radio'`; options.liveFilter keeps group `radio` out of the Live row and in the Radio row. Availability counts an `audio/*` answer as up without reading the endless body. Not found: Rythmos 94.9 (stream URL only from soundis.gr's API), Dromos 89.8 |
 | cyprus | extra `cyprus`: ΡΙΚ 1/2/HD/Sat, Omega, Sigma, ANT1 Cyprus | | live only, cloudskep / sigmatv HLS. RIK 1/2/HD are Cyprus-only (HTTP 451 from Greece); Sigma isn't 24/7 |
 
 Only ERTFLIX has movies. Details per channel are in the comments at the top of each module and in README.md.
@@ -99,11 +102,11 @@ Only ERTFLIX has movies. Details per channel are in the comments at the top of e
 - `kids`, `sports`, `starint`, `cyprus`: optional extra live groups (lib/extras.js). To make a feed optional give it `group: '<key>'`; a new group needs a line in GROUPS (with `title` in Greek and `en`, and optional `warnEn`/`warnEl` shown under its checkbox, as for sports).
 - `el`: Greek row names and description. Default English (for the Stremio add-on catalogs).
 - `q1080` / `qauto`: keep only the "1080p" or only the "Auto" stream where lib/quality.js made both.
-- `nolive`, `noseries`: leave the Live row / the Series rows off the Board.
+- `nolive`, `noseries`, `noradio`: leave the Live row / the Series rows / the Radio row off the Board.
 - `x<channel>`: hide a channel from the Live and Series rows; it stays in search, meta and streams.
 - `r<channel>`: that channel's series get their own row (`gr-shows-<channel>`).
 
-Example: `/kids-el-q1080-xaction24-rmegatv/manifest.json`. Old extras-only URLs (`/kids-cyprus/...`) still work. Every channel is still fetched and built; options only filter. With no options the catalogs are the default `gr-live`, `gr-shows` (with search), `gr-movies`. When any series option is set (`noseries`, `x...`, `r...`), `gr-shows` loses its search and a search-only `gr-search` catalog covers every channel, so hidden channels stay searchable without duplicate results. `manifestFor()` builds each install's manifest (configured installs get `configurable: false`). On the server, a middleware turns the segment into the SDK's `config`; the Worker parses it per request and needs `data/channels.json` (channel names and which have series) and the `channels` array in `data/catalog/gr-shows.json` (a tt id doesn't show its channel).
+Example: `/kids-el-q1080-xaction24-rmegatv/manifest.json`. Old extras-only URLs (`/kids-cyprus/...`) still work. Every channel is still fetched and built; options only filter. With no options the catalogs are the default `gr-live`, `gr-radio`, `gr-shows` (with search), `gr-movies`. When any series option is set (`noseries`, `x...`, `r...`), `gr-shows` loses its search and a search-only `gr-search` catalog covers every channel, so hidden channels stay searchable without duplicate results. `manifestFor()` builds each install's manifest (configured installs get `configurable: false`). On the server, a middleware turns the segment into the SDK's `config`; the Worker parses it per request and needs `data/channels.json` (channel names and which have series) and the `channels` array in `data/catalog/gr-shows.json` (a tt id doesn't show its channel).
 
 ## Run and test
 

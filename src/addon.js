@@ -91,15 +91,15 @@ async function catalog ({ id, extra, config }) {
   const o = options.from(config)
   let metas = []
   // Hide what cannot be played (see src/lib/availability.js).
-  if (id === 'gr-live') {
-    metas = options.liveFilter(liveItems().map(m => ({ meta: m, group: liveGroup(m.id) || null })), o)
+  if (id === 'gr-live' || id === 'gr-radio') {
+    metas = options.liveFilter(liveItems().map(m => ({ meta: m, group: liveGroup(m.id) || null })), o, id === 'gr-radio' ? 'radio' : 'live')
       .map(f => f.meta).filter(m => !availability.liveHidden(m.id))
   } else if (id.startsWith('gr-shows') || id === 'gr-search') {
     const shows = search ? await fromAll('searchSeries', search) : await fromAll('listSeries')
     metas = options.seriesCatalog(id, withImdbIdsKeyed(shows.filter(m => !availability.showHidden(m.id))), o, search, true)
   } else if (id === 'gr-movies' && search) metas = await fromAll('searchMovies', search)
   // Short cache: Stremio keeps catalog responses for this long, even across reinstalls.
-  return { metas, cacheMaxAge: id === 'gr-live' ? 300 : 1800 }
+  return { metas, cacheMaxAge: id === 'gr-live' || id === 'gr-radio' ? 300 : 1800 }
 }
 
 async function meta ({ id }) {

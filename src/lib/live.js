@@ -7,7 +7,8 @@ const { baseUrl } = require('./base')
 // scripts/make-logos.js from the Wikimedia Commons / broadcaster logos listed there).
 const LOGOS = '/assets/logos/'
 
-// feeds: [{ id, name, logo, url, group?, resolve? }]
+// feeds: [{ id, name, logo, url, group?, kind?, resolve? }]
+//   kind: 'radio' for audio streams (lib/options.js puts group 'radio' in the Radio row)
 //   id: the part after "<key>:"; logo: a file in assets/logos/ or a full URL
 //   group: optional extra (see lib/extras.js); left out of the Live row unless the user picked it
 //   resolve: async () => url, for feeds whose playlist URL changes (used instead of url)
@@ -26,7 +27,7 @@ function liveChannel (key, feeds) {
     poster: logoOf(f),
     posterShape: 'square',
     logo: logoOf(f),
-    description: `${f.name} ζωντανά`,
+    description: f.kind === 'radio' ? `${f.name} · ραδιόφωνο ζωντανά` : `${f.name} ζωντανά`,
     language: 'ell',
     country: 'GR'
   })
@@ -40,7 +41,7 @@ function liveChannel (key, feeds) {
     liveStreams: (id) => {
       const f = items.find(i => i.fullId === id)
       if (!f) return null
-      const streamOf = url => url ? [{ url, name: f.name, description: 'Ζωντανά · HLS' }] : []
+      const streamOf = url => url ? [{ url, name: f.name, description: f.kind === 'radio' ? 'Ραδιόφωνο · ζωντανά' : 'Ζωντανά · HLS' }] : []
       return f.resolve ? f.resolve().then(streamOf, () => []) : streamOf(f.url)
     }
   }
