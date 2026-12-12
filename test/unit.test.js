@@ -281,3 +281,57 @@ test('regional channels are an opt-in extra with tiles on disk', () => {
   assert.strictEqual(options.liveFilter(all, options.parse('el')).length, 0, 'off by default')
   assert.strictEqual(options.liveFilter(all, o).length, feeds.length)
 })
+
+test('youtube keeps only full-episode playlists of official channels and never leaks the key', async () => {
+  const yt = require('../src/channels/youtube')
+  const { seconds, showName, episodeNumber, seasonNumber } = yt._test
+  assert.strictEqual(seconds('PT1H2M3S'), 3723)
+  assert.strictEqual(seconds('PT45M'), 2700)
+  assert.strictEqual(showName('Ακτή Ονείρων - Ολόκληρα Επεισόδια'), 'Ακτή Ονείρων')
+  assert.strictEqual(episodeNumber('7 Ουρανοί - Επεισόδιο 12'), 12)
+  assert.strictEqual(episodeNumber('Το Σόι σου | Επ. 3'), 3)
+  assert.strictEqual(seasonNumber('Κύριε Πρόεδρε - Κύκλος 2'), 2)
+  assert.strictEqual(seasonNumber('Κάτι'), 1)
+
+  const realFetch = global.fetch
+  const realKey = process.env.YOUTUBE_API_KEY
+  process.env.YOUTUBE_API_KEY = 'SECRETKEY123'
+  const vid = (n) => ('vid' + n).padEnd(11, 'x')
+  const pl = (id, title, count) => ({ id, snippet: { title, thumbnails: { high: { url: 'https://i.ytimg.com/' + id + '.jpg' } } }, contentDetails: { itemCount: count } })
+  const playlists = [pl('PLfullshow0001', 'Ακτή Ονείρων - Ολόκληρα Επεισόδια', 4), pl('PLclips0000001', 'Αποσπάσματα', 4), pl('PLnews0000001', 'Ειδήσεις', 4)]
+  const items = { PLfullshow0001: [1, 2, 3, 4], PLclips0000001: [5, 6, 7, 8] }
+  const durations = { 1: 'PT44M', 2: 'PT45M', 3: 'PT43M', 4: 'PT2M', 5: 'PT3M', 6: 'PT1M', 7: 'PT40M', 8: 'PT2M' }
+  const calls = []
+  global.fetch = async (url) => {
+    const u = new URL(url)
+    calls.push(u.pathname)
+    const json = (o) => ({ ok: true, status: 200, json: async () => o })
+    if (u.pathname.endsWith('/playlists')) return json({ items: u.searchParams.get('channelId') === 'UCIv8T6uoU9IuzkjB8yJDXCg' ? playlists : [] })
+    if (u.pathname.endsWith('/playlistItems')) {
+      return json({ items: (items[u.searchParams.get('playlistId')] || []).map(n => ({ snippet: { title: 'Ακτή Ονείρων - Επεισόδιο ' + n }, contentDetails: { videoId: vid(n), videoPublishedAt: '2020-01-0' + n + 'T00:00:00Z' } })) })
+    }
+    if (u.pathname.endsWith('/videos')) {
+      return json({ items: u.searchParams.get('id').split(',').map(id => ({ id, contentDetails: { duration: durations[id.slice(3, 4)] }, status: { privacyStatus: 'public', embeddable: true } })) })
+    }
+    return { ok: false, status: 404, json: async () => ({}) }
+  }
+  try {
+    const list = await yt.listSeries()
+    assert.deepStrictEqual(list.map(s => s.name), ['Ακτή Ονείρων'])
+    assert.ok(!calls.some(p => p.includes('PLnews')), 'news playlist skipped by title')
+    const meta = await yt.getMeta('youtube:PLfullshow0001')
+    assert.deepStrictEqual(meta.videos.map(v => v.episode), [1, 2, 3], 'the 2-minute clip is left out')
+    const streams = await yt.getStreams(meta.videos[0].id)
+    assert.strictEqual(streams[0].ytId, vid(1))
+    assert.ok(!JSON.stringify([list, meta, streams]).includes('SECRETKEY123'))
+    assert.strictEqual(await yt.hasStream('youtube:PLfullshow0001:' + vid(4)), false)
+    assert.deepStrictEqual(await yt.getStreams('youtube:../x:bad'), [])
+    // an API error message carries no URL (build errors are public in status.json)
+    global.fetch = async () => ({ ok: false, status: 403, json: async () => ({ error: { errors: [{ reason: 'quotaExceeded' }] } }) })
+    const http = require('../src/lib/http')
+    await assert.rejects(http.cached('yt-test', 1, () => yt._test.api('playlists', {})), (e) => !e.message.includes('SECRETKEY123') && /quotaExceeded/.test(e.message))
+  } finally {
+    global.fetch = realFetch
+    if (realKey === undefined) delete process.env.YOUTUBE_API_KEY; else process.env.YOUTUBE_API_KEY = realKey
+  }
+})
