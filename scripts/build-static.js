@@ -42,6 +42,9 @@ const BUDGET_MIN = Number(process.env.BUILD_BUDGET_MIN || 75)
 const SKIP = (process.env.BUILD_SKIP || 'ertflix').split(',').map(s => s.trim()).filter(Boolean)
 // Resolved by the Worker at play time (geo-dependent or short-lived URLs).
 const WORKER_RESOLVE = ['ant1', 'mad']
+// Live feeds left out of the hosted build. MAD TV: the Worker gets Kick's playlist
+// URL, but it never starts in Stremio or Nuvio (Dec 2026), so it stays hidden.
+const HIDE_LIVE = (process.env.BUILD_HIDE_LIVE ?? 'mad:live').split(',').map(s => s.trim()).filter(Boolean)
 const LIMITS = { skai: 2, default: 8 } // requests at a time, per channel
 const MAX_SHOWS = Number(process.env.BUILD_MAX_SHOWS || 0) // per channel, 0 = all (for quick test builds)
 
@@ -103,6 +106,7 @@ async function main () {
   // Live: every feed, its extras group, and a fixed URL or a resolve marker.
   const live = []
   for (const m of liveItems()) {
+    if (HIDE_LIVE.includes(m.id)) continue
     const c = channelFor(m.id)
     const entry = { meta: m, group: liveGroup(m.id) || null }
     if (WORKER_RESOLVE.includes(c.key) && c.key === 'mad') entry.resolve = 'mad'
