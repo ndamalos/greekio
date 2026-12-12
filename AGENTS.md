@@ -28,6 +28,7 @@ src/channels/<key>.js   one module per channel
 src/lib/http.js         cached(), getHtml() (cheerio), normalise(), UA
 src/lib/live.js         liveChannel()/liveOnly() helpers, logos; one direct stream per live feed
 src/lib/base.js         public base URL per request (X-Forwarded-Host aware), BASE_URL to fix it
+assets/greekio.png      add-on icon (Mati charm looking down-right), 512x512; master assets/greekio.svg. /manifest.json is served by a route in index.js that adds `logo`
 assets/logos/           512x512 live tiles served at /assets/logos/; rebuild with scripts/make-logos.js (ffmpeg)
 src/lib/availability.js background index of what plays (data/availability.json)
 src/lib/quality.js      "1080p" + "Auto" stream choices for on-demand HLS
