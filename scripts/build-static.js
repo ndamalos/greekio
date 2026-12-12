@@ -53,6 +53,8 @@ const HIDE_LIVE = (process.env.BUILD_HIDE_LIVE ?? 'mad:live').split(',').map(s =
 const LIMITS = { skai: 2, ant1: 1, default: 8 }
 const META_KEEP_DAYS = 14 // a show's last good meta stands in when it can't be refreshed
 const MAX_SHOWS = Number(process.env.BUILD_MAX_SHOWS || 0) // per channel, 0 = all (for quick test builds)
+const IMDB_NEW_MAX = Number(process.env.IMDB_NEW_MAX || 30) // new shows matched to IMDb per night
+const IMDB_RETRY_DAYS = Number(process.env.IMDB_RETRY_DAYS || 14) // retry an unmatched new show after this
 
 process.env.AVAILABILITY = 'off'
 if (!process.env.BASE_URL) process.env.BASE_URL = 'https://greekio.ndamalos.workers.dev'
@@ -192,6 +194,9 @@ async function main () {
   // Keep the channels' order in the Series row.
   const order = new Map(channels.map((c, i) => [c.key, i]))
   shows.sort((a, b) => order.get(channelFor(a.id).key) - order.get(channelFor(b.id).key))
+  // New shows get an IMDb match tonight (the committed map only grows when someone runs
+  // npm run map-imdb), so they join their Cinemeta entry without waiting for a commit.
+  status.imdbNew = await matchNew(shows, metaShards, err)
   // The Series row uses IMDb ids where matched (one Stremio entry per show).
   // `channels` (same order as metas) lets the Worker filter rows by channel; tt ids hide it.
   const keyed = addon.withImdbIdsKeyed(shows)
@@ -232,6 +237,32 @@ async function main () {
   const total = Object.values(status.channels).reduce((n, c) => n + c.shows, 0)
   console.log(JSON.stringify({ shows: total, imdbShows: ttCount, live: live.length, seconds: status.seconds }))
   for (const [k, c] of Object.entries(status.channels)) console.log(`${k}: ${c.shows} shows, ${c.episodes} episodes, ${c.live || 0} live, ${c.errors.length} errors${c.errors[0] ? ' (first: ' + c.errors[0] + ')' : ''}`)
+}
+
+// Matches shows that neither the committed map nor an earlier night has decided, at most
+// IMDB_NEW_MAX a night; a show that found no match is tried again after IMDB_RETRY_DAYS
+// (it may have more episodes by then). Results go to .cache/imdb-new.json.
+async function matchNew (shows, metaShards, err) {
+  const known = imdb.loadNew()
+  const due = (id) => {
+    if (imdb.committed(id)) return false
+    const e = known[id]
+    return !e || (e.status !== 'ok' && Date.now() - Date.parse(e.checked || 0) > IMDB_RETRY_DAYS * 864e5)
+  }
+  const todo = shows.filter(s => due(s.id)).slice(0, IMDB_NEW_MAX)
+  let matched = 0
+  await pool(todo, 2, async (show) => {
+    const meta = (metaShards[shardOf(show.id)] || {})[show.id]
+    try {
+      const entry = await withTimeout(imdb.resolve(show, channelFor(show.id).key, async () => meta), 2 * 60e3, `imdb ${show.id}`)
+      entry.checked = new Date().toISOString().slice(0, 10)
+      known[show.id] = entry
+      if (entry.status === 'ok') matched++
+      console.log(`imdb: ${show.id} "${show.name}" -> ${entry.imdb || '-'} ${entry.status}`)
+    } catch (e) { err('imdb', `match ${show.id}: ${e.message}`) }
+  })
+  if (todo.length) { imdb.saveNew(known); imdb.reload() }
+  return { checked: todo.length, matched }
 }
 
 // tt:S:E -> our streams for the same episode (mirrors imdbStreams in src/addon.js).

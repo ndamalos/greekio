@@ -73,6 +73,14 @@ async function isPlaylist (url, extra) {
 
 const isHls = (s) => s && s.url && /\.m3u8(\?|$)/i.test(s.url)
 
+// The last description line says what the choice does: the channel modules write
+// "HLS · έως 1080p" ("up to"), which is true only of Auto.
+function describe (description, line) {
+  const lines = String(description || '').split('\n')
+  if (/^HLS\b/.test(lines[lines.length - 1] || '')) lines.pop()
+  return [...lines.filter(Boolean), line].join('\n')
+}
+
 // streams: one channel's streams for an episode or movie. label: e.g. "Greekio · MEGA".
 async function withQuality (streams, label) {
   const out = []
@@ -85,11 +93,12 @@ async function withQuality (streams, label) {
       ...s,
       url: v.url,
       name: `${label} · ${fixed}`,
+      description: describe(s.description, `HLS · ${fixed} only (fixed)`),
       behaviorHints: { ...bh, ...(bh.bingeGroup ? { bingeGroup: `${bh.bingeGroup}-${fixed}` } : {}) }
     })
-    out.push({ ...s, name: `${label} · Auto` })
+    out.push({ ...s, name: `${label} · Auto`, description: describe(s.description, `HLS · Auto (adapts to your connection, up to ${fixed})`) })
   }
   return out
 }
 
-module.exports = { withQuality, pickVariant, variantFor }
+module.exports = { withQuality, pickVariant, variantFor, describe }
