@@ -17,6 +17,8 @@ const T = {
     rowLive: 'Live channels',
     rowSeries: 'Series',
     rowRadio: 'Radio (Greek stations)',
+    stations: 'Radio stations',
+    stationsNote: 'Untick a station to leave it out of the Radio row.',
     channels: 'Channels',
     channelsNote: 'Untick a channel to hide it from the rows. Hidden channels still show up in search. "Own row" gives a channel\'s series a row of their own.',
     colChannel: 'Channel',
@@ -41,6 +43,8 @@ const T = {
     rowLive: 'Ζωντανά κανάλια',
     rowSeries: 'Σειρές',
     rowRadio: 'Ραδιόφωνο (ελληνικοί σταθμοί)',
+    stations: 'Ραδιοφωνικοί σταθμοί',
+    stationsNote: 'Ξετίκαρε έναν σταθμό για να μη φαίνεται στη γραμμή Ραδιόφωνο.',
     channels: 'Κανάλια',
     channelsNote: 'Ξετίκαρε ένα κανάλι για να μη φαίνεται στις γραμμές της αρχικής. Θα το βρίσκεις ακόμα στην αναζήτηση. Το "Δική του γραμμή" δίνει στις σειρές ενός καναλιού δική τους γραμμή.',
     colChannel: 'Κανάλι',
@@ -62,7 +66,11 @@ const T = {
 
 // chans: [{ key, name, series, main }] in row order (addon.channelList()). Channels made
 // only of extra live feeds (Cyprus) are picked under "Extra live channels" instead.
-function configurePage (manifest, chans) {
+// stations: [{ id, name, logo }] for the Radio row (id without "radio:"); unticking one
+// adds n<id>.
+function configurePage (manifest, chans, stations = []) {
+  const radio = stations.map(st => `
+        <label class="station"><input type="checkbox" data-station="${esc(st.id)}" checked>${st.logo ? ` <img src="${esc(st.logo)}" alt="">` : ''} ${esc(st.name)}</label>`).join('')
   const rows = chans.filter(c => c.main).map(c => `
         <tr><td>${esc(c.name)}</td>
           <td><input type="checkbox" data-show="${esc(c.key)}" checked aria-label="${esc(c.name)}"></td>
@@ -88,6 +96,9 @@ function configurePage (manifest, chans) {
   section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1.1rem; margin: 1rem 0; }
   h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
   label { display: block; margin: .45rem 0; cursor: pointer; }
+  .stations { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0 .8rem; }
+  label.station { display: flex; align-items: center; gap: .1rem; }
+  label.station img { width: 28px; height: 28px; border-radius: 6px; margin-right: .35rem; }
   input[type=checkbox], input[type=radio] { transform: scale(1.25); margin-right: .55rem; accent-color: var(--accent); }
   table { width: 100%; border-collapse: collapse; }
   th, td { padding: .38rem .3rem; border-bottom: 1px solid var(--line); text-align: left; }
@@ -132,6 +143,12 @@ function configurePage (manifest, chans) {
     <section>
       <h2 data-t="extras"></h2>${groups}
     </section>
+    ${radio ? `<section>
+      <h2 data-t="stations"></h2>
+      <p class="muted" data-t="stationsNote"></p>
+      <div class="stations">${radio}
+      </div>
+    </section>` : ''}
     <section>
       <h2 data-t="quality"></h2>
       <label><input type="radio" name="q" value="both" checked> <span data-t="qBoth"></span></label>
@@ -154,7 +171,7 @@ function configurePage (manifest, chans) {
   const $$ = (sel) => [...document.querySelectorAll(sel)]
   let lang = 'en'
 
-  // Same tokens as src/lib/options.js: extras, el, q1080|qauto, nolive, noseries, noradio, x<ch>, r<ch>.
+  // Same tokens as src/lib/options.js: extras, el, q1080|qauto, nolive, noseries, noradio, x<ch>, r<ch>, n<station>.
   function readUrl () {
     const seg = location.pathname.replace(/\\/configure\\/?$/, '').split('/').filter(Boolean).pop() || ''
     for (const t of seg.split('-')) {
@@ -167,6 +184,7 @@ function configurePage (manifest, chans) {
       else if (t === 'noradio') box('#radio')
       else if (/^x[a-z0-9]+$/.test(t)) box('[data-show="' + t.slice(1) + '"]')
       else if (/^r[a-z0-9]+$/.test(t)) box('[data-row="' + t.slice(1) + '"]')
+      else if (/^n[a-z0-9]+$/.test(t)) box('[data-station="' + t.slice(1) + '"]')
     }
   }
   function segment () {
@@ -181,10 +199,12 @@ function configurePage (manifest, chans) {
       !document.getElementById('series').checked && 'noseries',
       !document.getElementById('radio').checked && 'noradio',
       ...hide.map(k => 'x' + k),
-      ...on('[data-row]').map(b => b.dataset.row).filter(k => !hide.includes(k)).sort().map(k => 'r' + k)
+      ...on('[data-row]').map(b => b.dataset.row).filter(k => !hide.includes(k)).sort().map(k => 'r' + k),
+      ...$$('[data-station]').filter(b => !b.checked).map(b => b.dataset.station).sort().map(k => 'n' + k)
     ].filter(Boolean).join('-')
   }
   function update () {
+    for (const b of $$('[data-station]')) b.disabled = !document.getElementById('radio').checked
     for (const b of $$('[data-row]')) b.disabled = !f.querySelector('[data-show="' + b.dataset.row + '"]').checked || !document.getElementById('series').checked
     const seg = segment()
     const url = location.origin + (seg ? '/' + seg : '') + '/manifest.json'

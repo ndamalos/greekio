@@ -108,6 +108,7 @@ Only ERTFLIX has movies. Details per channel are in the comments at the top of e
 - `nolive`, `noseries`, `noradio`: leave the Live row / the Series rows / the Radio row off the Board.
 - `x<channel>`: hide a channel from the Live and Series rows; it stays in search, meta and streams.
 - `r<channel>`: that channel's series get their own row (`gr-shows-<channel>`).
+- `n<station>`: leave a radio station (its id after `radio:`, e.g. `nmusic892`) out of the Radio row. The configure page lists every station with a checkbox (`configurePage(manifest, chans, stations)`; `addon.stationList()`, and the build passes the hosted stations).
 
 Example: `/kids-el-q1080-xaction24-rmegatv/manifest.json`. Old extras-only URLs (`/kids-cyprus/...`) still work. Every channel is still fetched and built; options only filter. With no options the catalogs are the default `gr-live`, `gr-radio`, `gr-shows` (with search), `gr-movies`. When any series option is set (`noseries`, `x...`, `r...`), `gr-shows` loses its search and a search-only `gr-search` catalog covers every channel, so hidden channels stay searchable without duplicate results. `manifestFor()` builds each install's manifest (configured installs get `configurable: false`). On the server, a middleware turns the segment into the SDK's `config`; the Worker parses it per request and needs `data/channels.json` (channel names and which have series) and the `channels` array in `data/catalog/gr-shows.json` (a tt id doesn't show its channel).
 

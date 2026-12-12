@@ -58,6 +58,7 @@ On a TV box without a keyboard, it's easiest to open the configure page on your 
 - **Rows on the Board**: turn the Live row, the Radio row or the Series rows off.
 - **Channels**: untick a channel to hide it from the rows (it is still found by search), or give a channel's series their own row ("MEGA Series", "Alpha Series", ...).
 - **Extra live channels**: ERT Kids, ERT Sports 1-4, Star International, Cyprus.
+- **Radio stations**: pick which stations the Radio row shows.
 - **Episode quality**: both 1080p and Auto (default), 1080p only, or Auto only.
 
 Your choices go into the install address, for example `/kids-el-q1080-xaction24-rmegatv/manifest.json`, so nothing is stored anywhere. To change them, open Configure again and reinstall.

@@ -9,6 +9,7 @@
 //   nolive | noseries            leave the Live row / the Series rows off the Board
 //   noradio                      leave the Radio row off the Board
 //   x<channel>                   hide a channel from the rows (it stays in search)
+//   n<station>                   leave a radio station (id after "radio:") out of the Radio row
 //   r<channel>                   give a channel's series their own row
 //
 //   /kids-el-q1080-xskai-rmegatv/manifest.json
@@ -18,13 +19,13 @@
 const extras = require('./extras')
 
 const FLAGS = ['el', 'q1080', 'qauto', 'nolive', 'noseries', 'noradio']
-const DEFAULTS = Object.freeze({ extras: [], lang: 'en', quality: 'both', noLive: false, noSeries: false, noRadio: false, hide: [], rows: [] })
+const DEFAULTS = Object.freeze({ extras: [], lang: 'en', quality: 'both', noLive: false, noSeries: false, noRadio: false, hide: [], rows: [], noStations: [] })
 
 // "kids-el-xskai" -> options, or null if any token is unknown (so "catalog", "meta" etc.
 // are never taken for options).
 function parse (segment) {
   if (!segment || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(segment)) return null
-  const o = { ...DEFAULTS, extras: [], hide: [], rows: [] }
+  const o = { ...DEFAULTS, extras: [], hide: [], rows: [], noStations: [] }
   for (const t of segment.split('-')) {
     if (extras.KEYS.includes(t)) o.extras.push(t)
     else if (t === 'el') o.lang = 'el'
@@ -35,11 +36,13 @@ function parse (segment) {
     else if (t === 'noradio') o.noRadio = true
     else if (/^x[a-z0-9]+$/.test(t)) o.hide.push(t.slice(1))
     else if (/^r[a-z0-9]+$/.test(t)) o.rows.push(t.slice(1))
+    else if (/^n[a-z0-9]+$/.test(t)) o.noStations.push(t.slice(1))
     else return null
   }
   o.extras = extras.KEYS.filter(k => o.extras.includes(k))
   o.hide = [...new Set(o.hide)].sort()
   o.rows = [...new Set(o.rows)].filter(k => !o.hide.includes(k)).sort()
+  o.noStations = [...new Set(o.noStations)].sort()
   return o
 }
 
@@ -55,7 +58,8 @@ function format (o) {
     o.noSeries && 'noseries',
     o.noRadio && 'noradio',
     ...[...new Set(o.hide || [])].sort().map(k => 'x' + k),
-    ...[...new Set(o.rows || [])].filter(k => !(o.hide || []).includes(k)).sort().map(k => 'r' + k)
+    ...[...new Set(o.rows || [])].filter(k => !(o.hide || []).includes(k)).sort().map(k => 'r' + k),
+    ...[...new Set(o.noStations || [])].sort().map(k => 'n' + k)
   ].filter(Boolean).join('-')
 }
 
@@ -116,10 +120,10 @@ function seriesCatalog (id, shows, o, search, prefiltered = false) {
 }
 
 // Live row: main channels plus the picked extras, minus hidden channels. Radio row
-// (row 'radio'): the feeds in group 'radio'. feeds: [{ meta, group }] (group = extras
+// (row 'radio'): the feeds in group 'radio', minus stations left out with n<id>. feeds: [{ meta, group }] (group = extras
 // key, 'radio' or null).
 const liveFilter = (feeds, o, row = 'live') => feeds.filter(f => row === 'radio'
-  ? f.group === 'radio'
+  ? f.group === 'radio' && !(o.noStations || []).includes(String(f.meta.id).split(':')[1])
   : f.group !== 'radio' && (!f.group || o.extras.includes(f.group)) && !o.hide.includes(String(f.meta.id).split(':')[0]))
 
 // "1080p only" / "Auto only": drops the other choice where lib/quality.js made both.
