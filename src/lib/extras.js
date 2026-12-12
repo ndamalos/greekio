@@ -3,7 +3,7 @@
 //
 // The default install (/manifest.json) shows the main channels only. A user who wants
 // extras installs a URL with the groups in its first path segment, joined by "-":
-//   /kids-sports/manifest.json, /cyprus/manifest.json, /kids-sports-starint-cyprus/manifest.json
+//   /kids-sports/manifest.json, /cyprus/manifest.json, /kids-sports-starint-cyprus/manifest.json, /regional/manifest.json
 // Short and typable on a TV box, and each combination is just a folder, so it also works
 // when the add-on is served as static files. /configure builds the URL with checkboxes.
 // They are one kind of install option; lib/options.js parses the whole segment.
@@ -21,7 +21,8 @@ const GROUPS = [
     warnEn: 'Sports broadcasts often come with stricter rights. Turn them on at your own risk.'
   },
   { key: 'starint', title: 'Star International', en: 'Star International' },
-  { key: 'cyprus', title: 'Κύπρος: ΡΙΚ 1, ΡΙΚ 2, ΡΙΚ HD, ΡΙΚ Sat, Omega, Sigma, ANT1 Cyprus', en: 'Cyprus: RIK 1, RIK 2, RIK HD, RIK Sat, Omega, Sigma, ANT1 Cyprus' }
+  { key: 'cyprus', title: 'Κύπρος: ΡΙΚ 1, ΡΙΚ 2, ΡΙΚ HD, ΡΙΚ Sat, Omega, Sigma, ANT1 Cyprus', en: 'Cyprus: RIK 1, RIK 2, RIK HD, RIK Sat, Omega, Sigma, ANT1 Cyprus' },
+  { key: 'regional', title: 'Περιφερειακά: TV Creta, Θράκη Net, Aeolos, Syros TV1, Best TV, Vergina και άλλα', en: 'Regional: TV Creta, Thraki Net, Aeolos, Syros TV1, Best TV, Vergina and more' }
 ]
 const KEYS = GROUPS.map(g => g.key)
 
