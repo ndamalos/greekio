@@ -23,9 +23,13 @@ const CATEGORIES = [394, 395, 396, 686, 398, 680]
 const MAX_PAGES = 30 // 100 posts a page
 const DAY = 24 * 60 * 60 * 1000
 
-const decode = (s) => String(s || '')
-  .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
-  .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#039;|&apos;/g, "'")
+// One pass, so "&amp;quot;" becomes "&quot;" and is not unescaped twice.
+const ENTITIES = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ' }
+const decode = (s) => String(s || '').replace(/&(#\d{1,7}|[a-z]+);/g, (m, e) => {
+  if (e[0] !== '#') return ENTITIES[e] ?? m
+  const n = Number(e.slice(1))
+  return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : m
+})
 const text = (html) => decode(String(html || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim()
 
 // "ΑΓΝΩΣΤΟΣ, Ο" -> "Ο ΑΓΝΩΣΤΟΣ" (the archive files titles article-last)
