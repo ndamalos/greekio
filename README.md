@@ -1,5 +1,18 @@
 # Greekio
 
+<p align="center"><img src="assets/greekio.png" alt="Greekio logo" width="128"></p>
+
+<p align="center">
+  <a href="https://github.com/ndamalos/greekio/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ndamalos/greekio/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/ndamalos/greekio/actions/workflows/nightly.yml"><img alt="Nightly build" src="https://github.com/ndamalos/greekio/actions/workflows/nightly.yml/badge.svg"></a>
+  <a href="package.json"><img alt="Version" src="https://img.shields.io/github/package-json/v/ndamalos/greekio"></a>
+  <a href="LICENSE"><img alt="License: AGPL-3.0-or-later" src="https://img.shields.io/github/license/ndamalos/greekio"></a>
+  <a href="https://github.com/ndamalos/greekio/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/ndamalos/greekio"></a>
+  <a href="https://greekio.ndamalos.workers.dev/configure"><img alt="Install in Stremio" src="https://img.shields.io/badge/Stremio-install-7b5cff"></a>
+  <img alt="Works in Nuvio" src="https://img.shields.io/badge/Nuvio-works-2b2b2b">
+  <img alt="Node 18+" src="https://img.shields.io/badge/node-%3E%3D18-339933?logo=node.js&logoColor=white">
+</p>
+
 Greekio is a [Stremio](https://www.stremio.com/) add-on (it works in Nuvio too) for Greek TV: live channels and the free on-demand episodes that Greek broadcasters publish on their own websites. It was made for people whose TV isn't smart but who have an Android TV box, so they can watch Greek channels without each channel's app.
 
 - **Live** row: Greek channels live, playing inside Stremio/Nuvio.
@@ -7,6 +20,12 @@ Greekio is a [Stremio](https://www.stremio.com/) add-on (it works in Nuvio too) 
 - **Ταινίες**: films, found through search only.
 - **One entry per show:** shows that also exist on IMDb appear once, under the IMDb (Cinemeta) entry, with Greekio's streams on it, so they merge with your other catalog add-ons.
 - **Only what plays:** shows, episodes and live channels without a working stream are hidden.
+
+## Screenshots
+
+| Configure page |
+|---|
+| <img src="docs/screenshots/configure.png" alt="Greekio configure page" width="450"> |
 
 ## Install
 
