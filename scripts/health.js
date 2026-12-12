@@ -18,18 +18,20 @@ let health = {}
 try { health = JSON.parse(fs.readFileSync(HEALTH, 'utf8')) } catch {}
 
 const total = (s) => Object.values((s && s.channels) || {}).reduce((n, c) => n + (c.shows || 0), 0)
-const lines = ['| Channel | Shows | Episodes | Live | Errors | Nights failing |', '|---|---|---|---|---|---|']
+const lines = ['| Channel | Shows | Episodes | Not checked yet | Live | Errors | Nights failing |', '|---|---|---|---|---|---|---|']
 const failing = []
 for (const [key, c] of Object.entries(status.channels)) {
   if (key === 'imdb') continue
   const before = prev && prev.channels && prev.channels[key]
-  const broken = c.errors.some(e => /^listSeries/.test(e)) ||
+  // Shows missing only because the build ran out of time are not a broken channel.
+  const outOfTime = (c.notChecked || 0) + (c.skippedShows || 0) > 0
+  const broken = c.errors.some(e => /^listSeries/.test(e)) || (!outOfTime && (
     (before && before.shows > 0 && c.shows === 0) ||
     (before && before.shows >= 10 && c.shows < before.shows / 2) ||
-    (c.errors.length >= 10 && c.shows === 0 && !c.live)
+    (c.errors.length >= 10 && c.shows === 0 && !c.live)))
   health[key] = broken ? (health[key] || 0) + 1 : 0
   if (health[key] >= config.ai.fixAfterFailedNights) failing.push(key)
-  lines.push(`| ${key} | ${c.shows} | ${c.episodes} | ${c.live || 0} | ${c.errors.length} | ${health[key]} |`)
+  lines.push(`| ${key} | ${c.shows} | ${c.episodes} | ${c.notChecked || 0} | ${c.live || 0} | ${c.errors.length} | ${health[key]} |`)
 }
 fs.mkdirSync(path.dirname(HEALTH), { recursive: true })
 fs.writeFileSync(HEALTH, JSON.stringify(health))

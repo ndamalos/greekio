@@ -22,6 +22,9 @@
 //
 // A small cache (.cache/streams.json, kept between nightly runs) avoids re-fetching
 // every episode page each night: entries younger than STREAM_CACHE_DAYS are reused.
+// The first full build takes longer than one night allows (MEGA alone has thousands
+// of episodes), so lookups stop after BUILD_BUDGET_MIN and the cache fills up over
+// the next nights; it is saved every 5 minutes so a cut-off job keeps its progress.
 
 const fs = require('fs')
 const path = require('path')
@@ -30,13 +33,16 @@ const { shardOf } = require('../worker/src/shard')
 const ROOT = path.join(__dirname, '..')
 const OUT = path.join(ROOT, 'dist')
 const CACHE_FILE = path.join(ROOT, '.cache', 'streams.json')
-const CACHE_DAYS = Number(process.env.STREAM_CACHE_DAYS || 3)
+const CACHE_DAYS = Number(process.env.STREAM_CACHE_DAYS || 7)
+// Minutes of lookups before the build stops fetching and writes what it has (the
+// nightly job has a 120-minute limit, which also covers the deploy).
+const BUDGET_MIN = Number(process.env.BUILD_BUDGET_MIN || 75)
 // Channels left out of the hosted build. ERTFLIX's API refuses GitHub's runners and
 // Cloudflare alike (Dec 2026), so it only works in the local server for now.
 const SKIP = (process.env.BUILD_SKIP || 'ertflix').split(',').map(s => s.trim()).filter(Boolean)
 // Resolved by the Worker at play time (geo-dependent or short-lived URLs).
 const WORKER_RESOLVE = ['ant1', 'mad']
-const LIMITS = { skai: 2, default: 6 } // requests at a time, per channel
+const LIMITS = { skai: 2, default: 8 } // requests at a time, per channel
 const MAX_SHOWS = Number(process.env.BUILD_MAX_SHOWS || 0) // per channel, 0 = all (for quick test builds)
 
 process.env.AVAILABILITY = 'off'
@@ -73,6 +79,12 @@ const withTimeout = (p, ms, what) => Promise.race([p, new Promise((_, rej) => se
 
 const cache = (() => { try { return JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8')) } catch { return {} } })()
 const fresh = (e) => e && Date.now() - e.t < CACHE_DAYS * 864e5
+function saveCache () {
+  fs.mkdirSync(path.dirname(CACHE_FILE), { recursive: true })
+  fs.writeFileSync(CACHE_FILE, JSON.stringify(cache))
+}
+const START = Date.now()
+const pastBudget = () => Date.now() - START > BUDGET_MIN * 60e3
 
 // --- build ----------------------------------------------------------------------
 async function main () {
@@ -103,37 +115,58 @@ async function main () {
   }
   write('data/live.json', live)
 
-  // Series: list, then each show's meta and every episode's streams.
+  // Series, per channel and all channels at once (each is a different site):
+  // 1. list the shows and fetch each show's meta (episode list), `limit` at a time;
+  // 2. look up every episode's streams, `limit` at a time across the whole channel.
+  // Lookups stop at the time budget; after that only cached answers are used (even
+  // stale ones), and episodes never looked up stay hidden until a later night.
   const metaShards = {}
   const streamShards = {}
   const putStream = (id, v) => { const s = shardOf(id); (streamShards[s] = streamShards[s] || {})[id] = v }
   const shows = []
-  for (const c of channels.filter(ch => ch.listSeries)) {
+  const saver = setInterval(saveCache, 5 * 60e3)
+  await Promise.all(channels.filter(ch => ch.listSeries).map(async (c) => {
     let list = []
     try { list = await withTimeout(c.listSeries(), 10 * 60e3, `${c.key} listSeries`) } catch (e) { err(c.key, `listSeries: ${e.message}`) }
     if (MAX_SHOWS) list = list.slice(0, MAX_SHOWS)
     const limit = LIMITS[c.key] || LIMITS.default
     console.log(`${c.key}: ${list.length} shows`)
-    const kept = await pool(list, limit, async (card) => {
-      let meta
-      try { meta = (await withTimeout(addon.meta({ id: card.id }), 5 * 60e3, `meta ${card.id}`)).meta } catch (e) { err(c.key, `meta ${card.id}: ${e.message}`); return null }
-      if (!meta || !Array.isArray(meta.videos)) return null
-      const videos = []
-      for (const v of meta.videos) {
-        if (WORKER_RESOLVE.includes(c.key)) { putStream(v.id, { resolve: c.key }); videos.push(v); continue }
+    const metas = await pool(list, limit, async (card) => {
+      if (pastBudget()) { st(c.key).skippedShows = (st(c.key).skippedShows || 0) + 1; return null }
+      try {
+        const meta = (await withTimeout(addon.meta({ id: card.id }), 5 * 60e3, `meta ${card.id}`)).meta
+        return meta && Array.isArray(meta.videos) ? { card, meta } : null
+      } catch (e) { err(c.key, `meta ${card.id}: ${e.message}`); return null }
+    })
+    const episodes = metas.filter(Boolean).flatMap(({ meta }) => meta.videos)
+    const ok = new Set()
+    if (WORKER_RESOLVE.includes(c.key)) {
+      for (const v of episodes) { putStream(v.id, { resolve: c.key }); ok.add(v.id) }
+    } else {
+      console.log(`${c.key}: ${episodes.length} episodes to check`)
+      await pool(episodes, limit, async (v) => {
         let streams = []
         try { streams = await withTimeout(episodeStreams(v.id), 60e3, `stream ${v.id}`) } catch (e) { err(c.key, `stream ${v.id}: ${e.message}`) }
-        if (streams && streams.length) { putStream(v.id, streams); videos.push(v) } else st(c.key).hiddenEpisodes++
-      }
-      if (!videos.length) return null
-      const m = { ...meta, videos }
+        if (streams === null) st(c.key).notChecked = (st(c.key).notChecked || 0) + 1
+        if (streams && streams.length) { putStream(v.id, streams); ok.add(v.id) } else st(c.key).hiddenEpisodes++
+      })
+    }
+    for (const x of metas) {
+      if (!x) continue
+      const videos = x.meta.videos.filter(v => ok.has(v.id))
+      if (!videos.length) continue
+      const m = { ...x.meta, videos }
       const s = shardOf(m.id); (metaShards[s] = metaShards[s] || {})[m.id] = m
       st(c.key).shows++
       st(c.key).episodes += videos.length
-      return card
-    })
-    shows.push(...kept.filter(Boolean))
-  }
+      shows.push(x.card)
+    }
+    console.log(`${c.key}: done after ${Math.round((Date.now() - started) / 60e3)} min`)
+  }))
+  clearInterval(saver)
+  // Keep the channels' order in the Series row.
+  const order = new Map(channels.map((c, i) => [c.key, i]))
+  shows.sort((a, b) => order.get(channelFor(a.id).key) - order.get(channelFor(b.id).key))
   // The Series row uses IMDb ids where matched (one Stremio entry per show).
   write('data/catalog/gr-shows.json', { metas: addon.withImdbIds(shows) })
   for (const [s, v] of Object.entries(metaShards)) write(`data/meta/${s}.json`, v)
@@ -164,8 +197,7 @@ async function main () {
   status.seconds = Math.round((Date.now() - started) / 1000)
   write('data/status.json', status)
 
-  fs.mkdirSync(path.dirname(CACHE_FILE), { recursive: true })
-  fs.writeFileSync(CACHE_FILE, JSON.stringify(cache))
+  saveCache()
   const total = Object.values(status.channels).reduce((n, c) => n + c.shows, 0)
   console.log(JSON.stringify({ shows: total, imdbShows: ttCount, live: live.length, seconds: status.seconds }))
   for (const [k, c] of Object.entries(status.channels)) console.log(`${k}: ${c.shows} shows, ${c.episodes} episodes, ${c.live || 0} live, ${c.errors.length} errors${c.errors[0] ? ' (first: ' + c.errors[0] + ')' : ''}`)
@@ -173,12 +205,14 @@ async function main () {
 
 // tt:S:E -> our streams for the same episode (mirrors imdbStreams in src/addon.js).
 // Channels resolved by the Worker get a marker with our episode id instead.
+// Returns null when the episode was never looked up and the time budget is spent.
 async function episodeStreams (id) {
-  let streams = fresh(cache[id]) ? cache[id].s : null
-  if (!streams) {
-    streams = (await addon.stream({ type: 'series', id })).streams
-    cache[id] = { s: streams, t: Date.now() }
-  }
+  if (fresh(cache[id])) return cache[id].s
+  if (pastBudget()) return cache[id] ? cache[id].s : null
+  const streams = (await addon.stream({ type: 'series', id })).streams
+  // Spread refreshes over the nights: an entry counts as written up to half the
+  // cache period earlier, so not every episode expires on the same night.
+  cache[id] = { s: streams, t: Date.now() - Math.random() * CACHE_DAYS * 0.5 * 864e5 }
   return streams
 }
 
@@ -194,7 +228,7 @@ async function resolveTt (id) {
     const ep = eps[index]
     if (!ep || !imdb.countsClose(eps.length, total)) continue
     if (WORKER_RESOLVE.includes(c.key)) { out.push({ resolve: c.key, id: ep.id, title: ep.title }); continue }
-    const streams = await episodeStreams(ep.id)
+    const streams = (await episodeStreams(ep.id)) || []
     out.push(...streams.map(st => ({ ...st, description: [ep.title, st.description].filter(Boolean).join('\n') })))
   }
   return out
