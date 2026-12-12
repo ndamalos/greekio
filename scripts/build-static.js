@@ -55,6 +55,7 @@ const META_KEEP_DAYS = 14 // a show's last good meta stands in when it can't be 
 const MAX_SHOWS = Number(process.env.BUILD_MAX_SHOWS || 0) // per channel, 0 = all (for quick test builds)
 const IMDB_NEW_MAX = Number(process.env.IMDB_NEW_MAX || 30) // new shows matched to IMDb per night
 const IMDB_RETRY_DAYS = Number(process.env.IMDB_RETRY_DAYS || 14) // retry an unmatched new show after this
+const POSTER_CACHE_DAYS = Number(process.env.POSTER_CACHE_DAYS || 30) // recheck each poster's real format after this
 
 process.env.AVAILABILITY = 'off'
 process.env.EPG = 'off' // the build writes data/epg.json itself; no background refresh
@@ -68,6 +69,7 @@ for (const k of SKIP) {
 const { channels, channelFor, liveItems, liveGroup } = chModule
 const addon = require('../src/addon')
 const imdb = require('../src/lib/imdb')
+const poster = require('../src/lib/poster')
 const { configurePage } = require('../src/configure')
 
 // --- helpers ------------------------------------------------------------------
@@ -202,6 +204,8 @@ async function main () {
   // Keep the channels' order in the Series row.
   const order = new Map(channels.map((c, i) => [c.key, i]))
   shows.sort((a, b) => order.get(channelFor(a.id).key) - order.get(channelFor(b.id).key))
+  // Posters some players can't decode (AVIF behind a .jpg name) point at a JPEG copy.
+  status.posters = await fixPosters(shows, metaShards, err)
   // New shows get an IMDb match tonight (the committed map only grows when someone runs
   // npm run map-imdb), so they join their Cinemeta entry without waiting for a commit.
   status.imdbNew = await matchNew(shows, metaShards, err)
@@ -245,6 +249,31 @@ async function main () {
   const total = Object.values(status.channels).reduce((n, c) => n + c.shows, 0)
   console.log(JSON.stringify({ shows: total, imdbShows: ttCount, live: live.length, seconds: status.seconds }))
   for (const [k, c] of Object.entries(status.channels)) console.log(`${k}: ${c.shows} shows, ${c.episodes} episodes, ${c.live || 0} live, ${c.errors.length} errors${c.errors[0] ? ' (first: ' + c.errors[0] + ')' : ''}`)
+}
+
+// Checks each poster's real format (lib/poster.js) and swaps AVIF/WebP for the site's
+// JPEG copy where there is one. Answers are kept in the cache for POSTER_CACHE_DAYS.
+async function fixPosters (shows, metaShards, err) {
+  const urls = new Set(shows.map(s => s.poster).filter(Boolean))
+  for (const shard of Object.values(metaShards)) for (const m of Object.values(shard)) if (m.poster) urls.add(m.poster)
+  const out = { checked: 0, replaced: 0, unsafeLeft: 0 }
+  const swap = new Map()
+  await pool([...urls], 4, async (url) => {
+    let e = cache['poster:' + url]
+    if (!e || Date.now() - e.t > POSTER_CACHE_DAYS * 864e5) {
+      try {
+        const r = await withTimeout(poster.safePoster(url), 30e3, `poster ${url}`)
+        e = { t: Date.now(), u: r.url, f: r.format }
+        cache['poster:' + url] = e
+        out.checked++
+      } catch (ex) { err('posters', `${url}: ${ex.message}`); return }
+    }
+    if (e.u !== url) { swap.set(url, e.u); out.replaced++ } else if (poster.UNSAFE.has(e.f)) out.unsafeLeft++
+  })
+  for (const s of shows) if (swap.has(s.poster)) s.poster = swap.get(s.poster)
+  for (const shard of Object.values(metaShards)) for (const m of Object.values(shard)) if (swap.has(m.poster)) m.poster = swap.get(m.poster)
+  console.log(`posters: ${urls.size} total, ${out.checked} checked, ${out.replaced} replaced, ${out.unsafeLeft} AVIF/WebP left`)
+  return out
 }
 
 // Matches shows that neither the committed map nor an earlier night has decided, at most

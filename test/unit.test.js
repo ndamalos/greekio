@@ -169,3 +169,27 @@ test('EPG: Digea and ERT parsing, now/next lines', () => {
   assert.strictEqual(m.description, 'Now: Ειδήσεις (13:00–15:00)\nNext: Ό,τι Αξίζει (15:00)\nAlpha ζωντανά')
   assert.strictEqual(epgNow.withNow({ id: 'x:live', description: 'X' }, guide, 'en', at).description, 'X')
 })
+
+test('poster: sniff formats, AVIF size, WordPress 768 copy', async () => {
+  const poster = require('../src/lib/poster')
+  const ascii = (s) => [...s].map(c => c.charCodeAt(0))
+  const avif = new Uint8Array([0, 0, 0, 0x1c, ...ascii('ftypavif'), 0, 0, 0, 0, ...ascii('ispe'), 0, 0, 0, 0, 0, 0, 0x03, 0x52, 0, 0, 0x04, 0x42])
+  assert.strictEqual(poster.sniff(new Uint8Array([0xFF, 0xD8, 0xFF, 0xE0, 0, 0, 0, 0, 0, 0, 0, 0])), 'jpeg')
+  assert.strictEqual(poster.sniff(avif), 'avif')
+  assert.strictEqual(poster.sniff(new Uint8Array([...ascii('RIFF'), 0, 0, 0, 0, ...ascii('WEBP')])), 'webp')
+  assert.deepStrictEqual(poster.ispe(avif), { w: 850, h: 1090 })
+  const url = 'https://www.megatv.com/wp-content/uploads/2026/10/Poster_Ntanta_ths_geitonias_850X1090-1.jpg'
+  const alt = 'https://www.megatv.com/wp-content/uploads/2026/10/Poster_Ntanta_ths_geitonias_850X1090-1-768x985.jpg'
+  assert.strictEqual(poster.wpMediumLarge(url, { w: 850, h: 1090 }), alt)
+  assert.strictEqual(poster.wpMediumLarge('https://x.gr/img/a.jpg', { w: 850, h: 1090 }), null)
+  assert.strictEqual(poster.wpMediumLarge(alt, { w: 768, h: 985 }), null)
+  const jpeg = new Uint8Array([0xFF, 0xD8, 0xFF, 0xE0, 0, 0, 0, 0, 0, 0, 0, 0])
+  const fake = (map) => async (u) => {
+    const b = map[u]
+    if (!b) return { ok: false, status: 404, body: { cancel: async () => {} } }
+    return new Response(b, { status: 206 })
+  }
+  assert.deepStrictEqual(await poster.safePoster(url, fake({ [url]: avif, [alt]: jpeg })), { url: alt, format: 'avif', replaced: true })
+  assert.deepStrictEqual(await poster.safePoster(url, fake({ [url]: avif })), { url, format: 'avif' })
+  assert.deepStrictEqual(await poster.safePoster(url, fake({ [url]: jpeg })), { url, format: 'jpeg' })
+})
