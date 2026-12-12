@@ -31,6 +31,7 @@ src/lib/live.js         liveChannel()/liveOnly() helpers, logos; one direct stre
 src/lib/extras.js       optional extra channel groups picked at install (/kids-cyprus/manifest.json)
 src/lib/base.js         public base URL per request (X-Forwarded-Host aware), BASE_URL to fix it
 assets/logos/           512x512 live tiles served at /assets/logos/; rebuild with scripts/make-logos.js (ffmpeg)
+assets/logo-sources/    logo images with no public URL, used by make-logos.js as local sources
 src/lib/availability.js background index of what plays (data/availability.json)
 src/lib/quality.js      "1080p" + "Auto" stream choices for on-demand HLS
 src/lib/imdb.js         IMDb map (data/imdb-map.json), one entry per show
