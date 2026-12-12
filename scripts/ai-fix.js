@@ -8,6 +8,7 @@
 const fs = require('fs')
 const path = require('path')
 const { execFileSync } = require('child_process')
+const cheerio = require('cheerio')
 const config = require('../.github/greekio.json')
 const { ask } = require('./gemini')
 const { gh } = require('./github')
@@ -30,11 +31,10 @@ async function siteSample (source) {
   if (!base) return '(no BASE url in the module)'
   try {
     const r = await fetch(base, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(20000) })
-    const html = (await r.text())
-      .replace(/<script[\s\S]*?<\/script>/gi, '')
-      .replace(/<style[\s\S]*?<\/style>/gi, '')
-      .replace(/<svg[\s\S]*?<\/svg>/gi, '')
-      .replace(/\s+/g, ' ')
+    // Parsed with cheerio rather than regexes, so odd tags can't slip through.
+    const $ = cheerio.load(await r.text())
+    $('script, style, svg, noscript, iframe').remove()
+    const html = ($.html() || '').replace(/\s+/g, ' ')
     return `HTTP ${r.status} from ${base}:\n${html.slice(0, 25000)}`
   } catch (e) {
     return `fetching ${base} failed: ${e.message}`
