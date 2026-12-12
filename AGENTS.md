@@ -75,6 +75,7 @@ Ids are always prefixed `<key>:`. Ids also arrive straight from requests (the lo
 |---|---|---|---|
 | ert | ERT1, ERT2 Sport, ERT3, ERT News, ERT World; extras: ERT Kids (`kids`), ERT Sports 1-4 (`sports`, opt-in with an own-risk note on /configure, Nikos's call Dec 2026) | (see ertflix) | ERT HLS (audio is a separate track; players handle it) |
 | ertflix | | series, shows, docs, kids, films | ERTFLIX API with a guest token (POST ias/v2/anonymoustoken, tenant nagra); only `/vod-nodrm/` HLS |
+| ertarchive | | classic ERT series and kids' series (62 series, ~790 episodes, Dec 2026) | archive.ert.gr (ERT's free archive): WordPress REST `/wp-json/wp/v2/posts?categories=394,395,396,686,398,680` (~24 MB a day, cached 24h); one post = one episode, grouped by title; HLS `mediastream.ert.gr/vodedge/_definst_/mp4:archive/<player f= path>/playlist.m3u8` (the worldwide path; Greece-only items use a GR path we don't offer) |
 | megatv | MEGA News (the main MEGA live has no usable stream) | series, shows | megatv.com HLS with Greek subtitles (owned by the MEGA thread) |
 | ant1 | ANT1 | shows | antenna.gr: free `/watch/` episodes only, via PlayerDataGraphQL_v2 and WEBTVvideosPerCategory; MP4. Skip the numeric "ANT1 Trailers" category |
 | alpha | Alpha | series, shows | alphatv.gr episode pages, `[data-video-url]` MP4 (siliconweb host rewritten to alphavod.alphatv.gr) |
@@ -88,7 +89,7 @@ Ids are always prefixed `<key>:`. Ids also arrive straight from requests (the lo
 | radio | Radio row (`gr-radio`): Hit 88.9, Music 89.2, Athens DeeJay 95.2, Μάχη 99.8, ERT Πρώτο/Δεύτερο/Τρίτο/ΕΡΑ Σπορ/Kosmos, Menta, Λάμψη, Pepper, Love, Real FM, Μελωδία, ΣΚΑΪ, Sfera | | stations' own Icecast/Shoutcast streams (MP3/AAC, not HLS), found on their player pages (Dec 2026). Feeds have `group: 'radio'` and `kind: 'radio'`; options.liveFilter keeps group `radio` out of the Live row and in the Radio row. Availability counts an `audio/*` answer as up without reading the endless body. Not found: Rythmos 94.9 (stream URL only from soundis.gr's API), Dromos 89.8 |
 | cyprus | extra `cyprus`: ΡΙΚ 1/2/HD/Sat, Omega, Sigma, ANT1 Cyprus | | live only, cloudskep / sigmatv HLS. RIK 1/2/HD are Cyprus-only (HTTP 451 from Greece); Sigma isn't 24/7 |
 
-Only ERTFLIX has movies. Details per channel are in the comments at the top of each module and in README.md.
+Only ERTFLIX has movies. ERTFLIX and the ERT archive are ERT's own on-demand sources; the archive's rights line is ΕΡΤ ΑΕ. Details per channel are in the comments at the top of each module and in README.md.
 
 ## Shared behaviour
 
