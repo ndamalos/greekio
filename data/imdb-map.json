@@ -7,15 +7,15 @@
       "status": "mismatch",
       "ours": 78,
       "reason": "tt1000779: Cinemeta has no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:aggeliki": {
       "name": "Αγγελική",
       "imdb": "tt13084592",
       "status": "mismatch",
       "ours": 133,
-      "reason": "tt13084592 Aggeliki: 133 vs 154 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt13084592 Aggeliki: 133 vs 154 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "alpha:series:agios-erotas": {
       "name": "Άγιος Έρωτας",
@@ -23,15 +23,15 @@
       "status": "mismatch",
       "ours": 285,
       "reason": "tt33508163: Cinemeta has no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:alithinoi-erotes": {
       "name": "Αληθινοί Έρωτες",
       "imdb": "tt1136740",
       "status": "mismatch",
       "ours": 35,
-      "reason": "tt1136740 Alithinoi erotes: 35 vs 1 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt1136740 Alithinoi erotes: 35 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "alpha:series:amfivolies": {
       "name": "Αμφιβολίες",
@@ -41,8 +41,9 @@
       "source": "wikidata",
       "ours": 176,
       "theirs": 178,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:ase-mas-re-mama": {
       "name": "Άσε μας ρε μαμά",
@@ -50,7 +51,7 @@
       "status": "mismatch",
       "ours": 125,
       "reason": "tt15422764: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:asteras-raxoylas": {
       "name": "Αστέρας Ραχούλας",
@@ -60,28 +61,33 @@
       "source": "wikidata",
       "ours": 29,
       "theirs": 28,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:auti-i-nuhta-menei": {
       "name": "Αυτή η νύχτα μένει",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:bampa-sagapo": {
       "name": "Μπαμπά, Σ΄αγαπώ!",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:ela-sti-thesi-moy": {
       "name": "Έλα στη θέση μου",
       "imdb": "tt6353592",
-      "status": "mismatch",
+      "imdbName": "Ela sti thesi mou",
+      "year": "2016–2021",
+      "source": "wikidata",
       "ours": 720,
-      "reason": "tt6353592 Ela sti thesi mou: 720 vs 934 episodes",
-      "checked": "2026-12-11"
+      "theirs": 934,
+      "mode": "se",
+      "status": "ok",
+      "checked": "2026-12-13"
     },
     "alpha:series:entimotatoi-keratades": {
       "name": "Εντιμότατοι Κερατάδες",
@@ -91,14 +97,15 @@
       "source": "wikidata",
       "ours": 32,
       "theirs": 32,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:exo-ena-mystiko": {
       "name": "Έχω ένα Μυστικό",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:fonoi-sto-kabanario": {
       "name": "Φόνοι στο Καμπαναριό",
@@ -106,16 +113,17 @@
       "imdbName": "Murders on the Belfry",
       "year": "2023–",
       "source": "wikidata",
-      "ours": 23,
+      "ours": 24,
       "theirs": 23,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:gia-tin-kardia-enos-aggeloy": {
       "name": "Για την Καρδιά ενός Αγγέλου",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:i-katara-tis-tzelas-delafraga": {
       "name": "Η Κατάρα της Τζέλας Δελαφράγκα",
@@ -125,8 +133,9 @@
       "source": "wikidata",
       "ours": 14,
       "theirs": 14,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:i-lexi-poy-de-les": {
       "name": "Η Λέξη Που Δε Λες",
@@ -136,14 +145,15 @@
       "source": "imdb-suggest",
       "ours": 14,
       "theirs": 13,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:ipastinomos-rex": {
       "name": "Υπαστυνόμος Ρεξ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:kakes-idees": {
       "name": "Κακές Ιδέες",
@@ -151,7 +161,7 @@
       "status": "mismatch",
       "ours": 0,
       "reason": "we have no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:kala-na-patheis": {
       "name": "Καλά να Πάθεις",
@@ -161,8 +171,9 @@
       "source": "wikidata",
       "ours": 12,
       "theirs": 12,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:kokkino-nyfiko": {
       "name": "Κόκκινο Νυφικό",
@@ -172,16 +183,17 @@
       "source": "imdb-suggest",
       "ours": 11,
       "theirs": 10,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:kokkinos-kyklos": {
       "name": "Κόκκινος Κύκλος",
       "imdb": "tt0322985",
       "status": "mismatch",
       "ours": 24,
-      "reason": "tt0322985 Red Circle / Kokkinos Kyklos: 24 vs 50 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt0322985 Red Circle / Kokkinos Kyklos: 24 vs 50 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "alpha:series:kratas-mustiko": {
       "name": "Κρατάς Μυστικό;",
@@ -191,8 +203,9 @@
       "source": "wikidata",
       "ours": 19,
       "theirs": 18,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:mia-ginaika": {
       "name": "Μια Γυναίκα",
@@ -202,8 +215,9 @@
       "source": "imdb-suggest",
       "ours": 20,
       "theirs": 18,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:min-arxizeis-ti-moyrmoyra": {
       "name": "Μην αρχίζεις τη μουρμούρα",
@@ -213,8 +227,9 @@
       "source": "wikidata",
       "ours": 720,
       "theirs": 792,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:moy-to-kratas-maniatiko": {
       "name": "Μου το Κρατάς Μανιάτικο",
@@ -224,14 +239,15 @@
       "source": "imdb-suggest",
       "ours": 19,
       "theirs": 21,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:na-m-agapas": {
       "name": "Να Μ’ αγαπάς",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:na-me-les-mama": {
       "name": "Να Με Λες Μαμά",
@@ -241,16 +257,17 @@
       "source": "imdb-suggest",
       "ours": 8,
       "theirs": 8,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:o-skaravaios": {
       "name": "Ο Σκαραβαίος",
       "imdb": "tt31106329",
       "status": "mismatch",
       "ours": 14,
-      "reason": "tt31106329 Ο Σκαραβαίος: 14 vs 10 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt31106329 Ο Σκαραβαίος: 14 vs 10 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "alpha:series:o-timoros": {
       "name": "Ο Τιμωρός",
@@ -258,43 +275,51 @@
       "status": "mismatch",
       "ours": 0,
       "reason": "we have no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:oi-istories-toy-astynomoy-mpeka": {
       "name": "Οι Ιστορίες του Αστυνόμου Μπέκα",
       "imdb": "tt1008325",
-      "status": "mismatch",
+      "imdbName": "The stories of police officer Beka",
+      "year": "2006–2008",
+      "source": "wikidata",
       "ours": 49,
-      "reason": "tt1008325 The stories of police officer Beka: 49 vs 58 episodes",
-      "checked": "2026-12-11"
+      "theirs": 58,
+      "mode": "se",
+      "status": "ok",
+      "checked": "2026-12-13"
     },
     "alpha:series:oi-kores-tis-aretis": {
       "name": "Οι Κόρες της Αρετής",
       "imdb": "tt43685398",
-      "status": "mismatch",
+      "imdbName": "The Daughters of Areti",
+      "year": "2026–",
+      "source": "imdb-suggest",
       "ours": 38,
-      "reason": "tt43685398 The Daughters of Areti: 38 vs 43 episodes",
-      "checked": "2026-12-11"
+      "theirs": 43,
+      "mode": "se",
+      "status": "ok",
+      "checked": "2026-12-13"
     },
     "alpha:series:oikogeneiakes-istories": {
       "name": "Οικογενειακές Ιστορίες",
       "imdb": "tt1751263",
       "status": "mismatch",
       "ours": 720,
-      "reason": "tt1751263 Οικογενειακές Ιστορίες: 720 vs 889 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt1751263 Οικογενειακές Ιστορίες: 720 vs 889 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "alpha:series:porto-leone-sti-geitonia-me-ta-kokkina-fanaria": {
       "name": "Porto Leone – Στη Γειτονιά με τα Κόκκινα Φανάρια",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:rex-epistrofi-sti-vienni": {
       "name": "REX, Επιστροφή στη Βιέννη",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:rififi": {
       "name": "Ριφιφί",
@@ -302,7 +327,7 @@
       "status": "mismatch",
       "ours": 0,
       "reason": "we have no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:san-oikogeneia": {
       "name": "Σαν Οικογένεια",
@@ -312,8 +337,9 @@
       "source": "imdb-suggest",
       "ours": 79,
       "theirs": 80,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:sasmos": {
       "name": "Σασμός",
@@ -323,8 +349,9 @@
       "source": "wikidata",
       "ours": 496,
       "theirs": 496,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:spiti-einai": {
       "name": "Σπίτι Είναι…",
@@ -332,31 +359,39 @@
       "status": "mismatch",
       "ours": 39,
       "reason": "tt11048268: Cinemeta has no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:tha-se-do-sto-ploio": {
       "name": "Θα σε Δω στο Πλοίο",
       "imdb": "tt0305126",
-      "status": "mismatch",
+      "imdbName": "Tha se do sto ploio",
+      "year": "2000–2001",
+      "source": "wikidata",
       "ours": 52,
-      "reason": "tt0305126 Tha se do sto ploio: 52 vs 65 episodes",
-      "checked": "2026-12-11"
+      "theirs": 65,
+      "mode": "se",
+      "status": "ok",
+      "checked": "2026-12-13"
     },
     "alpha:series:to-proxenio-tis-ioulias": {
       "name": "Το προξενιό της Ιουλίας",
       "imdb": "tt28289983",
       "status": "mismatch",
       "ours": 100,
-      "reason": "tt28289983 To proxenio tis Ioulias: 100 vs 1 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt28289983 To proxenio tis Ioulias: 100 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "alpha:series:to-soi-soy": {
       "name": "Το Σόι σου",
       "imdb": "tt4432684",
-      "status": "mismatch",
+      "imdbName": "To soi sou",
+      "year": "2014–2019",
+      "source": "wikidata",
       "ours": 83,
-      "reason": "tt4432684 To soi sou: 83 vs 389 episodes",
-      "checked": "2026-12-11"
+      "theirs": 389,
+      "mode": "se",
+      "status": "ok",
+      "checked": "2026-12-13"
     },
     "alpha:series:to-spiti-dipla-sto-potami": {
       "name": "Το Σπίτι Δίπλα στο Ποτάμι",
@@ -366,8 +401,9 @@
       "source": "wikidata",
       "ours": 87,
       "theirs": 88,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:to-tatoyaz": {
       "name": "Το Τατουάζ",
@@ -377,8 +413,9 @@
       "source": "imdb-suggest",
       "ours": 523,
       "theirs": 522,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:tracker": {
       "name": "Tracker",
@@ -386,21 +423,21 @@
       "status": "mismatch",
       "ours": 0,
       "reason": "we have no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:tromeroi-goneis": {
       "name": "Τρομεροί Γονείς",
       "imdb": "tt38650144",
       "status": "mismatch",
       "ours": 13,
-      "reason": "tt38650144 Tromeroi Goneis: 13 vs 1 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt38650144 Tromeroi Goneis: 13 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "alpha:series:xoreyontas-sti-siopi": {
       "name": "Χορεύοντας στη Σιωπή",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:series:yperoxa-plasmata": {
       "name": "Υπέροχα Πλάσματα",
@@ -410,36 +447,37 @@
       "source": "wikidata",
       "ours": 27,
       "theirs": 26,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:show:aytopsia": {
       "name": "Αυτοψία",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:show:deal": {
       "name": "Deal",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:show:happy-day-ston-alpha": {
       "name": "Happy Day στον Alpha",
       "imdb": "tt3662790",
       "status": "mismatch",
-      "ours": 714,
+      "ours": 720,
       "reason": "tt3662790: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:show:kalutera-de-ginetai": {
       "name": "Καλύτερα δε γίνεται!",
       "imdb": "tt9053424",
       "status": "mismatch",
-      "ours": 646,
-      "reason": "tt9053424 Kalytera De Ginetai!: 646 vs 1 episodes",
-      "checked": "2026-12-11"
+      "ours": 643,
+      "reason": "tt9053424 Kalytera De Ginetai!: 643 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "alpha:show:money-drop": {
       "name": "Money Drop",
@@ -447,7 +485,7 @@
       "status": "mismatch",
       "ours": 0,
       "reason": "we have no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:show:protagonistes": {
       "name": "Πρωταγωνιστές",
@@ -457,50 +495,51 @@
       "source": "imdb-suggest",
       "ours": 74,
       "theirs": 70,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:show:sabbatokyriako-me-ton-manesi": {
       "name": "Σαββατοκύριακο με τον Μάνεση",
       "imdb": "tt7466898",
       "status": "mismatch",
-      "ours": 720,
+      "ours": 715,
       "reason": "tt7466898: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "alpha:show:super-katerina": {
       "name": "Super Κατερίνα",
       "imdb": "tt15422684",
       "status": "mismatch",
-      "ours": 712,
-      "reason": "tt15422684 Super Κατερίνα: 712 vs 4 episodes",
-      "checked": "2026-12-11"
+      "ours": 720,
+      "reason": "tt15422684 Super Κατερίνα: 720 vs 4 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "alpha:show:whipe-out-usa": {
       "name": "Wipe Out USA",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ant1:show:HomeMakeover": {
       "name": "EXTREME MAKEOVER: HOME EDITION",
       "imdb": "tt0388595",
       "status": "mismatch",
-      "ours": 3,
-      "reason": "tt0388595 Extreme Makeover: Home Edition: 3 vs 209 episodes; tt27983098 Extreme Makeover: Home Edition: 3 vs 8 episodes; tt9680496 Extreme Makeover: Home Edition: 3 vs 10 episodes",
-      "checked": "2026-12-11"
+      "ours": 4,
+      "reason": "tt0388595 Extreme Makeover: Home Edition: 4 vs 209 episodes, numbers don't line up; tt27983098 Extreme Makeover: Home Edition: 4 vs 8 episodes, numbers don't line up; tt9680496 Extreme Makeover: Home Edition: 4 vs 10 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "ant1:show:ant1news": {
       "name": "ANT1 NEWS",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ant1:show:ant1sports": {
       "name": "ANT1 SPORTS",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ant1:show:apokalypseis": {
       "name": "ΑΠΟΚΑΛΥΨΕΙΣ",
@@ -508,7 +547,7 @@
       "status": "mismatch",
       "ours": 65,
       "reason": "tt38573884: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ant1:show:bravenewgreece": {
       "name": "BRAVE NEW GREECE",
@@ -516,35 +555,35 @@
       "status": "mismatch",
       "ours": 6,
       "reason": "tt29958189: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ant1:show:ekatommyriouxos": {
       "name": "ΠΟΙΟΣ ΘΕΛΕΙ ΝΑ ΓΙΝΕΙ ΕΚΑΤΟΜΜΥΡΙΟΥΧΟΣ;",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ant1:show:enwpiosenwpiw": {
       "name": "ΕΝΩΠΙΟΣ ΕΝΩΠΙΩ",
       "imdb": "tt1498965",
       "status": "mismatch",
       "ours": 4,
-      "reason": "tt1498965 Enopios Enopio: 4 vs 1 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt1498965 Enopios Enopio: 4 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "ant1:show:f1": {
       "name": "FORMULA 1",
       "imdb": "tt6758316",
       "status": "mismatch",
       "ours": 30,
-      "reason": "tt6758316 Formula 1: 30 vs 2491 episodes; tt28037432: Cinemeta has no episodes",
-      "checked": "2026-12-11"
+      "reason": "tt6758316 Formula 1: 30 vs 2491 episodes, numbers don't line up; tt28037432: Cinemeta has no episodes",
+      "checked": "2026-12-13"
     },
     "ant1:show:football": {
       "name": "UEFA EUROPA LEAGUE & UEFA CONFERENCE LEAGUE",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ant1:show:formula1show": {
       "name": "FORMULA 1 SHOW",
@@ -552,13 +591,13 @@
       "status": "mismatch",
       "ours": 0,
       "reason": "we have no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ant1:show:foryou": {
       "name": "FOR YOU",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ant1:show:kalimeraellada": {
       "name": "ΚΑΛΗΜΕΡΑ ΕΛΛΑΔΑ",
@@ -566,7 +605,7 @@
       "status": "mismatch",
       "ours": 78,
       "reason": "tt0350420: Cinemeta has no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ant1:show:katipsinetai": {
       "name": "ΚΑΤΙ ΨΗΝΕΤΑΙ",
@@ -574,33 +613,33 @@
       "status": "mismatch",
       "ours": 0,
       "reason": "we have no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ant1:show:krinokaiagkathi": {
       "name": "ΚΡΙΝΟ ΚΑΙ ΑΓΚΑΘΙ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ant1:show:moments": {
       "name": "MOMENTS",
       "imdb": "tt24247818",
       "status": "mismatch",
       "ours": 61,
-      "reason": "tt24247818 Moments: 61 vs 3 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt24247818 Moments: 61 vs 3 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "ant1:show:nterti": {
       "name": "ΝΤΕΡΤΙ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ant1:show:nyxtaapokalypseon": {
       "name": "ΝΥΧΤΑ ΑΠΟΚΑΛΥΨΕΩΝ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ant1:show:proswpomeproswpo": {
       "name": "ΠΡΟΣΩΠΟ ΜΕ ΠΡΟΣΩΠΟ",
@@ -608,15 +647,15 @@
       "status": "mismatch",
       "ours": 3,
       "reason": "tt1293728: not in Cinemeta; tt7753428: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ant1:show:roukzouk": {
       "name": "ROUK ZOUK",
       "imdb": "tt7018344",
       "status": "mismatch",
       "ours": 7,
-      "reason": "tt7018344 Rouk Zouk: 7 vs 2 episodes; tt1369630: not in Cinemeta",
-      "checked": "2026-12-11"
+      "reason": "tt7018344 Rouk Zouk: 7 vs 2 episodes, numbers don't line up; tt1369630: not in Cinemeta",
+      "checked": "2026-12-13"
     },
     "ant1:show:spiliades": {
       "name": "ΣΠΙΛΙΑΔΕΣ",
@@ -624,63 +663,559 @@
       "status": "mismatch",
       "ours": 3,
       "reason": "tt47191798: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ant1:show:superballshow": {
       "name": "SUPER BALL SHOW",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ant1:show:superiroes": {
       "name": "ΣΟΥΠΕΡ ΗΡΩΕΣ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ant1:show:the2nightshow": {
       "name": "THE 2NIGHT SHOW",
       "imdb": "tt13121036",
       "status": "mismatch",
-      "ours": 32,
-      "reason": "tt13121036 The 2Night Show: 32 vs 1 episodes",
-      "checked": "2026-12-11"
+      "ours": 33,
+      "reason": "tt13121036 The 2Night Show: 33 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "ant1:show:theroadshow": {
       "name": "THE ROADSHOW",
       "imdb": "tt33505878",
       "status": "mismatch",
-      "ours": 1,
-      "reason": "tt33505878 The Road Show: 1 vs 31 episodes",
-      "checked": "2026-12-11"
+      "ours": 3,
+      "reason": "tt33505878 The Road Show: 3 vs 31 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "ant1:show:toproino": {
       "name": "ΤΟ ΠΡΩΙΝΟ",
       "imdb": "tt22037142",
       "status": "mismatch",
       "ours": 67,
-      "reason": "tt22037142 To proino: 67 vs 1 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt22037142 To proino: 67 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "ant1:show:yfsf": {
       "name": "YOUR FACE SOUNDS FAMILIAR",
       "imdb": "tt2835570",
       "status": "mismatch",
       "ours": 44,
-      "reason": "tt2835570 Your Face Sounds Familiar (Greece): 44 vs 93 episodes; tt2997820: not in Cinemeta; tt5221032 Esse Artista Sou Eu?: 44 vs 1 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt2835570 Your Face Sounds Familiar (Greece): 44 vs 93 episodes, numbers don't line up; tt2997820: not in Cinemeta; tt5221032 Esse Artista Sou Eu?: 44 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "ant1:show:ygeia": {
       "name": "ΥΓΕΙΑ ΠΑΝΩ ΑΠ’ ΟΛΑ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
+    },
+    "ertarchive:022ed21c5bad": {
+      "name": "Ο ΦΩΤΟΓΡΑΦΟΣ ΤΟΥ ΧΩΡΙΟΥ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:0370f4ac3b5a": {
+      "name": "ΤΑ ΧΡΩΜΑΤΑ ΤΗΣ ΑΓΑΠΗΣ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:07f4bebe6d40": {
+      "name": "Η ΦΟΝΙΣΣΑ",
+      "imdb": "tt7324356",
+      "status": "mismatch",
+      "ours": 3,
+      "reason": "tt7324356: not in Cinemeta",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:0d7d92e7cb66": {
+      "name": "ΤΑ ΨΑΘΙΝΑ ΚΑΠΕΛΛΑ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:1288e49c15e3": {
+      "name": "ΑΣΤΡΟΦΕΓΓΙΑ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:195c82643072": {
+      "name": "Η ΛΥΓΕΡΗ",
+      "imdb": "tt2360217",
+      "imdbName": "Η Λυγερή",
+      "year": "1995–1995",
+      "source": "imdb-suggest",
+      "ours": 18,
+      "theirs": 18,
+      "mode": "order",
+      "status": "ok",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:24bc0db48e2e": {
+      "name": "Η ΦΑΝΕΛΑ ΜΕ ΤΟ 9",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:267c74acab4c": {
+      "name": "Η ΛΑΜΨΗ ΤΩΝ ΑΣΤΡΩΝ",
+      "imdb": "tt2354881",
+      "status": "mismatch",
+      "ours": 1,
+      "reason": "tt2354881: not in Cinemeta",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:27b0f33961b3": {
+      "name": "ΜΕΘΥΣΜΕΝΗ ΠΟΛΙΤΕΙΑ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:2ab7a9fd3787": {
+      "name": "Ο ΑΓΝΩΣΤΟΣ",
+      "imdb": "tt0292755",
+      "status": "mismatch",
+      "ours": 13,
+      "reason": "tt0292755: Cinemeta has no episodes",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:2fb51d0430a6": {
+      "name": "Η ΖΩΗ ΚΑΙ Ο ΘΑΝΑΤΟΣ ΤΟΥ ΚΑΡΑΒΕΛΑ",
+      "imdb": "tt1575268",
+      "imdbName": "Η ζωή και ο θάνατος του Καραβέλα",
+      "year": "1996–1996",
+      "source": "imdb-suggest",
+      "ours": 12,
+      "theirs": 12,
+      "mode": "order",
+      "status": "ok",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:36302cb72e02": {
+      "name": "Ο ΚΗΠΟΣ ΜΕ ΤΑ ΑΓΑΛΜΑΤΑ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:388a655af540": {
+      "name": "ΤΑ ΑΡΡΑΒΩΝΙΑΣΜΑΤΑ",
+      "imdb": "tt0287194",
+      "status": "mismatch",
+      "ours": 6,
+      "reason": "tt0287194 Τα αρραβωνιάσματα: 6 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:394b9966ce69": {
+      "name": "ΑΘΗΝΑ – ΘΕΣΣΑΛΟΝΙΚΗ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:3da540ee4226": {
+      "name": "ΙΟΛΗ",
+      "imdb": "tt4568380",
+      "imdbName": "Ιόλη",
+      "year": "1986–1986",
+      "source": "imdb-suggest",
+      "ours": 7,
+      "theirs": 7,
+      "mode": "order",
+      "status": "ok",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:3f50d4dbfc15": {
+      "name": "ΓΙΑΝΝΗΣ ΚΑΙ ΜΑΡΙΑ",
+      "imdb": "tt0481985",
+      "imdbName": "Γιάννης και Μαρία",
+      "year": "1982–1983",
+      "source": "imdb-suggest",
+      "ours": 13,
+      "theirs": 13,
+      "mode": "order",
+      "status": "ok",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:3fe6083b296a": {
+      "name": "Ο ΛΟΥΣΙΑΣ",
+      "imdb": "tt2360533",
+      "status": "mismatch",
+      "ours": 5,
+      "reason": "tt2360533: not in Cinemeta",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:45c88247feaa": {
+      "name": "Η ΔΑΣΚΑΛΑ ΜΕ ΤΑ ΧΡΥΣΑ ΜΑΤΙΑ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:4749862442a9": {
+      "name": "ΜΥΡΤΩ",
+      "imdb": "tt5162696",
+      "imdbName": "Myrto",
+      "year": "1991–1991",
+      "source": "imdb-suggest",
+      "ours": 20,
+      "theirs": 20,
+      "mode": "order",
+      "status": "ok",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:4a1590535768": {
+      "name": "ΔΙΟΔΙΑ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:50debdd5c3a7": {
+      "name": "ΠΛΑΝΗΤΗΣ ΓΗ SOS",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:53685f34ca98": {
+      "name": "ΤΟ ΜΙΝΟΡΕ ΤΗΣ ΑΥΓΗΣ",
+      "imdb": "tt0327334",
+      "imdbName": "The Minor of Dawn",
+      "year": "1983–1984",
+      "source": "wikidata",
+      "ours": 27,
+      "theirs": 27,
+      "mode": "order",
+      "status": "ok",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:63eee3799ccd": {
+      "name": "ΤΟ ΓΥΜΝΟ ΚΟΡΙΤΣΙ",
+      "imdb": "tt0871644",
+      "imdbName": "Το γυμνό κορίτσι",
+      "year": "1982–1982",
+      "source": "imdb-suggest",
+      "ours": 6,
+      "theirs": 6,
+      "mode": "order",
+      "status": "ok",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:6c30e8cb61cb": {
+      "name": "ΓΑΛΗΝΗ",
+      "imdb": "tt0810630",
+      "status": "mismatch",
+      "ours": 15,
+      "reason": "tt0810630 Galini: 15 vs 29 episodes, numbers don't line up",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:6d750702b3a0": {
+      "name": "Η ΑΝΑΓΕΝΝΗΣΗ ΕΝΟΣ ΕΘΝΟΥΣ",
+      "imdb": "tt6403620",
+      "imdbName": "I Anagennisi Enos Ethnous",
+      "year": "1990–1990",
+      "source": "imdb-suggest",
+      "ours": 15,
+      "theirs": 14,
+      "mode": "order",
+      "status": "ok",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:6d84b3221e65": {
+      "name": "ΑΚΥΒΕΡΝΗΤΕΣ ΠΟΛΙΤΕΙΕΣ",
+      "imdb": "tt0299240",
+      "imdbName": "Drifting Cities",
+      "year": "1985–1985",
+      "source": "imdb-suggest",
+      "ours": 13,
+      "theirs": 14,
+      "mode": "order",
+      "status": "ok",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:7150e392e12b": {
+      "name": "ΜΑΝΑ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:7c45a52f7aef": {
+      "name": "ΒΕΓΓΑΛΙΚΑ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:7d0aab5e432b": {
+      "name": "ΛΕΗΛΑΣΙΑ ΜΙΑΣ ΖΩΗΣ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:80f254b9f37d": {
+      "name": "ΡΟΚΚΟΣ ΧΟΪΔΑΣ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:97cea0e00d0c": {
+      "name": "ΛΟΥΝΑ ΠΑΡΚ",
+      "imdb": "tt0262167",
+      "status": "mismatch",
+      "ours": 1,
+      "reason": "tt0262167: not in Cinemeta",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:97ffc834226b": {
+      "name": "ΤΑ ΚΑΘΗΜΕΡΙΝΑ",
+      "imdb": "tt1690422",
+      "status": "mismatch",
+      "ours": 1,
+      "reason": "tt1690422: not in Cinemeta",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:9e6fcb21216d": {
+      "name": "ΚΛΕΩΝ ΚΑΙ ΝΕΛΛΗ",
+      "imdb": "tt8667640",
+      "status": "mismatch",
+      "ours": 28,
+      "reason": "tt8667640: not in Cinemeta",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:a0347c815074": {
+      "name": "ΣΑΝ ΤΑ ΤΡΕΛΛΑ ΠΟΥΛΙΑ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:a1ba421a9812": {
+      "name": "ΙΣΙΔΩΡΑ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:a7ff1fe1bd81": {
+      "name": "ΤΑ ΧΑΜΕΝΑ ΓΡΑΜΜΑΤΑ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:ab34c4b200f4": {
+      "name": "ΕΚΕΙΝΟΣ ΚΑΙ…ΕΚΕΙΝΟΣ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:b4354f676409": {
+      "name": "ΤΟ ΚΑΠΛΑΝΙ ΤΗΣ ΒΙΤΡΙΝΑΣ",
+      "imdb": "tt1409907",
+      "imdbName": "Wildcat Under Glass",
+      "year": "1990–1990",
+      "source": "wikidata",
+      "ours": 10,
+      "theirs": 10,
+      "mode": "order",
+      "status": "ok",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:bb9d87b74ba3": {
+      "name": "ΟΡΚΙΣΤΕΙΤΕ ΠΑΡΑΚΑΛΩ",
+      "imdb": "tt1315325",
+      "status": "mismatch",
+      "ours": 24,
+      "reason": "tt1315325 Ορκιστείτε παρακαλώ: 24 vs 91 episodes, numbers don't line up",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:be20e0ac4f3a": {
+      "name": "Η ΜΑΝΙΑΤΙΣΣΑ",
+      "imdb": "tt8222776",
+      "imdbName": "Η Μανιάτισσα",
+      "year": "1987–1987",
+      "source": "imdb-suggest",
+      "ours": 13,
+      "theirs": 13,
+      "mode": "order",
+      "status": "ok",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:c11782b56c22": {
+      "name": "Η ΧΑΜΕΝΗ ΑΝΟΙΞΗ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:c2018324c399": {
+      "name": "ΧΑΤΖΗΜΑΝΟΥΗΛ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:c67b13ee3877": {
+      "name": "Ο ΧΡΙΣΤΟΣ ΞΑΝΑΣΤΑΥΡΩΝΕΤΑΙ",
+      "imdb": "tt0466349",
+      "imdbName": "O Hristos xanastavronetai",
+      "year": "1975–1975",
+      "source": "wikidata",
+      "ours": 18,
+      "theirs": 18,
+      "mode": "order",
+      "status": "ok",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:c701b34c25f3": {
+      "name": "ΜΑΝΤΑΜ ΣΟΥΣΟΥ",
+      "imdb": "tt0302138",
+      "imdbName": "Madame Sousou",
+      "year": "1986–1986",
+      "source": "wikidata",
+      "ours": 26,
+      "theirs": 26,
+      "mode": "order",
+      "status": "ok",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:c70d29d0dadd": {
+      "name": "Η ΕΞΑΦΑΝΙΣΗ ΤΟΥ ΤΖΩΝ ΑΥΛΑΚΙΩΤΗ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:cc2b801d6f3b": {
+      "name": "ΕΠΙΣΤΡΟΦΗ",
+      "imdb": "tt6147806",
+      "status": "mismatch",
+      "ours": 13,
+      "reason": "tt6147806 Epistrofi: 13 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:cd2b2c416f6a": {
+      "name": "ΜΑΥΡΗ ΧΡΥΣΑΛΛΙΔΑ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:d3dac3086aea": {
+      "name": "ΓΙΑ ΜΙΑ ΚΑΙΝΟΥΡΓΙΑ ΖΩΗ",
+      "imdb": "tt1403995",
+      "status": "mismatch",
+      "ours": 11,
+      "reason": "tt1403995 Για μια καινούργια ζωή: 11 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:d718365c877c": {
+      "name": "ΦΑΝΗ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:dc699f112763": {
+      "name": "ΟΙ ΠΑΝΘΕΟΙ",
+      "imdb": "tt28326048",
+      "status": "mismatch",
+      "ours": 1,
+      "reason": "tt28326048: not in Cinemeta; tt0287257: Cinemeta has no episodes",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:e5c6cd0f2850": {
+      "name": "ΤΑ ΠΕΤΡΙΝΑ ΛΙΟΝΤΑΡΙΑ",
+      "imdb": "tt10397772",
+      "imdbName": "Τα πέτρινα λιοντάρια",
+      "year": "1993–1993",
+      "source": "imdb-suggest",
+      "ours": 8,
+      "theirs": 8,
+      "mode": "order",
+      "status": "ok",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:e8fd8dd91faa": {
+      "name": "ΛΩΞΑΝΤΡΑ",
+      "imdb": "tt0457635",
+      "imdbName": "Loxandra",
+      "year": "1980–1980",
+      "source": "wikidata",
+      "ours": 30,
+      "theirs": 30,
+      "mode": "order",
+      "status": "ok",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:e9048f2ec5d0": {
+      "name": "Η ΦΥΛΗ ΤΩΝ ΑΝΘΡΩΠΩΝ",
+      "imdb": "tt8346964",
+      "status": "mismatch",
+      "ours": 15,
+      "reason": "tt8346964: not in Cinemeta",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:ebf8af41cf1c": {
+      "name": "ΜΙΑ ΥΠΕΡΟΧΗ ΓΛΩΣΣΟΥ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:ec093fb7d1d3": {
+      "name": "Η ΚΥΡΙΑ ΝΤΟΡΕΜΙ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:ec57e09e8a77": {
+      "name": "ΜΑΓΙΚΗ ΝΥΧΤΑ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:f07100155694": {
+      "name": "Ο ΖΗΤΙΑΝΟΣ",
+      "imdb": "tt1572950",
+      "status": "mismatch",
+      "ours": 13,
+      "reason": "tt1572950: not in Cinemeta",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:f7b413173567": {
+      "name": "ΚΟΚΚΙΝΟ ΚΙΤΡΙΝΟ ΜΠΛΕ",
+      "imdb": "tt4666706",
+      "status": "mismatch",
+      "ours": 26,
+      "reason": "tt4666706: not in Cinemeta",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:f7d5f9460328": {
+      "name": "Ο ΣΥΜΒΟΛΑΙΟΓΡΑΦΟΣ",
+      "imdb": "tt0863000",
+      "status": "mismatch",
+      "ours": 20,
+      "reason": "tt0863000 The Notary: 20 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:fbbbff0ee2bd": {
+      "name": "ΑΝΑΠΟΔΑ, Τ’",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:fcd358d587a7": {
+      "name": "ΟΛΗ Η ΔΟΞΑ…ΟΛΗ Η ΧΑΡΗ…",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
+    },
+    "ertarchive:fdf8e8a74337": {
+      "name": "ΤΟ ΦΩΣ ΤΟΥ ΑΥΓΕΡΙΝΟΥ",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_165739": {
       "name": "Ποίος Ήτον ο Φονεύς του Αδελφού μου",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_170047": {
       "name": "Κρίσιμες Στιγμές",
@@ -690,20 +1225,21 @@
       "source": "imdb-suggest",
       "ours": 4,
       "theirs": 4,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_787495-1": {
       "name": "20ο Φεστιβάλ Ελληνικού Ντοκιμαντέρ Χαλκίδας",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_CERSR70": {
       "name": "CERN 70 Χρόνια – Το Ελληνικό Αποτύπωμα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_D015025": {
       "name": "Εντός Κάδρου",
@@ -711,13 +1247,13 @@
       "status": "mismatch",
       "ours": 41,
       "reason": "tt26939483: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_D015037": {
       "name": "Εκτός Σχεδίου",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018577": {
       "name": "1821, η Ελληνική Επανάσταση",
@@ -725,7 +1261,7 @@
       "status": "mismatch",
       "ours": 13,
       "reason": "tt14358454: Cinemeta has no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018584": {
       "name": "24 Ώρες στην Ελλάδα",
@@ -733,7 +1269,7 @@
       "status": "mismatch",
       "ours": 12,
       "reason": "tt8733174: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018586": {
       "name": "45 Μάστοροι 60 Μαθητάδες",
@@ -741,13 +1277,13 @@
       "status": "mismatch",
       "ours": 22,
       "reason": "tt23053814: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018606": {
       "name": "Τελευταίες Διαδρομές",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018610": {
       "name": "Ταξιδεύοντας με την Άμπρε",
@@ -759,121 +1295,121 @@
       "name": "Νότια Κορέα, Φύση και Παράδοση",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018643": {
       "name": "Ιρλανδικό Ταξίδι Γεύσης",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018661": {
       "name": "Οι Διεκδικητές",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018669": {
       "name": "Γεύση από Ιρλανδία",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018698": {
       "name": "The Evolution of Sport",
       "imdb": "tt48944353",
       "status": "mismatch",
-      "ours": 5,
+      "ours": 4,
       "reason": "tt48944353: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018734": {
       "name": "Ηρωίδες",
       "imdb": "tt4508398",
       "status": "mismatch",
       "ours": 1,
-      "reason": "tt4508398 Heroines: 1 vs 12 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt4508398 Heroines: 1 vs 12 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018739": {
       "name": "Ελπίδα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018763": {
       "name": "Γεύσεις του Ντουμπάι με τον Τζέισον Άθερτον",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018765": {
       "name": "Πρωινό στην Εξοχή με τον Τζίμι και τη Σίβι",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018766": {
       "name": "Γεύση από Φλόριντα με τον Τζίμι",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018797": {
       "name": "Μουσικά Ταξίδια",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018823": {
       "name": "Μια Φάρμα για την Οικογένεια της Αμάντα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018825": {
       "name": "Υπερτουρισμός",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018833": {
       "name": "POP HELLAS 1951-2021: Ο Τρόπος που Ζουν οι Έλληνες",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018843": {
       "name": "Έλβας: Ένα Ταξίδι στη Γερμανία",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018861": {
       "name": "Ο Δρόμος του Μεταξιού από Ψηλά",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018901": {
       "name": "Ποδηλατικές Αποδράσεις",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018929": {
       "name": "Οι 4 Εποχές της Φύσης",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018951": {
       "name": "Άγρια Ελλάδα",
       "imdb": "tt8657664",
       "status": "mismatch",
       "ours": 56,
-      "reason": "tt8657664 Άγρια Ελλάδα: 56 vs 16 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt8657664 Άγρια Ελλάδα: 56 vs 16 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018953": {
       "name": "ΑΓΡΟWEEK",
@@ -881,13 +1417,13 @@
       "status": "mismatch",
       "ours": 72,
       "reason": "tt8639012: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018962": {
       "name": "Το Αιγαίο της Ζωής μας",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018967": {
       "name": "Το Αλάτι της Γης",
@@ -895,7 +1431,7 @@
       "status": "mismatch",
       "ours": 18,
       "reason": "tt2141449: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018970": {
       "name": "Αληθινή Ζωή",
@@ -903,7 +1439,7 @@
       "status": "mismatch",
       "ours": 12,
       "reason": "tt33111263: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018974": {
       "name": "Αναζητώντας την Βερενίκη",
@@ -911,43 +1447,43 @@
       "status": "mismatch",
       "ours": 13,
       "reason": "tt4674920: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018988": {
       "name": "Ανοιχτό Βιβλίο",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018995": {
       "name": "Α.Π.Θ. Αποτυπώματα Ενός Αιώνα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS018999": {
       "name": "Διασπορά-Παροικίες-Ευεργεσία. Από το Εγώ στο Εμείς",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019002": {
       "name": "Από το Χωράφι στο Ράφι",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019032": {
       "name": "Βαλκάνια Εξπρές",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019039": {
       "name": "Βίλατζ Γιουνάιτεντ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019047": {
       "name": "Βότανα Καρποί της Γης",
@@ -955,19 +1491,19 @@
       "status": "mismatch",
       "ours": 56,
       "reason": "tt8639024: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019058": {
       "name": "Γέγονε – Μέσα στο Μουσείο",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019117": {
       "name": "Είναι στο Χέρι σου",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019159": {
       "name": "Ελλήνων Δρώμενα",
@@ -975,7 +1511,7 @@
       "status": "mismatch",
       "ours": 32,
       "reason": "tt1503035: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019163": {
       "name": "Ένα Απότομο Ξύπνημα",
@@ -983,25 +1519,25 @@
       "status": "mismatch",
       "ours": 4,
       "reason": "tt9320102: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019182": {
       "name": "Επικίνδυνες",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019185": {
       "name": "Εποχές και Συγγραφείς",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019187": {
       "name": "Η Εποχή των Εικόνων",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019207": {
       "name": "Η Ζωή Αλλιώς",
@@ -1009,7 +1545,7 @@
       "status": "mismatch",
       "ours": 79,
       "reason": "tt11714956: Cinemeta has no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019208": {
       "name": "Η Ζωή Αλλιώς - Η Καρδιά των Ελλήνων της Αμερικής σε μια Ζωή Αλλιώς",
@@ -1017,13 +1553,13 @@
       "status": "mismatch",
       "ours": 4,
       "reason": "tt11714956: Cinemeta has no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019227": {
       "name": "Θάλαττα - Τα Μυστικά του Αιγαίου",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019260": {
       "name": "Η Ιστορία των Ελληνικών Σιδηροδρόμων",
@@ -1033,8 +1569,9 @@
       "source": "imdb-suggest",
       "ours": 12,
       "theirs": 12,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019278": {
       "name": "Κάθε Τόπος και Τραγούδι",
@@ -1042,13 +1579,13 @@
       "status": "mismatch",
       "ours": 28,
       "reason": "tt1037474: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019294": {
       "name": "Κλεινόν Άστυ - Ιστορίες της Πόλης",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019296": {
       "name": "Μια Κληρονομιά",
@@ -1056,25 +1593,25 @@
       "status": "mismatch",
       "ours": 10,
       "reason": "tt2760442: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019313": {
       "name": "Κυριακή στο Χωριό Ξανά",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019321": {
       "name": "Η Λέσχη του Βιβλίου",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019364": {
       "name": "Μια Εικόνα Χίλιες Σκέψεις",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019369": {
       "name": "Σε μια Νέα Πατρίδα",
@@ -1082,7 +1619,7 @@
       "status": "mismatch",
       "ours": 12,
       "reason": "tt23839450: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019381": {
       "name": "Μνήμες Γηπέδων",
@@ -1090,7 +1627,7 @@
       "status": "mismatch",
       "ours": 99,
       "reason": "tt15727650: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019382": {
       "name": "Οι Μνήμες Πέτρωσαν Μέσα της",
@@ -1098,7 +1635,7 @@
       "status": "mismatch",
       "ours": 4,
       "reason": "tt20453116: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019384": {
       "name": "Μνήμη μου σε Λένε Πόντο",
@@ -1106,7 +1643,7 @@
       "status": "mismatch",
       "ours": 11,
       "reason": "tt2090211: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019396": {
       "name": "Μουσικές Οικογένειες",
@@ -1114,7 +1651,7 @@
       "status": "mismatch",
       "ours": 19,
       "reason": "tt16964738: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019413": {
       "name": "Νησιά στην Άκρη",
@@ -1122,13 +1659,13 @@
       "status": "mismatch",
       "ours": 17,
       "reason": "tt23061624: Cinemeta has no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019453": {
       "name": "Όψον και Ψαλμός",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019494": {
       "name": "Πράσινες Ιστορίες",
@@ -1136,7 +1673,7 @@
       "status": "mismatch",
       "ours": 28,
       "reason": "tt13898094: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019497": {
       "name": "Πρόσφυγες",
@@ -1144,7 +1681,7 @@
       "status": "mismatch",
       "ours": 2,
       "reason": "tt5020718: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019507": {
       "name": "To Ρίζωμα",
@@ -1152,25 +1689,25 @@
       "status": "mismatch",
       "ours": 13,
       "reason": "tt5060610: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019526": {
       "name": "Σπόρος",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019542": {
       "name": "Σύγχρονη Παραδοσιακή Μουσική",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019548": {
       "name": "+Άνθρωποι",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019582": {
       "name": "Τοπόσημα του 1821",
@@ -1178,90 +1715,87 @@
       "status": "mismatch",
       "ours": 12,
       "reason": "tt14339558: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS019609": {
       "name": "Τα Χρόνια της Αθωότητας",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS020276": {
       "name": "Ήχος του Βορρά",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS021280": {
       "name": "Σκανάροντας την Ιστορία",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS022171": {
       "name": "Στο Τραπέζι του Γείτονα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS022610": {
       "name": "Πλειάδες: Θύματα ενός Serial Killer",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS022638": {
       "name": "Η Ελλάδα στα Μουσεία του Κόσμου",
       "imdb": "tt49478711",
-      "imdbName": "Η Ελλάδα στα Μουσεία του Κόσμου",
-      "year": "2026–",
-      "source": "imdb-suggest",
-      "ours": 9,
-      "theirs": 7,
-      "status": "ok",
-      "checked": "2026-12-11"
+      "status": "mismatch",
+      "ours": 10,
+      "reason": "tt49478711 Η Ελλάδα στα Μουσεία του Κόσμου: 10 vs 7 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS022681": {
       "name": "Η Λίστα των Δεύτερων Ευκαιριών",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS022695": {
       "name": "Una Faccia Una Razza",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS022699": {
       "name": "360° Ρεπορτάζ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS022701": {
       "name": "Μουσικά Τοπόσημα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS022715": {
       "name": "Χίτλερ, το Ολέθριο Σφάλμα της Γερμανίας",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS022719": {
       "name": "Ρωσία, Η Θανάσιμη Εμμονή του Χίτλερ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS022723": {
       "name": "Πώς το Χρήμα Έφτιαξε τον Κόσμο",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS022748": {
       "name": "In the Arena: Serena Williams",
@@ -1269,288 +1803,293 @@
       "imdbName": "In the Arena: Serena Williams",
       "year": "2024–2024",
       "source": "imdb-suggest",
-      "ours": 8,
+      "ours": 7,
       "theirs": 8,
-      "status": "ok",
-      "checked": "2026-12-11"
+      "mode": "se",
+      "status": "low",
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS022754": {
       "name": "Λανς",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS022758": {
       "name": "Ο Τελευταίος Χορός",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS022762": {
       "name": "Backstory",
       "imdb": "tt0283707",
-      "status": "mismatch",
+      "imdbName": "Backstory",
+      "year": "2000–2005",
+      "source": "imdb-suggest",
       "ours": 1,
-      "reason": "tt0283707 Backstory: 1 vs 54 episodes; tt10795746: not in Cinemeta",
-      "checked": "2026-12-11"
+      "theirs": 54,
+      "mode": "se",
+      "status": "low",
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_DS022769": {
       "name": "Celtics / Lakers: Best of Enemies",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KERSR01": {
       "name": "Το Αίνιγμα της Κέρου",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011227": {
       "name": "Οι Υδάτινες Περιπέτειες του Άντι",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011229": {
       "name": "Οι Περιπέτειες Σαφάρι του Άντι",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011230": {
       "name": "Άννα Αφάνα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011230WW": {
       "name": "Άννα Αφάνα - Xmas",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011231": {
       "name": "Ατλέτικους",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011234": {
       "name": "Το Αγόρι και ο Δράκος",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011237": {
       "name": "Χρωματοκυβάκια",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011238": {
       "name": "Τα Μυστικά της Αβύσσου",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011242": {
       "name": "Φλουπαλού",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011245": {
       "name": "Ομάδα Πτήσης",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011246": {
       "name": "Xάπι, το Σκαντζοχοιράκι",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011247": {
       "name": "Γεια σου, Ντάγκι",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011249": {
       "name": "Αν Ήμουν Ζώο",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011250": {
       "name": "Τζότζο και Γιαγιάκα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011250WW": {
       "name": "Τζότζο και Γιαγιάκα - Xmas",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011254": {
       "name": "Το Καφέ Αρκουδάκι",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011257": {
       "name": "Λόιντ ο… Μύγας",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011258": {
       "name": "Ο Λούι Ζωγραφίζει",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011258WW": {
       "name": "Ο Λούι Ζωγραφίζει - Xmas",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011259": {
       "name": "Ο Λούι Κατασκευάζει",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011259WW": {
       "name": "O Λούι Κατασκευάζει - Xmas",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011261": {
       "name": "Τα Παραμύθια του Λουπέν",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011263": {
       "name": "Μάνιμο",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011265": {
       "name": "Μολάνγκ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011265WW": {
       "name": "Μολάνγκ - Xmas",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011266": {
       "name": "Μουκ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011267": {
       "name": "Ο Κύριος Μαγκού",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011267WW": {
       "name": "Ο Κύριος Μαγκού - Xmas",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011268": {
       "name": "Αριθμοκυβάκια",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011269": {
       "name": "Πόρτο Χαρτί",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011270": {
       "name": "Πάπρικα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011271": {
       "name": "Πιράτα και Καπιτάνο",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011272": {
       "name": "Χάρτινη Πόλη",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011272WW": {
       "name": "Χάρτινη Πόλη - Xmas",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011273": {
       "name": "Σούπερ Μούργοι",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011279": {
       "name": "Σον, το Πρόβατο",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011286WW": {
       "name": "Τα Φορτηγάκια - Xmas",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011288": {
       "name": "Ζιγκ και Σάρκο",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011290": {
       "name": "Ανακαλύπτοντας τον Κόσμο",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011294": {
       "name": "Ο Γύρος του Κόσμου με 80 Βιβλία",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011312": {
       "name": "Καλώς τα Παιδιά",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011314": {
       "name": "Το Καπλάνι της Βιτρίνας",
@@ -1560,108 +2099,109 @@
       "source": "wikidata",
       "ours": 10,
       "theirs": 10,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011319": {
       "name": "Ο Κήπος με τ'Αγάλματα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011329": {
       "name": "Του Κουτιού τα Παραμύθια",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011339": {
       "name": "Ο Παραμυθάς",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011347": {
       "name": "Σεφ Πάστα Βράστα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011352": {
       "name": "Τοκ - Τοκ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011354": {
       "name": "Φρουτοπία",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011420": {
       "name": "Αστέρια του Πάγου",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS011443": {
       "name": "Η Κοιλάδα των Μούμιν",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS015095": {
       "name": "Μια Φορά και έναν Καιρό...Ήταν ο Άνθρωπος",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS015169": {
       "name": "Φωτεινός Ρέι",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS015179": {
       "name": "Το Πρόβατο-Καρατέκα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_KS015231": {
       "name": "Τα Μικροπλασματάκια",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_LS025277": {
       "name": "Καλημέρα Είπαμε;",
       "imdb": "tt33505125",
       "status": "mismatch",
-      "ours": 4,
+      "ours": 3,
       "reason": "tt33505125: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_LS025287": {
       "name": "Νωρίς - Νωρίς",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_LS029017": {
       "name": "mindZet",
       "imdb": "tt39519364",
       "status": "mismatch",
-      "ours": 76,
+      "ours": 77,
       "reason": "tt39519364: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053689": {
       "name": "100 Χρόνια Ελληνική Δισκογραφία",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053703": {
       "name": "300...και Δύο",
@@ -1669,7 +2209,7 @@
       "status": "mismatch",
       "ours": 12,
       "reason": "tt19894894: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053722": {
       "name": "Archie",
@@ -1679,8 +2219,9 @@
       "source": "imdb-suggest",
       "ours": 4,
       "theirs": 4,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053727": {
       "name": "Art Week",
@@ -1688,21 +2229,21 @@
       "status": "mismatch",
       "ours": 28,
       "reason": "tt8647002: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053733": {
       "name": "Auto Moto",
       "imdb": "tt0956046",
       "status": "mismatch",
-      "ours": 39,
-      "reason": "tt0956046 Automoto: 39 vs 167 episodes",
-      "checked": "2026-12-11"
+      "ours": 40,
+      "reason": "tt0956046 Automoto: 40 vs 167 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053759": {
       "name": "Οι Άγγελοι του Τσάρλι",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053799": {
       "name": "f+ΖΗΝ",
@@ -1710,7 +2251,7 @@
       "status": "mismatch",
       "ours": 13,
       "reason": "tt41930114: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053803": {
       "name": "Fallen",
@@ -1720,40 +2261,45 @@
       "source": "imdb-suggest",
       "ours": 6,
       "theirs": 8,
+      "mode": "order",
       "status": "low",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053806": {
       "name": "15-0",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053811": {
       "name": "Francis, the Jesuit",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053813": {
       "name": "Όλα για την Ανιές",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053823": {
       "name": "Hart to Hart",
       "imdb": "tt0078622",
-      "status": "mismatch",
+      "imdbName": "Hart to Hart",
+      "year": "1979–1984",
+      "source": "imdb-suggest",
       "ours": 1,
-      "reason": "tt0078622 Hart to Hart: 1 vs 110 episodes",
-      "checked": "2026-12-11"
+      "theirs": 110,
+      "mode": "se",
+      "status": "low",
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053839": {
       "name": "KooKooLand",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053881": {
       "name": "Musikology",
@@ -1761,33 +2307,37 @@
       "status": "mismatch",
       "ours": 24,
       "reason": "tt31069312: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053882": {
       "name": "Η Υπέροχη Φίλη μου",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053902": {
       "name": "Peaky Blinders",
       "imdb": "tt2442560",
-      "status": "mismatch",
+      "imdbName": "Peaky Blinders",
+      "year": "2013–2022",
+      "source": "imdb-suggest",
       "ours": 5,
-      "reason": "tt2442560 Peaky Blinders: 5 vs 36 episodes",
-      "checked": "2026-12-11"
+      "theirs": 36,
+      "mode": "se",
+      "status": "low",
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053904": {
       "name": "Φόνοι στη Γένοβα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053906": {
       "name": "Η Προβλήτα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053929": {
       "name": "Sing the Spot - Τραγούδια με Θέα",
@@ -1795,19 +2345,19 @@
       "status": "mismatch",
       "ours": 12,
       "reason": "tt15762278: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053938": {
       "name": "#STArt",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053969": {
       "name": "Ταξίδια με την Αγκάθα Κρίστι και τον Πουαρό",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053975": {
       "name": "Van life - Η Ζωή Έξω",
@@ -1817,14 +2367,15 @@
       "source": "imdb-suggest",
       "ours": 18,
       "theirs": 18,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS053984": {
       "name": "Η Μέθοδος Wagner",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054002": {
       "name": "Η Αγάπη Άργησε μια Μέρα",
@@ -1834,8 +2385,9 @@
       "source": "imdb-suggest",
       "ours": 18,
       "theirs": 18,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054003": {
       "name": "Αγάπη Παράνομη",
@@ -1845,8 +2397,9 @@
       "source": "wikidata",
       "ours": 6,
       "theirs": 6,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054018": {
       "name": "Ακρίτες",
@@ -1854,7 +2407,7 @@
       "status": "mismatch",
       "ours": 8,
       "reason": "tt26224372: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054021": {
       "name": "Ακυβέρνητες Πολιτείες",
@@ -1864,8 +2417,9 @@
       "source": "imdb-suggest",
       "ours": 12,
       "theirs": 14,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054065": {
       "name": "Απαραίτητο Φως",
@@ -1875,20 +2429,21 @@
       "source": "imdb-suggest",
       "ours": 8,
       "theirs": 8,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054067": {
       "name": "Από Ήλιο σε Ήλιο",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054089": {
       "name": "Αρχελάου 5",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054093": {
       "name": "Ασθενείς και Οδοιπόροι",
@@ -1898,26 +2453,27 @@
       "source": "imdb-suggest",
       "ours": 20,
       "theirs": 20,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054099": {
       "name": "Αστροφεγγιά",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054106": {
       "name": "Αύριο",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054131": {
       "name": "Βραδιά Επιθεώρησης",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054134": {
       "name": "Το Βραχιόλι της Φωτιάς",
@@ -1925,7 +2481,7 @@
       "status": "mismatch",
       "ours": 8,
       "reason": "tt23805368: Cinemeta has no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054146": {
       "name": "Για τα Πανηγύρια",
@@ -1933,19 +2489,19 @@
       "status": "mismatch",
       "ours": 20,
       "reason": "tt40655532: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054174": {
       "name": "Τα Δελφινάκια του Αμβρακικού",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054195": {
       "name": "Η Δική μας Μεταπολίτευση",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054200": {
       "name": "Το Δίκτυο",
@@ -1953,13 +2509,13 @@
       "status": "mismatch",
       "ours": 12,
       "reason": "tt15765180: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054205": {
       "name": "Το Δίχτυ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054220": {
       "name": "Εθνικές Εκλογές 1974-2019",
@@ -1967,13 +2523,13 @@
       "status": "mismatch",
       "ours": 12,
       "reason": "tt35837732: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054239": {
       "name": "Εκπομπές που Αγάπησα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054277": {
       "name": "Βαρδιάνος στα Σπόρκα",
@@ -1981,13 +2537,13 @@
       "status": "mismatch",
       "ours": 4,
       "reason": "tt15398788: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054283": {
       "name": "Εμείς και ο Μπλε Πλανήτης",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054309": {
       "name": "Έξι Νύχτες στην Ακρόπολη",
@@ -1997,14 +2553,15 @@
       "source": "wikidata",
       "ours": 6,
       "theirs": 5,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054329": {
       "name": "Έρημη Χώρα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054349": {
       "name": "Ζακέτα να Πάρεις",
@@ -2014,8 +2571,9 @@
       "source": "wikidata",
       "ours": 38,
       "theirs": 38,
+      "mode": "abs",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054352": {
       "name": "Ζήτω το Ελληνικό Τραγούδι",
@@ -2025,8 +2583,9 @@
       "source": "imdb-suggest",
       "ours": 18,
       "theirs": 18,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054368": {
       "name": "Ηλέκτρα",
@@ -2036,20 +2595,21 @@
       "source": "wikidata",
       "ours": 490,
       "theirs": 490,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054395": {
       "name": "Ο Θησαυρός της Βαγίας",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054430": {
       "name": "Καλά θα Πάει κι Αυτό",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054439": {
       "name": "Τα Καλύτερά μας Χρόνια",
@@ -2059,8 +2619,9 @@
       "source": "wikidata",
       "ours": 168,
       "theirs": 170,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054443": {
       "name": "Κάνε ότι Κοιμάσαι",
@@ -2068,7 +2629,7 @@
       "status": "mismatch",
       "ours": 128,
       "reason": "tt22036944: Cinemeta has no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054449": {
       "name": "Καρτ Ποστάλ",
@@ -2078,8 +2639,9 @@
       "source": "wikidata",
       "ours": 12,
       "theirs": 12,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054450": {
       "name": "Καρυωτάκης",
@@ -2089,8 +2651,9 @@
       "source": "wikidata",
       "ours": 20,
       "theirs": 20,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054455": {
       "name": "Κάτι Γλυκό",
@@ -2098,7 +2661,7 @@
       "status": "mismatch",
       "ours": 40,
       "reason": "tt15752792: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054458": {
       "name": "Κεραία",
@@ -2106,7 +2669,7 @@
       "status": "mismatch",
       "ours": 89,
       "reason": "tt14708792: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054464": {
       "name": "Κι Όμως Είμαι Ακόμα Εδώ",
@@ -2116,20 +2679,21 @@
       "source": "wikidata",
       "ours": 50,
       "theirs": 50,
+      "mode": "abs",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054485": {
       "name": "Η Κυρία Ντορεμί",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054491": {
       "name": "Λάχανα και Χάχανα – Κλικ στη Λαχανοχαχανοχώρα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054506": {
       "name": "Λούφα και Παραλλαγή",
@@ -2139,8 +2703,9 @@
       "source": "wikidata",
       "ours": 46,
       "theirs": 46,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054510": {
       "name": "Λωξάντρα",
@@ -2150,14 +2715,15 @@
       "source": "wikidata",
       "ours": 30,
       "theirs": 30,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054511": {
       "name": "Μα πώς Φτιάχνεται;",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054515": {
       "name": "Μαμά στα Κρυφά",
@@ -2167,8 +2733,9 @@
       "source": "imdb-suggest",
       "ours": 30,
       "theirs": 30,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054516": {
       "name": "Μαμά-δες",
@@ -2176,7 +2743,7 @@
       "status": "mismatch",
       "ours": 40,
       "reason": "tt13301330: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054522": {
       "name": "Μαντάμ Σουσού",
@@ -2186,22 +2753,23 @@
       "source": "wikidata",
       "ours": 26,
       "theirs": 26,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054523": {
       "name": "Μαντώ Μαυρογένους",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054525": {
       "name": "Μαρία Δημάδη",
       "imdb": "tt8839402",
       "status": "mismatch",
       "ours": 7,
-      "reason": "tt8839402 Maria Dimadi: 7 vs 1 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt8839402 Maria Dimadi: 7 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054526": {
       "name": "Η Μαρία που Έγινε Κάλλας",
@@ -2211,14 +2779,15 @@
       "source": "wikidata",
       "ours": 10,
       "theirs": 10,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054530": {
       "name": "Μαύρη Χρυσαλλίδα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054542": {
       "name": "Η Μεγάλη Χίμαιρα",
@@ -2228,14 +2797,15 @@
       "source": "wikidata",
       "ours": 6,
       "theirs": 6,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054577": {
       "name": "Μια Νύχτα του Αυγούστου",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054580": {
       "name": "Μικρά Βιβλία Μεγάλες Ιδέες",
@@ -2243,7 +2813,7 @@
       "status": "mismatch",
       "ours": 12,
       "reason": "tt15765548: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054593": {
       "name": "Το Μινόρε της Αυγής",
@@ -2253,8 +2823,9 @@
       "source": "wikidata",
       "ours": 27,
       "theirs": 27,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054625": {
       "name": "Μουσικό Κουτί",
@@ -2262,7 +2833,7 @@
       "status": "mismatch",
       "ours": 116,
       "reason": "tt13405452: Cinemeta has no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054628": {
       "name": "Μπαμπά-δες",
@@ -2270,13 +2841,13 @@
       "status": "mismatch",
       "ours": 39,
       "reason": "tt29245592: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054631": {
       "name": "Μπορώ κι Εγώ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054654": {
       "name": "Τα Νούμερα",
@@ -2286,14 +2857,15 @@
       "source": "imdb-suggest",
       "ours": 24,
       "theirs": 24,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054659": {
       "name": "Νύχτα Στάσου",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054670": {
       "name": "Ό,τι Αξίζει",
@@ -2301,7 +2873,7 @@
       "status": "mismatch",
       "ours": 46,
       "reason": "tt38681757: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054698": {
       "name": "Ο Όρκος",
@@ -2311,8 +2883,9 @@
       "source": "imdb-suggest",
       "ours": 36,
       "theirs": 36,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054699": {
       "name": "Τα Ορφανά του 1821: Ιστορίες Αμερικανικού Φιλελληνισμού",
@@ -2320,18 +2893,19 @@
       "status": "mismatch",
       "ours": 11,
       "reason": "tt15029270: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054711": {
       "name": "Το Παιδί",
       "imdb": "tt38362058",
-      "imdbName": "To Paidi",
+      "imdbName": "The Child",
       "year": "2025–2026",
       "source": "imdb-suggest",
       "ours": 150,
       "theirs": 150,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054713": {
       "name": "Τα Παιδιά της Νιόβης - Η Σειρά",
@@ -2341,38 +2915,39 @@
       "source": "wikidata",
       "ours": 38,
       "theirs": 38,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054715": {
       "name": "Η Ζωή και το Έργο του Γέροντα Παΐσιου",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054718": {
       "name": "Τα Παλιόπαιδα τα Ατίθασα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054732": {
       "name": "Η Παραλία",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054741": {
       "name": "#Παρέα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054750": {
       "name": "Πόλεις",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054766": {
       "name": "Πλάνα με Ουρά",
@@ -2380,7 +2955,7 @@
       "status": "mismatch",
       "ours": 81,
       "reason": "tt13301530: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054784": {
       "name": "ΠΟΠ Μαγειρική",
@@ -2388,33 +2963,33 @@
       "status": "mismatch",
       "ours": 256,
       "reason": "tt12380820: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054801": {
       "name": "Πρόσωπα",
       "imdb": "tt12316780",
       "status": "mismatch",
       "ours": 12,
-      "reason": "tt12316780 Prosopa: 12 vs 1 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt12316780 Prosopa: 12 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054810": {
       "name": "Πρωίαν σε Είδον",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054821": {
       "name": "Ραντεβού... στην Ευρώπη, με την Επιστήμη Μπινάζη",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054839": {
       "name": "Σε Ξένα Χέρια",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054860": {
       "name": "Στα Σύρματα",
@@ -2424,8 +2999,9 @@
       "source": "imdb-suggest",
       "ours": 25,
       "theirs": 25,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054871": {
       "name": "Στην Πίεση",
@@ -2433,19 +3009,19 @@
       "status": "mismatch",
       "ours": 80,
       "reason": "tt38573726: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054876": {
       "name": "Στο Κάμπινγκ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054880Z": {
       "name": "Στούντιο 4",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054881": {
       "name": "Στους Δρόμους των Ελλήνων",
@@ -2453,15 +3029,15 @@
       "status": "mismatch",
       "ours": 10,
       "reason": "tt27478258: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054887": {
       "name": "Ο Συμβολαιογράφος",
       "imdb": "tt0863000",
       "status": "mismatch",
       "ours": 20,
-      "reason": "tt0863000 The Notary: 20 vs 1 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt0863000 The Notary: 20 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054939": {
       "name": "Η Τούρτα της Μαμάς",
@@ -2471,8 +3047,9 @@
       "source": "wikidata",
       "ours": 61,
       "theirs": 62,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054947": {
       "name": "3ος Όροφος",
@@ -2482,8 +3059,9 @@
       "source": "wikidata",
       "ours": 60,
       "theirs": 60,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054960": {
       "name": "Ύστερα Ήρθαν οι Μέλισσες",
@@ -2493,14 +3071,15 @@
       "source": "wikidata",
       "ours": 18,
       "theirs": 18,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054962": {
       "name": "Η Φανέλα με το Νο9",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054973": {
       "name": "Φλόγα και Άνεμος",
@@ -2510,8 +3089,9 @@
       "source": "wikidata",
       "ours": 12,
       "theirs": 12,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054978": {
       "name": "Φτάσαμε",
@@ -2519,7 +3099,7 @@
       "status": "mismatch",
       "ours": 76,
       "reason": "tt29280114: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS054993": {
       "name": "Χαιρέτα μου τον Πλάτανο",
@@ -2529,8 +3109,9 @@
       "source": "wikidata",
       "ours": 510,
       "theirs": 510,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS055001": {
       "name": "Οι Κυρίες του Ρεμπέτικου",
@@ -2538,7 +3119,7 @@
       "status": "mismatch",
       "ours": 8,
       "reason": "tt40286283: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS055009": {
       "name": "Ο Χριστός Ξανασταυρώνεται",
@@ -2548,52 +3129,53 @@
       "source": "wikidata",
       "ours": 18,
       "theirs": 18,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS055027": {
       "name": "Χωρίς Πυξίδα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS055031": {
       "name": "Ο Ψεύτης Παππούς",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS055039": {
       "name": "Ώρα Χορού",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS055336": {
       "name": "TV Land",
       "imdb": "tt47660450",
       "status": "mismatch",
-      "ours": 17,
+      "ours": 18,
       "reason": "tt47660450: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS055380": {
       "name": "Άιντε Βαλκάνια",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS056789": {
       "name": "Θάλασσες μας Χώρισαν",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS057053": {
       "name": "Ο Όρκος ΙΙ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS057243": {
       "name": "Το Τελευταίο Νησί",
@@ -2603,28 +3185,29 @@
       "source": "wikidata",
       "ours": 30,
       "theirs": 30,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS057888": {
       "name": "Ένας κι Ένας",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS058420": {
       "name": "Cool Crips on Tour",
       "imdb": "tt49478631",
       "status": "mismatch",
-      "ours": 9,
+      "ours": 10,
       "reason": "tt49478631: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS058425": {
       "name": "Προσκύνημα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS058438": {
       "name": "Στον Καθρέφτη της Ιστορίας",
@@ -2632,13 +3215,13 @@
       "status": "mismatch",
       "ours": 12,
       "reason": "tt50589235: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS058440": {
       "name": "Όσα Φέρνει η Μνήμη",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS058447": {
       "name": "Προσωπικές Διαδρομές",
@@ -2646,7 +3229,7 @@
       "status": "mismatch",
       "ours": 8,
       "reason": "tt49479228: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS058461": {
       "name": "Bergerac",
@@ -2656,42 +3239,51 @@
       "source": "imdb-suggest",
       "ours": 12,
       "theirs": 12,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS058465": {
       "name": "All-Round Champion",
       "imdb": "tt11790082",
-      "status": "mismatch",
-      "ours": 9,
-      "reason": "tt11790082 All-Round Champion: 9 vs 67 episodes",
-      "checked": "2026-12-11"
+      "imdbName": "All-Round Champion",
+      "year": "2020–",
+      "source": "imdb-suggest",
+      "ours": 8,
+      "theirs": 67,
+      "mode": "se",
+      "status": "low",
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS058481": {
       "name": "The Immortal",
       "imdb": "tt0248644",
-      "status": "mismatch",
+      "imdbName": "The Immortal",
+      "year": "2000–2001",
+      "source": "imdb-suggest",
       "ours": 8,
-      "reason": "tt0248644 The Immortal: 8 vs 23 episodes; tt0065303 The Immortal: 8 vs 15 episodes",
-      "checked": "2026-12-11"
+      "theirs": 23,
+      "mode": "se",
+      "status": "low",
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS058493": {
       "name": "Πράκτορας Χάμιλτον",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS058495": {
       "name": "Σίνταρ Κόουβ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS058506": {
       "name": "Η Μοδίστρα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS058510": {
       "name": "Κουτσουπιές",
@@ -2701,32 +3293,33 @@
       "source": "imdb-suggest",
       "ours": 50,
       "theirs": 50,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS058528": {
       "name": "Ο Πύργος του Ντάουντον",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS058562": {
       "name": "ΜαγειριKidz",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS058566": {
       "name": "100 Χρόνια Ακαδημία Αθηνών: Σημειώσεις για το Σήμερα και το Αύριο",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "ertflix:ERT_PS058585": {
       "name": "ΣΚ Μαζί",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:1110551:to-nayagio": {
       "name": "Το Ναυάγιο",
@@ -2736,8 +3329,9 @@
       "source": "wikidata",
       "ours": 115,
       "theirs": 116,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:1135061:famagusta": {
       "name": "Famagusta",
@@ -2747,8 +3341,9 @@
       "source": "wikidata",
       "ours": 24,
       "theirs": 24,
+      "mode": "abs",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:135359:kato-partali": {
       "name": "Κάτω Παρτάλι",
@@ -2758,8 +3353,9 @@
       "source": "wikidata",
       "ours": 29,
       "theirs": 29,
+      "mode": "abs",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:1356374:ethniki-ellados": {
       "name": "Εθνική Ελλάδος",
@@ -2769,14 +3365,15 @@
       "source": "wikidata",
       "ours": 15,
       "theirs": 15,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:142326:sxedon-enilikes": {
       "name": "Σχεδόν Ενήλικες",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:1575476:treis-xarites": {
       "name": "Οι Τρεις Χάριτες",
@@ -2786,16 +3383,15 @@
       "source": "wikidata",
       "ours": 90,
       "theirs": 89,
+      "mode": "abs",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:1618499:tampou": {
       "name": "Ταμπού",
-      "imdb": "tt0299395",
-      "status": "mismatch",
-      "ours": 48,
-      "reason": "tt0299395 Tabou: 48 vs 1 episodes",
-      "checked": "2026-12-11"
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
     },
     "megatv:1619195:exo-paidia": {
       "name": "Έχω Παιδιά",
@@ -2805,8 +3401,9 @@
       "source": "wikidata",
       "ours": 104,
       "theirs": 104,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:1902377:hotel-elvira": {
       "name": "HOTEΛ EΛVIRA",
@@ -2816,8 +3413,9 @@
       "source": "imdb-suggest",
       "ours": 28,
       "theirs": 28,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:1905680:oi-athooi": {
       "name": "Οι Αθώοι",
@@ -2827,8 +3425,9 @@
       "source": "wikidata",
       "ours": 16,
       "theirs": 16,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:202020:eksapsi-nea-seira": {
       "name": "Εξαψη",
@@ -2838,14 +3437,15 @@
       "source": "wikidata",
       "ours": 72,
       "theirs": 72,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:2124121:mia-nyxta-mono": {
       "name": "Μια Νύχτα Μόνο",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:2427394:kampingk": {
       "name": "Κάμπινγκ",
@@ -2855,26 +3455,27 @@
       "source": "wikidata",
       "ours": 29,
       "theirs": 27,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:2430247:dyo-mayra-poukamisa": {
       "name": "Δυο Μαύρα Πουκάμισα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:2483620:ntanta-tis-geitonias-erxetai": {
       "name": "Νταντά της Γειτονιάς",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:2529859:sygkrousi": {
       "name": "Σύγκρουση",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:272394:siopilos-dromos": {
       "name": "Σιωπηλός Δρόμος",
@@ -2884,8 +3485,9 @@
       "source": "wikidata",
       "ours": 13,
       "theirs": 13,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:414896:o-kakos-vezyris": {
       "name": "Ο Κακός Βεζύρης",
@@ -2895,14 +3497,15 @@
       "source": "imdb-suggest",
       "ours": 26,
       "theirs": 26,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:42594:emeis-kai-emeis-2": {
       "name": "Εμείς και Εμείς",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:42610:enas-minas-kai-kati-2": {
       "name": "Ένας Μήνας και Κάτι",
@@ -2912,8 +3515,9 @@
       "source": "wikidata",
       "ours": 25,
       "theirs": 25,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:42614:kai-pali-filoi-2": {
       "name": "Και Πάλι Φίλοι",
@@ -2923,8 +3527,9 @@
       "source": "imdb-suggest",
       "ours": 34,
       "theirs": 34,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:42618:metra-stigmes-2": {
       "name": "Μετράω Στιγμές",
@@ -2934,8 +3539,9 @@
       "source": "imdb-suggest",
       "ours": 30,
       "theirs": 30,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:42624:tilempora-2": {
       "name": "Τηλεμπόρα",
@@ -2945,8 +3551,9 @@
       "source": "wikidata",
       "ours": 32,
       "theirs": 32,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:42628:me-duo-mamades-2": {
       "name": "Με Δύο Μαμάδες",
@@ -2956,8 +3563,9 @@
       "source": "wikidata",
       "ours": 26,
       "theirs": 26,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:42630:esu-ftais-2": {
       "name": "Εσύ Φταίς",
@@ -2967,14 +3575,15 @@
       "source": "wikidata",
       "ours": 33,
       "theirs": 33,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:42634:singles-2-1-2-2": {
       "name": "Singles 2 1/2",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:42636:ixni-2": {
       "name": "Ιχνη",
@@ -2984,14 +3593,15 @@
       "source": "wikidata",
       "ours": 25,
       "theirs": 25,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:42638:me-thea-sto-pelago-2": {
       "name": "Με Θέα το Πέλαγο",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:42646:kapou-se-kser-2": {
       "name": "Κάπου σε Ξέρω",
@@ -3001,22 +3611,27 @@
       "source": "imdb-suggest",
       "ours": 20,
       "theirs": 20,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:42682:singles-3-2": {
       "name": "Singles 3",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:42746:ta-mustika-tis-edem-2": {
       "name": "Τα Μυστικά της Εδέμ",
       "imdb": "tt1296525",
-      "status": "mismatch",
+      "imdbName": "The Secrets of Edem",
+      "year": "2008–2011",
+      "source": "wikidata",
       "ours": 480,
-      "reason": "tt1296525 The Secrets of Edem: 480 vs 625 episodes",
-      "checked": "2026-12-11"
+      "theirs": 625,
+      "mode": "abs",
+      "status": "ok",
+      "checked": "2026-12-13"
     },
     "megatv:42749:l-a-p-d": {
       "name": "L.A.P.D.",
@@ -3026,8 +3641,9 @@
       "source": "wikidata",
       "ours": 52,
       "theirs": 52,
+      "mode": "abs",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:42757:poios-mas-pianei-2": {
       "name": "Ποιος Μας Πιάνει!",
@@ -3037,8 +3653,9 @@
       "source": "wikidata",
       "ours": 16,
       "theirs": 16,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:42825:mega-sex-kleise-ta-matia-2": {
       "name": "Κλείσε τα Μάτια",
@@ -3048,8 +3665,9 @@
       "source": "wikidata",
       "ours": 31,
       "theirs": 31,
+      "mode": "abs",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:42911:asunitheis-upoptoi-2": {
       "name": "Ασυνήθεις Υποπτοι",
@@ -3059,8 +3677,9 @@
       "source": "wikidata",
       "ours": 35,
       "theirs": 35,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:42918:o-megalos-thumos": {
       "name": "Ο Μεγάλος Θυμός",
@@ -3070,8 +3689,9 @@
       "source": "imdb-suggest",
       "ours": 26,
       "theirs": 26,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:42930:agria-paidia-2": {
       "name": "Άγρια Παιδιά",
@@ -3081,8 +3701,9 @@
       "source": "imdb-suggest",
       "ours": 20,
       "theirs": 20,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:42963:latremenoi-mou-geitones": {
       "name": "Λατρεμένοι μου Γείτονες",
@@ -3092,8 +3713,9 @@
       "source": "wikidata",
       "ours": 53,
       "theirs": 53,
+      "mode": "abs",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43063:irthe-ki-edese-2": {
       "name": "Ηρθε κι Εδεσε",
@@ -3103,8 +3725,9 @@
       "source": "wikidata",
       "ours": 28,
       "theirs": 28,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43091:gi-kai-ouranos-2": {
       "name": "ΓΗ ΚΑΙ ΟΥΡΑΝΟΣ",
@@ -3112,7 +3735,7 @@
       "status": "mismatch",
       "ours": 0,
       "reason": "we have no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43098:eisai-to-tairi-mou-2": {
       "name": "Είσαι το Ταίρι μου",
@@ -3122,8 +3745,9 @@
       "source": "wikidata",
       "ours": 30,
       "theirs": 30,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43100:xara-agnoeitai-2": {
       "name": "Χαρά Αγνοείται",
@@ -3133,14 +3757,15 @@
       "source": "wikidata",
       "ours": 20,
       "theirs": 20,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43102:oi-andres-den-uparxoun-pia-2": {
       "name": "Οι Άνδρες δεν Υπάρχουν Πια",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43109:skulisia-zi-2": {
       "name": "Σκυλίσια Ζωή",
@@ -3150,8 +3775,9 @@
       "source": "imdb-suggest",
       "ours": 21,
       "theirs": 21,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43113:amarties-gonen-2": {
       "name": "Αμαρτίες Γονέων",
@@ -3161,8 +3787,9 @@
       "source": "imdb-suggest",
       "ours": 29,
       "theirs": 29,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43117:apostasi-anapnois-2": {
       "name": "Απόσταση Αναπνοής",
@@ -3172,8 +3799,9 @@
       "source": "wikidata",
       "ours": 32,
       "theirs": 32,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43129:epafi-2": {
       "name": "Επαφή",
@@ -3183,8 +3811,9 @@
       "source": "imdb-suggest",
       "ours": 28,
       "theirs": 28,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43131:mpelades-gia-duo-2": {
       "name": "Μπελάδες για Δύο",
@@ -3194,14 +3823,15 @@
       "source": "wikidata",
       "ours": 26,
       "theirs": 26,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43157:venteta": {
       "name": "Βεντέτα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43158:fugame": {
       "name": "Φύγαμε",
@@ -3211,8 +3841,9 @@
       "source": "imdb-suggest",
       "ours": 14,
       "theirs": 14,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43168:mikromesaioi-2": {
       "name": "Οι Μικρομεσαίοι",
@@ -3222,8 +3853,9 @@
       "source": "wikidata",
       "ours": 40,
       "theirs": 40,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43183:skorpios-2": {
       "name": "Σκορπιός",
@@ -3233,8 +3865,9 @@
       "source": "imdb-suggest",
       "ours": 20,
       "theirs": 20,
+      "mode": "abs",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43200:maria-i-asximi": {
       "name": "Μαρία η Άσχημη",
@@ -3244,8 +3877,9 @@
       "source": "wikidata",
       "ours": 299,
       "theirs": 301,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43202:savvatogennimenes": {
       "name": "Σαββατογεννημένες",
@@ -3255,8 +3889,9 @@
       "source": "wikidata",
       "ours": 33,
       "theirs": 33,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43205:mpampa-min-trexeis": {
       "name": "Μπαμπά μην Τρέχεις",
@@ -3266,8 +3901,9 @@
       "source": "wikidata",
       "ours": 28,
       "theirs": 28,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43207:peninta-peninta": {
       "name": "Πενήντα Πενήντα",
@@ -3277,8 +3913,9 @@
       "source": "wikidata",
       "ours": 81,
       "theirs": 81,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43210:retire": {
       "name": "Το Ρετιρέ",
@@ -3288,8 +3925,9 @@
       "source": "wikidata",
       "ours": 84,
       "theirs": 84,
+      "mode": "abs",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43217:poluthrona-gia-treis": {
       "name": "Πολυθρόνα για Τρείς",
@@ -3299,8 +3937,9 @@
       "source": "imdb-suggest",
       "ours": 20,
       "theirs": 20,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43222:alma-limpre": {
       "name": "Άλμα Λίμπρε",
@@ -3310,16 +3949,17 @@
       "source": "imdb-suggest",
       "ours": 20,
       "theirs": 20,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43225:vera-sto-deksi": {
       "name": "Βέρα στο Δεξί",
       "imdb": "tt0433512",
       "status": "mismatch",
       "ours": 480,
-      "reason": "tt0433512 Vera sto dexi: 480 vs 623 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt0433512 Vera sto dexi: 480 vs 623 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "megatv:43226:to-kokkino-dmatio": {
       "name": "Το Κόκκινο Δωμάτιο",
@@ -3329,8 +3969,9 @@
       "source": "wikidata",
       "ours": 81,
       "theirs": 81,
+      "mode": "abs",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43228:kati-trexei-me-tous-dipla": {
       "name": "Κάτι Τρέχει με τους Δίπλα",
@@ -3340,8 +3981,9 @@
       "source": "wikidata",
       "ours": 27,
       "theirs": 27,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43229:safe-sex": {
       "name": "Safe Sex",
@@ -3351,16 +3993,17 @@
       "source": "wikidata",
       "ours": 56,
       "theirs": 58,
+      "mode": "abs",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43231:oi-atairiastoi": {
       "name": "Οι Αταίριαστοι",
       "imdb": "tt0495248",
       "status": "mismatch",
       "ours": 37,
-      "reason": "tt0495248 Oi Atairiastoi: 37 vs 32 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt0495248 Oi Atairiastoi: 37 vs 32 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "megatv:43233:i-ra-i-kali": {
       "name": "Η Ωρα η Καλή",
@@ -3370,8 +4013,9 @@
       "source": "wikidata",
       "ours": 94,
       "theirs": 94,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43235:eutuxismenoi-mazi": {
       "name": "Ευτυχισμένοι Μαζί",
@@ -3381,8 +4025,9 @@
       "source": "wikidata",
       "ours": 61,
       "theirs": 60,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43238:maura-mesanuxta": {
       "name": "Μαύρα Μεσάνυχτα",
@@ -3392,14 +4037,15 @@
       "source": "wikidata",
       "ours": 47,
       "theirs": 48,
+      "mode": "abs",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43239:na-me-prosexeis": {
       "name": "Να Με Προσέχεις",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43240:aerines-sipes": {
       "name": "Αέρινες Σιωπές",
@@ -3409,8 +4055,9 @@
       "source": "wikidata",
       "ours": 98,
       "theirs": 98,
+      "mode": "abs",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43241:peri-anemn-kai-udatn": {
       "name": "Περί Ανέμων και Υδάτων",
@@ -3420,16 +4067,17 @@
       "source": "wikidata",
       "ours": 95,
       "theirs": 95,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43252:filodoksies": {
       "name": "Φιλοδοξίες",
       "imdb": "tt0348928",
       "status": "mismatch",
       "ours": 480,
-      "reason": "tt0348928 Filodoxies: 480 vs 799 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt0348928 Filodoxies: 480 vs 799 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "megatv:43261:erastis-dutikn-proastin": {
       "name": "Εραστής Δυτικών Προαστίων",
@@ -3439,8 +4087,9 @@
       "source": "wikidata",
       "ours": 33,
       "theirs": 33,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43265:duo-ksenoi": {
       "name": "Δύο Ξένοι",
@@ -3450,8 +4099,9 @@
       "source": "wikidata",
       "ours": 59,
       "theirs": 59,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43270:epifaneia": {
       "name": "Επιφάνεια",
@@ -3461,8 +4111,9 @@
       "source": "imdb-suggest",
       "ours": 20,
       "theirs": 20,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43278:thumata-eirinis": {
       "name": "Θύματα Ειρήνης",
@@ -3472,22 +4123,23 @@
       "source": "wikidata",
       "ours": 15,
       "theirs": 15,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43285:deka-lepta-khrygma": {
       "name": "Δέκα Λεπτά Κήρυγμα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43287:singles": {
       "name": "Singles",
       "imdb": "tt0454370",
       "status": "mismatch",
       "ours": 21,
-      "reason": "tt0454370 S1ngles: 21 vs 75 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt0454370 S1ngles: 21 vs 75 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "megatv:43288:petros-kai-ta-koritsia-tou": {
       "name": "Ο Πέτρος και τα Κορίτσια του",
@@ -3497,22 +4149,23 @@
       "source": "wikidata",
       "ours": 68,
       "theirs": 70,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43291:tzivaeri": {
       "name": "Τζιβαέρι",
       "imdb": "tt0296357",
       "status": "mismatch",
       "ours": 16,
-      "reason": "tt0296357 Τζιβαέρι: 16 vs 25 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt0296357 Τζιβαέρι: 16 vs 25 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "megatv:43292:singles-2": {
       "name": "Singles 2",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43294:i-ntanta": {
       "name": "Η Νταντά",
@@ -3522,20 +4175,21 @@
       "source": "wikidata",
       "ours": 70,
       "theirs": 76,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43295:mega-sex-oi-magisses-tis-smurnis": {
       "name": "Οι Μάγισσες της Σμύρνης",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43299:enoxi-agapi": {
       "name": "Ενοχη Αγάπη",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43300:palirroia": {
       "name": "Παλίρροια",
@@ -3545,8 +4199,9 @@
       "source": "imdb-suggest",
       "ours": 19,
       "theirs": 19,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43303:aparadektoi": {
       "name": "Οι Απαράδεκτοι",
@@ -3556,8 +4211,9 @@
       "source": "wikidata",
       "ours": 49,
       "theirs": 48,
+      "mode": "abs",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43306:duo-meres-mono": {
       "name": "Δύο Μέρες Μόνο",
@@ -3567,8 +4223,9 @@
       "source": "wikidata",
       "ours": 18,
       "theirs": 18,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43307:prodosia": {
       "name": "Προδοσία",
@@ -3578,8 +4235,9 @@
       "source": "imdb-suggest",
       "ours": 20,
       "theirs": 20,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43308:dis-eksamartein": {
       "name": "Το Δις Εξαμαρτείν",
@@ -3589,16 +4247,17 @@
       "source": "wikidata",
       "ours": 72,
       "theirs": 72,
+      "mode": "abs",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43317:epta-thanasimes-petheres": {
       "name": "Επτά Θανάσιμες Πεθερές",
       "imdb": "tt0418387",
       "status": "mismatch",
       "ours": 173,
-      "reason": "tt0418387 7 Deadly Mother-in-Laws: 173 vs 59 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt0418387 7 Deadly Mother-in-Laws: 173 vs 59 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "megatv:43318:leni": {
       "name": "Λένη",
@@ -3608,8 +4267,9 @@
       "source": "wikidata",
       "ours": 20,
       "theirs": 20,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43319:love-sorry": {
       "name": "Love Sorry",
@@ -3619,8 +4279,9 @@
       "source": "wikidata",
       "ours": 35,
       "theirs": 39,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43322:mila-mou-vrmika": {
       "name": "Μίλα μου Βρώμικα",
@@ -3630,16 +4291,17 @@
       "source": "imdb-suggest",
       "ours": 24,
       "theirs": 24,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43325:anastasia": {
       "name": "Αναστασία",
       "imdb": "tt0224454",
       "status": "mismatch",
       "ours": 18,
-      "reason": "tt0224454 Anastasia: 18 vs 1 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt0224454 Anastasia: 18 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "megatv:43335:etsi-ksafnika": {
       "name": "Έτσι Ξαφνικά",
@@ -3649,14 +4311,15 @@
       "source": "imdb-suggest",
       "ours": 20,
       "theirs": 20,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43342:sto-fs-tou-feggariou": {
       "name": "Στο Φώς του Φεγγαριού",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43343:ntoltse-vita": {
       "name": "Ντόλτσε Βίτα",
@@ -3666,8 +4329,9 @@
       "source": "wikidata",
       "ours": 70,
       "theirs": 70,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43346:sto-para-pente": {
       "name": "Στο Παρά Πέντε",
@@ -3677,8 +4341,9 @@
       "source": "wikidata",
       "ours": 49,
       "theirs": 49,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43347:o-3os-nomos": {
       "name": "Ο 3ος Νόμος",
@@ -3688,8 +4353,9 @@
       "source": "wikidata",
       "ours": 13,
       "theirs": 13,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43348:eimaste-ston-aera": {
       "name": "Είμαστε στον Αέρα",
@@ -3699,8 +4365,9 @@
       "source": "wikidata",
       "ours": 51,
       "theirs": 51,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43349:epaggelmaties": {
       "name": "Οι Επαγγελματίες",
@@ -3710,8 +4377,9 @@
       "source": "wikidata",
       "ours": 13,
       "theirs": 13,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43351:ithuroi-kardias-kokkino-san-ti-fti": {
       "name": "Ψίθυροι Καρδιάς",
@@ -3721,16 +4389,21 @@
       "source": "wikidata",
       "ours": 34,
       "theirs": 33,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43352:to-nisi": {
       "name": "Το Νησί",
       "imdb": "tt1708523",
-      "status": "mismatch",
+      "imdbName": "The Island",
+      "year": "2010–2011",
+      "source": "wikidata",
       "ours": 21,
-      "reason": "tt1708523 The Island: 21 vs 26 episodes",
-      "checked": "2026-12-11"
+      "theirs": 26,
+      "mode": "se",
+      "status": "ok",
+      "checked": "2026-12-13"
     },
     "megatv:43355:stin-koi-tou-ksurafiou": {
       "name": "Στη Κόψη του Ξυραφιού",
@@ -3740,14 +4413,15 @@
       "source": "wikidata",
       "ours": 38,
       "theirs": 35,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43359:min-fovasai-ti-ftia": {
       "name": "Μην Φοβάσαι τη Φωτιά",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43360:paralliloi-dromoi": {
       "name": "Παράλληλοι Δρόμοι",
@@ -3757,8 +4431,9 @@
       "source": "wikidata",
       "ours": 352,
       "theirs": 354,
+      "mode": "abs",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43364:pis-sto-spiti": {
       "name": "Πίσω στο Σπίτι",
@@ -3768,8 +4443,9 @@
       "source": "wikidata",
       "ours": 34,
       "theirs": 34,
+      "mode": "abs",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43365:ieri-oikogeneia": {
       "name": "Ιερή Οικογένεια",
@@ -3779,14 +4455,15 @@
       "source": "imdb-suggest",
       "ours": 21,
       "theirs": 21,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43380:ax-eleni": {
       "name": "Αχ! Ελένη",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43382:to-spiti-tis-emmas": {
       "name": "Το Σπίτι της Έμμας",
@@ -3796,14 +4473,15 @@
       "source": "wikidata",
       "ours": 21,
       "theirs": 21,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43400:otan-o-xaris-xrise-ti-mairi": {
       "name": "Οταν ο Χάρης Χώρισε τη Μαίρη",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:43404:ekmek-pagto": {
       "name": "Εκμέκ Παγωτό",
@@ -3813,8 +4491,9 @@
       "source": "imdb-suggest",
       "ours": 40,
       "theirs": 40,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:464752:sympetheroi-ap-ta-tirana": {
       "name": "Συμπέθεροι Απ’ τα Τίρανα",
@@ -3824,16 +4503,21 @@
       "source": "wikidata",
       "ours": 26,
       "theirs": 26,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:464758:i-gi-tis-elias": {
       "name": "Η Γη της Ελιάς",
       "imdb": "tt15145566",
-      "status": "mismatch",
+      "imdbName": "Olive Land",
+      "year": "2021–2026",
+      "source": "wikidata",
       "ours": 480,
-      "reason": "tt15145566 Olive Land: 480 vs 969 episodes",
-      "checked": "2026-12-11"
+      "theirs": 969,
+      "mode": "se",
+      "status": "ok",
+      "checked": "2026-12-13"
     },
     "megatv:464768:komanta-kai-drakoi": {
       "name": "Κομάντα Και Δράκοι",
@@ -3843,8 +4527,9 @@
       "source": "wikidata",
       "ours": 13,
       "theirs": 13,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:464773:skoteini-thalassa": {
       "name": "Σκοτεινή Θάλασσα",
@@ -3852,13 +4537,13 @@
       "status": "mismatch",
       "ours": 0,
       "reason": "we have no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:464779:to-ayrio-mas-anikei": {
       "name": "Το Αύριο Μας Ανήκει",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:561443:i-eliza-kai-oi-alloi": {
       "name": "Η Ελίζα και οι Άλλοι",
@@ -3868,16 +4553,17 @@
       "source": "wikidata",
       "ours": 37,
       "theirs": 37,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:564704:vios-anthospartos": {
       "name": "Βίος Ανθόσπαρτος",
       "imdb": "tt0222646",
       "status": "mismatch",
       "ours": 32,
-      "reason": "tt0222646 Vios anthospartos: 32 vs 1 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt0222646 Vios anthospartos: 32 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "megatv:576225:agios-paisios-apo-ta-farasa-ston-ourano": {
       "name": "Άγιος Παΐσιος, Από τα Φάρασα στον Ουρανό",
@@ -3885,23 +4571,27 @@
       "status": "mismatch",
       "ours": 0,
       "reason": "we have no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:660944:maestro": {
       "name": "Maestro",
       "imdb": "tt16447750",
-      "status": "mismatch",
+      "imdbName": "Maestro",
+      "year": "2022–2026",
+      "source": "wikidata",
       "ours": 7,
-      "reason": "tt16447750 Maestro: 7 vs 19 episodes",
-      "checked": "2026-12-11"
+      "theirs": 20,
+      "mode": "se",
+      "status": "ok",
+      "checked": "2026-12-13"
     },
     "megatv:699655:mairi-mairi-mairi": {
       "name": "Μαίρη Μαίρη Μαίρη",
       "imdb": "tt21439002",
       "status": "mismatch",
       "ours": 48,
-      "reason": "tt21439002 Mary Mary Mary: 48 vs 43 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt21439002 Mary Mary Mary: 48 vs 43 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "megatv:725648:mayro-rodo": {
       "name": "Μαύρο Ρόδο",
@@ -3911,8 +4601,9 @@
       "source": "wikidata",
       "ours": 141,
       "theirs": 141,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "megatv:924932:milky-way": {
       "name": "Milky Way",
@@ -3920,7 +4611,7 @@
       "status": "mismatch",
       "ours": 0,
       "reason": "we have no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:10pantoy": {
       "name": "10 Παντού",
@@ -3928,29 +4619,33 @@
       "status": "mismatch",
       "ours": 331,
       "reason": "tt38573723: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:afterdark": {
       "name": "After dark",
       "imdb": "tt13339138",
       "status": "mismatch",
-      "ours": 330,
-      "reason": "tt13339138 After Dark: 330 vs 13 episodes",
-      "checked": "2026-12-11"
+      "ours": 0,
+      "reason": "we have no episodes",
+      "checked": "2026-12-13"
     },
     "open:show:anyphrxesthasexoriza": {
       "name": "Αν υπήρχες θα σε χώριζα",
       "imdb": "tt1116205",
-      "status": "mismatch",
+      "imdbName": "An Ypirhes Tha Se Horiza",
+      "year": "2007–2008",
+      "source": "wikidata",
       "ours": 22,
-      "reason": "tt1116205 An Ypirhes Tha Se Horiza: 22 vs 28 episodes",
-      "checked": "2026-12-11"
+      "theirs": 28,
+      "mode": "se",
+      "status": "ok",
+      "checked": "2026-12-13"
     },
     "open:show:apothaymaistories2hszohs": {
       "name": "Από Θαύμα, ιστορίες 2ης Ζωής",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:aristotelhsoaristos": {
       "name": "Αριστοτέλης ο άριστος",
@@ -3960,72 +4655,73 @@
       "source": "imdb-suggest",
       "ours": 31,
       "theirs": 32,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:athlhtikodeltio": {
       "name": "Αθλητικό δελτίο",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:buildingthefuture": {
       "name": "Building The Future",
       "imdb": "tt1819833",
       "status": "mismatch",
       "ours": 28,
-      "reason": "tt1819833 Building the Future: 28 vs 4 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt1819833 Building the Future: 28 vs 4 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "open:show:chefsthnkoyzinasasmetonbaggelhdriska": {
       "name": "Chef στην κουζίνα σας",
       "imdb": "tt29281114",
       "status": "mismatch",
-      "ours": 331,
+      "ours": 330,
       "reason": "tt29281114: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:cinderellanights": {
       "name": "Cinderella Nights",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:deltiokairoy": {
       "name": "Δελτίο καιρού",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:deltiosthnohmatikh": {
       "name": "Δελτίο στη Νοηματική",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:denthelooy": {
       "name": "Δεν Θέλω ου!",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:dyotypoiapospiti": {
       "name": "Δύο Τύποι από Σπίτι",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:eikonesmetontasodoysh": {
       "name": "Εικόνες με τον Τάσο Δούση",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:ektakthepikairothta": {
       "name": "Έκτακτη επικαιρότητα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:elchapo": {
       "name": "El Chapo",
@@ -4033,19 +4729,19 @@
       "status": "mismatch",
       "ours": 0,
       "reason": "we have no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:eurojourney": {
       "name": "Eurojourney - Πάμε Βιέννη;",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:fitnessmotivation": {
       "name": "Fitness Motivation",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:foxbet442": {
       "name": "Foxbet 4-4-2",
@@ -4053,27 +4749,27 @@
       "status": "mismatch",
       "ours": 14,
       "reason": "tt49561769: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:giapantapaidia": {
       "name": "Για πάντα παιδιά",
       "imdb": "tt9191022",
       "status": "mismatch",
       "ours": 63,
-      "reason": "tt9191022 ...Για Πάντα: 63 vs 1 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt9191022 ...Για Πάντα: 63 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "open:show:gkazithelei": {
       "name": "Γκάζι θέλει",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:grandeleague": {
       "name": "Grande League",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:haplhmethodostontrion": {
       "name": "Η απλή μέθοδος των τριών",
@@ -4083,24 +4779,25 @@
       "source": "imdb-suggest",
       "ours": 28,
       "theirs": 30,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:happyhours": {
       "name": "Happy Hours",
       "imdb": "tt15355900",
       "status": "mismatch",
-      "ours": 57,
+      "ours": 60,
       "reason": "tt15355900: not in Cinemeta; tt38938350: not in Cinemeta; tt12492310: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:hdikhmasoikogeneia": {
       "name": "Η δική μας οικογένεια",
       "imdb": "tt22493838",
       "status": "mismatch",
-      "ours": 0,
-      "reason": "we have no episodes",
-      "checked": "2026-12-11"
+      "ours": 149,
+      "reason": "tt22493838: not in Cinemeta",
+      "checked": "2026-12-13"
     },
     "open:show:j2us": {
       "name": "J2US",
@@ -4108,7 +4805,7 @@
       "status": "mismatch",
       "ours": 331,
       "reason": "tt11968698: Cinemeta has no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:johnkaimerh": {
       "name": "John... και Μέρη",
@@ -4116,13 +4813,13 @@
       "status": "mismatch",
       "ours": 9,
       "reason": "tt49562200: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:kaiomosalhthino": {
       "name": "Και όμως Αληθινό!",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:kathareskoybentes": {
       "name": "Καθαρές Κουβέντες",
@@ -4130,19 +4827,19 @@
       "status": "mismatch",
       "ours": 331,
       "reason": "tt38573731: not in Cinemeta; tt30802608: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:kentrikodeltio": {
       "name": "Κεντρικό δελτίο",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:kentrikodeltiosk": {
       "name": "Κεντρικό Δελτίο ΣΚ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:koinoniaanokato": {
       "name": "ΚΟΙΝΩΝΙΑ ΑΝΩ ΚΑΤΩ",
@@ -4150,7 +4847,7 @@
       "status": "mismatch",
       "ours": 331,
       "reason": "tt38681765: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:kokkinhgrammh": {
       "name": "Κόκκινη γραμμή",
@@ -4158,13 +4855,13 @@
       "status": "mismatch",
       "ours": 10,
       "reason": "tt49560957: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:lapromesahyposxesh": {
       "name": "La Promesa: Η υπόσχεση",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:ligue1": {
       "name": "Ligue 1",
@@ -4172,7 +4869,7 @@
       "status": "mismatch",
       "ours": 111,
       "reason": "tt12093152: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:limitup": {
       "name": "Limit up",
@@ -4180,51 +4877,51 @@
       "status": "mismatch",
       "ours": 331,
       "reason": "tt36602041: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:mathhmatazohsmethnannadroyza": {
       "name": "Μαθήματα ζωής",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:melogiaapla": {
       "name": "Με Λόγια Απλά",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:meshmerianodeltio": {
       "name": "Μεσημεριανό δελτίο",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:meshmerianodeltiosk": {
       "name": "Μεσημεριανό Δελτίο ΣΚ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:miaelladaparea": {
       "name": "Μια Ελλάδα παρέα",
       "imdb": "tt49563026",
       "status": "mismatch",
-      "ours": 220,
+      "ours": 236,
       "reason": "tt49563026: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:moto": {
       "name": "MOTO",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:mperdemaapokoynia": {
       "name": "ΜΠΕΡΔΕΜΑ ΑΠΟ ΚΟΥΝΙΑ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:narcos": {
       "name": "Narcos",
@@ -4232,7 +4929,7 @@
       "status": "mismatch",
       "ours": 0,
       "reason": "we have no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:narcosmexico": {
       "name": "Narcos Mexico",
@@ -4240,21 +4937,21 @@
       "status": "mismatch",
       "ours": 0,
       "reason": "we have no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:openfocusmethmariakarxilakh": {
       "name": "OPEN Focus με τη Μαρία Καρχιλάκη",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:opioadynamoskrikos": {
       "name": "Ο Πιο Αδύναμος Κρίκος",
       "imdb": "tt0307885",
       "status": "mismatch",
       "ours": 111,
-      "reason": "tt0307885 The Weakest Link: 111 vs 88 episodes; tt10995858: not in Cinemeta; tt40654951: not in Cinemeta",
-      "checked": "2026-12-11"
+      "reason": "tt0307885 The Weakest Link: 111 vs 88 episodes, numbers don't line up; tt10995858: not in Cinemeta; tt40654951: not in Cinemeta",
+      "checked": "2026-12-13"
     },
     "open:show:oraellados": {
       "name": "Ώρα Ελλάδος",
@@ -4262,7 +4959,7 @@
       "status": "mismatch",
       "ours": 331,
       "reason": "tt24803720: not in Cinemeta; tt24803688: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:oyfoneyseis": {
       "name": "Ου φονεύσεις",
@@ -4272,28 +4969,29 @@
       "source": "wikidata",
       "ours": 28,
       "theirs": 30,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:plugintogreenpoweredbydeh": {
       "name": "Plug into Green powered by ΔΕΗ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:poiospairneitokleidi": {
       "name": "Ποιος παίρνει το κλειδί?",
       "imdb": "tt51137807",
       "status": "mismatch",
-      "ours": 9,
+      "ours": 10,
       "reason": "tt51137807: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:psyxagogiakyriakatika": {
       "name": "Ψυχαγωγία... Κυριακάτικα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:ranteboytosk": {
       "name": "Ραντεβού το ΣΚ",
@@ -4301,21 +4999,21 @@
       "status": "mismatch",
       "ours": 331,
       "reason": "tt38499925: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:razor": {
       "name": "Razor",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:realdetective": {
       "name": "REAL DETECTIVE",
       "imdb": "tt5299008",
       "status": "mismatch",
       "ours": 5,
-      "reason": "tt5299008 Real Detective: 5 vs 16 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt5299008 Real Detective: 5 vs 16 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "open:show:realview": {
       "name": "Real View",
@@ -4323,13 +5021,13 @@
       "status": "mismatch",
       "ours": 331,
       "reason": "tt38862794: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:reportaztora": {
       "name": "Ρεπορτάζ Τώρα!",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:sagapaomenalla": {
       "name": "Σ' αγαπάω μεν... αλλά",
@@ -4337,7 +5035,7 @@
       "status": "mismatch",
       "ours": 50,
       "reason": "tt15506254: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:sanpsema": {
       "name": "Σαν Ψέμα",
@@ -4345,45 +5043,53 @@
       "status": "mismatch",
       "ours": 67,
       "reason": "tt32063179: Cinemeta has no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:statusquo": {
       "name": "Status Quo",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:tokarethsntamas": {
       "name": "Το καρέ της ντάμας",
       "imdb": "tt0332921",
-      "status": "mismatch",
+      "imdbName": "Το Καρέ της Ντάμας",
+      "year": "1997–1999",
+      "source": "wikidata",
       "ours": 5,
-      "reason": "tt0332921 Το Καρέ της Ντάμας: 5 vs 67 episodes",
-      "checked": "2026-12-11"
+      "theirs": 67,
+      "mode": "se",
+      "status": "ok",
+      "checked": "2026-12-13"
     },
     "open:show:tokokkinopotami": {
       "name": "Το κόκκινο ποτάμι",
       "imdb": "tt11080420",
       "status": "mismatch",
       "ours": 36,
-      "reason": "tt11080420 The Red River: 36 vs 59 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt11080420 The Red River: 36 vs 59 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "open:show:tokokkinopotamihsynexeia": {
       "name": "Το κόκκινο ποτάμι - Η συνέχεια",
       "imdb": "tt11080420",
-      "status": "mismatch",
+      "imdbName": "The Red River",
+      "year": "2019–2023",
+      "source": "wikidata",
       "ours": 31,
-      "reason": "tt11080420 The Red River: 31 vs 59 episodes",
-      "checked": "2026-12-11"
+      "theirs": 59,
+      "mode": "se",
+      "status": "ok",
+      "checked": "2026-12-13"
     },
     "open:show:tomegalopazari": {
       "name": "Το Μεγάλο Παζάρι",
       "imdb": "tt0332946",
       "status": "mismatch",
       "ours": 42,
-      "reason": "tt0332946 To megalo pazari: 42 vs 1 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt0332946 To megalo pazari: 42 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "open:show:toramazi": {
       "name": "Τώρα μαζί",
@@ -4391,19 +5097,19 @@
       "status": "mismatch",
       "ours": 331,
       "reason": "tt21922134: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "open:show:travelguide": {
       "name": "Travel guide",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:ntokimanter:1821-oi-iroes": {
       "name": "1821: Οι Ήρωες",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:ntokimanter:a-year-on-planet-earth": {
       "name": "A Year on Planet Earth",
@@ -4411,7 +5117,7 @@
       "status": "mismatch",
       "ours": 0,
       "reason": "we have no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:ntokimanter:blue-planet-iii": {
       "name": "Blue Planet III",
@@ -4419,7 +5125,7 @@
       "status": "mismatch",
       "ours": 0,
       "reason": "we have no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:ntokimanter:fakelos-17n": {
       "name": "Φάκελος 17Ν",
@@ -4429,8 +5135,9 @@
       "source": "imdb-suggest",
       "ours": 6,
       "theirs": 6,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:ntokimanter:fbi-true": {
       "name": "FBI True",
@@ -4438,7 +5145,7 @@
       "status": "mismatch",
       "ours": 0,
       "reason": "we have no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:ntokimanter:i-zoi-sou-oli": {
       "name": "Η Ζωή σου Όλη",
@@ -4446,31 +5153,31 @@
       "status": "mismatch",
       "ours": 13,
       "reason": "tt38938339: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:ntokimanter:imia-30-chronia-meta": {
       "name": "Ίμια: 30 Χρόνια Μετά",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:ntokimanter:katastrofes-kai-thriamboi": {
       "name": "Καταστροφές και Θρίαμβοι",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:ntokimanter:kupros-50-chronia-meta-tin-eisboli-tou-attila": {
       "name": "Κύπρος: 50 Χρόνια μετά την Εισβολή του Αττίλα",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:ntokimanter:me-lene-giorgo": {
       "name": "Με Λένε Γιώργο",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:ntokimanter:mikra-asia": {
       "name": "Μικρά Ασία",
@@ -4478,7 +5185,7 @@
       "status": "mismatch",
       "ours": 2,
       "reason": "tt22087026: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:ntokimanter:prime-time": {
       "name": "Prime Time",
@@ -4486,7 +5193,7 @@
       "status": "mismatch",
       "ours": 51,
       "reason": "tt36958133: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:ntokimanter:prosfuges-1922-i-zoi-meta": {
       "name": "Πρόσφυγες 1922: Η Ζωή Μετά",
@@ -4494,21 +5201,21 @@
       "status": "mismatch",
       "ours": 2,
       "reason": "tt22093320: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:ntokimanter:protagonistes": {
       "name": "Πρωταγωνιστές",
       "imdb": "tt1032114",
       "status": "mismatch",
       "ours": 4,
-      "reason": "tt1032114 Πρωταγωνιστές: 4 vs 70 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt1032114 Πρωταγωνιστές: 4 vs 70 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "skai:ntokimanter:protagonistes-mikrou-mikous": {
       "name": "Πρωταγωνιστές Μικρού Μήκους",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:ntokimanter:sabbopoulos-long-play": {
       "name": "Σαββόπουλος \"Long Play\"",
@@ -4518,8 +5225,9 @@
       "source": "imdb-suggest",
       "ours": 6,
       "theirs": 6,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:ntokimanter:skoteini-dekaetia-1964-1974": {
       "name": "Σκοτεινή Δεκαετία 1964-1974",
@@ -4529,28 +5237,35 @@
       "source": "imdb-suggest",
       "ours": 6,
       "theirs": 6,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:ntokimanter:sto-chiliosto": {
       "name": "Στο Χιλιοστό",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:ntokimanter:takis": {
       "name": "Takis.",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:ntokimanter:the-presidents": {
       "name": "The Presidents",
       "imdb": "tt0447374",
       "status": "mismatch",
       "ours": 6,
-      "reason": "tt0447374 The Presidents: 6 vs 9 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt0447374 The Presidents: 6 vs 9 episodes, numbers don't line up",
+      "checked": "2026-12-13"
+    },
+    "skai:ntokimanter:to-mellon-tou-stemmatos": {
+      "name": "Το Μέλλον του Στέμματος",
+      "imdb": null,
+      "status": "unmatched",
+      "checked": "2026-12-13"
     },
     "skai:psuchagogia:all-in": {
       "name": "All In",
@@ -4560,14 +5275,15 @@
       "source": "imdb-suggest",
       "ours": 9,
       "theirs": 8,
+      "mode": "order",
       "status": "low",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:psuchagogia:antonis-bardis-me-mia-agkalia-tragoudia": {
       "name": "Αντώνης Βαρδής: Με Μια Αγκαλιά Τραγούδια",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:psuchagogia:bbq-stories": {
       "name": "BBQ Stories",
@@ -4575,21 +5291,21 @@
       "status": "mismatch",
       "ours": 12,
       "reason": "tt19373832: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:psuchagogia:diachorizo-ti-thesi-mou": {
       "name": "Διαχωρίζω τη Θέση Μου",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:psuchagogia:dragons-den": {
       "name": "Dragons’ Den",
       "imdb": "tt0443370",
       "status": "mismatch",
       "ours": 8,
-      "reason": "tt0443370 Dragons' Den: 8 vs 271 episodes; tt1170858 Dragons' Den: 8 vs 330 episodes; tt1403113 Dragons' Den: 8 vs 62 episodes; tt0493088 Dragons' Den: 8 vs 1 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt0443370 Dragons' Den: 8 vs 271 episodes, numbers don't line up; tt1170858 Dragons' Den: 8 vs 330 episodes, numbers don't line up; tt1403113 Dragons' Den: 8 vs 62 episodes, numbers don't line up; tt0493088 Dragons' Den: 8 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "skai:psuchagogia:geitonies-sto-piato": {
       "name": "Γειτονιές στο Πιάτο",
@@ -4597,7 +5313,7 @@
       "status": "mismatch",
       "ours": 57,
       "reason": "tt13549640: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:psuchagogia:happy-traveller": {
       "name": "Happy Traveller",
@@ -4605,18 +5321,19 @@
       "imdbName": "Happy Traveller",
       "year": "2015–",
       "source": "wikidata",
-      "ours": 379,
+      "ours": 380,
       "theirs": 383,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:psuchagogia:kitchen-lab-2": {
       "name": "Kitchen Lab",
       "imdb": "tt7552858",
       "status": "mismatch",
-      "ours": 19,
-      "reason": "tt7552858 Kitchen Lab: 19 vs 1 episodes",
-      "checked": "2026-12-11"
+      "ours": 20,
+      "reason": "tt7552858 Kitchen Lab: 20 vs 1 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "skai:psuchagogia:mellon-ena": {
       "name": "Μέλλον Ένα",
@@ -4624,13 +5341,13 @@
       "status": "mismatch",
       "ours": 15,
       "reason": "tt37245224: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:psuchagogia:mellon-ena-me-akoustiki-perigrafi": {
       "name": "Μέλλον Ένα με Ακουστική Περιγραφή (AD)",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:psuchagogia:ora-gia-fagito": {
       "name": "Ώρα για Φαγητό με την Αργυρώ",
@@ -4638,7 +5355,7 @@
       "status": "mismatch",
       "ours": 168,
       "reason": "tt13006780: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:psuchagogia:pet-stories": {
       "name": "Pet Stories",
@@ -4646,53 +5363,53 @@
       "status": "mismatch",
       "ours": 48,
       "reason": "tt37245228: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:psuchagogia:poios-eisai-telika": {
       "name": "Ποιος Είσαι Τελικά;",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:psuchagogia:stin-agkalia-tou-fani": {
       "name": "Στην Αγκαλιά του Φάνη",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:psuchagogia:studio-stis-3": {
       "name": "Studio στις 3",
       "imdb": "tt48964076",
       "status": "mismatch",
-      "ours": 71,
+      "ours": 72,
       "reason": "tt48964076: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:psuchagogia:suntages-psuchis": {
       "name": "Συνταγές Ψυχής",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:psuchagogia:the-quiz-with-balls": {
       "name": "The Quiz with Balls!",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:psuchagogia:the-voice-of-greece-powered-by-telekom": {
       "name": "The Voice of Greece powered by Telekom",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:seires:8-lexeis": {
       "name": "8 Λέξεις",
       "imdb": "tt10945788",
       "status": "mismatch",
       "ours": 266,
-      "reason": "tt10945788 8 Words: 266 vs 471 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt10945788 8 Words: 266 vs 471 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "skai:seires:agria-gi": {
       "name": "Άγρια Γη",
@@ -4702,32 +5419,33 @@
       "source": "wikidata",
       "ours": 104,
       "theirs": 115,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:seires:antonios-kleopatra": {
       "name": "Αντώνιος & Κλεοπάτρα",
       "imdb": "tt44473292",
       "status": "mismatch",
-      "ours": 56,
-      "reason": "tt44473292 Antonios & Kleopatra: 56 vs 49 episodes",
-      "checked": "2026-12-11"
+      "ours": 58,
+      "reason": "tt44473292 Antonios & Kleopatra: 58 vs 49 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "skai:seires:bahar-kainourgia-archi": {
       "name": "Bahar - Καινούργια Αρχή",
       "imdb": "tt31012986",
       "status": "mismatch",
       "ours": 35,
-      "reason": "tt31012986 Bahar: 35 vs 64 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt31012986 Bahar: 35 vs 64 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "skai:seires:glukanisos": {
       "name": "Γλυκάνισος",
       "imdb": "tt21857420",
       "status": "mismatch",
       "ours": 63,
-      "reason": "tt21857420 Glykanisos: 63 vs 75 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt21857420 Glykanisos: 63 vs 75 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "skai:seires:mple-ores": {
       "name": "Μπλε Ώρες",
@@ -4737,14 +5455,15 @@
       "source": "imdb-suggest",
       "ours": 70,
       "theirs": 65,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:seires:nomos-kai-taxi": {
       "name": "Νόμος και Τάξη",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:seires:oi-pantheoi": {
       "name": "Οι Πανθέοι",
@@ -4752,15 +5471,15 @@
       "status": "mismatch",
       "ours": 99,
       "reason": "tt28326048: not in Cinemeta; tt0287257: Cinemeta has no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "skai:seires:storgi": {
       "name": "Στοργή",
       "imdb": "tt19754666",
       "status": "mismatch",
       "ours": 12,
-      "reason": "tt19754666 Storgi: 12 vs 24 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt19754666 Storgi: 12 vs 24 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "skai:seires:tote-vs-tora": {
       "name": "Τότε και Τώρα",
@@ -4770,14 +5489,15 @@
       "source": "imdb-suggest",
       "ours": 25,
       "theirs": 25,
+      "mode": "order",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "star:psychagogia:1-club": {
       "name": "1% CLUB",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "star:psychagogia:breakfaststar": {
       "name": "BREAKFAST@STAR",
@@ -4785,53 +5505,57 @@
       "status": "mismatch",
       "ours": 48,
       "reason": "tt15461180: Cinemeta has no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "star:psychagogia:cash-or-trash": {
       "name": "CASH OR TRASH",
       "imdb": "tt20427450",
       "status": "mismatch",
       "ours": 48,
-      "reason": "tt20427450: not in Cinemeta; tt39008377 Cash or Trash: 48 vs 35 episodes; tt33782379 Cash or Trash: 48 vs 14 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt20427450: not in Cinemeta; tt39008377 Cash or Trash: 48 vs 35 episodes, numbers don't line up; tt33782379 Cash or Trash: 48 vs 14 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "star:psychagogia:farma": {
       "name": "ΦΑΡΜΑ",
       "imdb": "tt28606978",
       "status": "mismatch",
       "ours": 12,
-      "reason": "tt28606978 Pharma: 12 vs 8 episodes; tt8886156 Farma: 12 vs 7 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt28606978 Pharma: 12 vs 8 episodes, numbers don't line up; tt8886156 Farma: 12 vs 7 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "star:psychagogia:first-dates": {
       "name": "FIRST DATES",
       "imdb": "tt2980110",
       "status": "mismatch",
       "ours": 47,
-      "reason": "tt2980110 First Dates: 47 vs 208 episodes; tt6317622 First Dates: 47 vs 687 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt2980110 First Dates: 47 vs 208 episodes, numbers don't line up; tt6317622 First Dates: 47 vs 687 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "star:psychagogia:greeces-next-top-model": {
       "name": "GREECE'S NEXT TOP MODEL",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "star:psychagogia:lingo": {
       "name": "LINGO",
       "imdb": "tt12926922",
       "status": "mismatch",
-      "ours": 8,
-      "reason": "tt12926922 Lingo: 8 vs 185 episodes; tt0329871 Lingo: 8 vs 46 episodes; tt26082946 Lingo: 8 vs 28 episodes; tt0407411: Cinemeta has no episodes",
-      "checked": "2026-12-11"
+      "ours": 9,
+      "reason": "tt12926922 Lingo: 9 vs 185 episodes, numbers don't line up; tt0329871 Lingo: 9 vs 46 episodes, numbers don't line up; tt26082946 Lingo: 9 vs 28 episodes, numbers don't line up; tt0407411: Cinemeta has no episodes",
+      "checked": "2026-12-13"
     },
     "star:psychagogia:masterchef": {
       "name": "MasterChef",
       "imdb": "tt2835906",
-      "status": "mismatch",
+      "imdbName": "MasterChef",
+      "year": "2013–",
+      "source": "imdb-suggest",
       "ours": 13,
-      "reason": "tt2835906 MasterChef: 13 vs 196 episodes",
-      "checked": "2026-12-11"
+      "theirs": 196,
+      "mode": "abs",
+      "status": "low",
+      "checked": "2026-12-13"
     },
     "star:psychagogia:protos-kafes-me-ti-zina": {
       "name": "ΠΡΩΤΟΣ ΚΑΦΕΣ ΜΕ ΤΗ ΖΗΝΑ",
@@ -4839,7 +5563,7 @@
       "status": "mismatch",
       "ours": 41,
       "reason": "tt50589204: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "star:psychagogia:stars-system": {
       "name": "STARS SYSTEM",
@@ -4847,27 +5571,31 @@
       "status": "mismatch",
       "ours": 41,
       "reason": "tt1045493: not in Cinemeta",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "star:psychagogia:traction": {
       "name": "TRACTION",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "star:psychagogia:trohos-tis-tuhis": {
       "name": "ΤΡΟΧΟΣ ΤΗΣ ΤΥΧΗΣ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "star:seires:arena": {
       "name": "AR3NA",
       "imdb": "tt6874010",
-      "status": "mismatch",
+      "imdbName": "Ar3na",
+      "year": "2017",
+      "source": "imdb-suggest",
       "ours": 12,
-      "reason": "tt6874010 Ar3na: 12 vs 75 episodes",
-      "checked": "2026-12-11"
+      "theirs": 75,
+      "mode": "se",
+      "status": "low",
+      "checked": "2026-12-13"
     },
     "star:seires:erotas-me-diafora": {
       "name": "ΕΡΩΤΑΣ ΜΕ ΔΙΑΦΟΡΑ",
@@ -4877,16 +5605,21 @@
       "source": "imdb-suggest",
       "ours": 23,
       "theirs": 26,
+      "mode": "se",
       "status": "ok",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "star:seires:i-mama-leipei-taksidi-gia-douleies": {
       "name": "Η ΜΑΜΑ ΛΕΙΠΕΙ ΤΑΞΙΔΙ ΓΙΑ ΔΟΥΛΕΙΕΣ",
       "imdb": "tt8222720",
-      "status": "mismatch",
+      "imdbName": "I Mama Leipei Taxidi gia Douleies",
+      "year": "2016–2017",
+      "source": "imdb-suggest",
       "ours": 12,
-      "reason": "tt8222720 I Mama Leipei Taxidi gia Douleies: 12 vs 30 episodes",
-      "checked": "2026-12-11"
+      "theirs": 30,
+      "mode": "se",
+      "status": "ok",
+      "checked": "2026-12-13"
     },
     "star:seires:iq-160": {
       "name": "IQ 160",
@@ -4894,49 +5627,57 @@
       "status": "mismatch",
       "ours": 4,
       "reason": "tt27303338: Cinemeta has no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "star:seires:mauroi-pinakes": {
       "name": "ΜΑΥΡΟΙ ΠΙΝΑΚΕΣ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "star:seires:o-adras-ton-oneiron-mou": {
       "name": "Ο ΑΝΤΡΑΣ ΤΩΝ ΟΝΕΙΡΩΝ ΜΟΥ",
       "imdb": "tt7418522",
-      "status": "mismatch",
+      "imdbName": "Ο Άντρας των Ονείρων μου!",
+      "year": "2017–2018",
+      "source": "wikidata",
       "ours": 12,
-      "reason": "tt7418522 Ο Άντρας των Ονείρων μου!: 12 vs 76 episodes",
-      "checked": "2026-12-11"
+      "theirs": 76,
+      "mode": "se",
+      "status": "ok",
+      "checked": "2026-12-13"
     },
     "star:seires:sta-sunora": {
       "name": "ΣΤΑ ΣΥΝΟΡΑ",
       "imdb": "tt29600583",
       "status": "mismatch",
       "ours": 36,
-      "reason": "tt29600583 Στα Σύνορα: 36 vs 60 episodes",
-      "checked": "2026-12-11"
+      "reason": "tt29600583 Στα Σύνορα: 36 vs 60 episodes, numbers don't line up",
+      "checked": "2026-12-13"
     },
     "star:seires:ta-fadasmata": {
       "name": "ΤΑ ΦΑΝΤΑΣΜΑΤΑ",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "star:seires:ta-filarakia-friends": {
       "name": "ΤΑ ΦΙΛΑΡΑΚΙΑ (FRIENDS)",
       "imdb": null,
       "status": "unmatched",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "star:seires:to-berdema": {
       "name": "ΤΟ ΜΠΕΡΔΕΜΑ",
       "imdb": "tt0305001",
-      "status": "mismatch",
+      "imdbName": "Το Μπέρδεμα",
+      "year": "2000–2001",
+      "source": "imdb-suggest",
       "ours": 12,
-      "reason": "tt0305001 Το Μπέρδεμα: 12 vs 26 episodes",
-      "checked": "2026-12-11"
+      "theirs": 26,
+      "mode": "se",
+      "status": "ok",
+      "checked": "2026-12-13"
     },
     "star:seires:treli-oikogeneia": {
       "name": "ΤΡΕΛΗ ΟΙΚΟΓΕΝΕΙΑ",
@@ -4944,7 +5685,7 @@
       "status": "mismatch",
       "ours": 0,
       "reason": "we have no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     },
     "star:seires:zoi-mou": {
       "name": "ΖΩΗ ΜΟΥ...",
@@ -4952,7 +5693,7 @@
       "status": "mismatch",
       "ours": 0,
       "reason": "we have no episodes",
-      "checked": "2026-12-11"
+      "checked": "2026-12-13"
     }
   }
 }
