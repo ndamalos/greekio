@@ -12,7 +12,7 @@ Greekio is a Stremio add-on for Greek TV that also works in Nuvio. (Renamed from
 
 What the add-on shows:
 - A **Live** row. Live must play inside Stremio, never by opening a browser.
-- A **Radio** row (Greek radio stations' own live audio streams), on by default, off with `noradio`.
+- A **Radio** row (Greek radio stations' own live audio streams), off by default (Dec 2026, Nikos): on with `radio` or by picking stations.
 - A **Series** row with name and poster for each show.
 - **Movies** only through search, with no row.
 - Only free, DRM-free content the broadcaster serves to anyone. No paid tiers (ANT1+, etc.) and no DRM.
@@ -110,12 +110,14 @@ Only ERTFLIX has movies. ERTFLIX and the ERT archive are ERT's own on-demand sou
 - `kids`, `sports`, `starint`, `cyprus`, `regional`: optional extra live groups (lib/extras.js). To make a feed optional give it `group: '<key>'`; a new group needs a line in GROUPS (with `title` in Greek and `en`, and optional `warnEn`/`warnEl` shown under its checkbox, as for sports).
 - `el`: Greek row names and description. Default English (for the Stremio add-on catalogs).
 - `q1080` / `qauto`: from old links; accepted and ignored (one Auto stream now). The configure page no longer has a quality section.
-- `nolive`, `noseries`, `noradio`: leave the Live row / the Series rows / the Radio row off the Board.
+- `nolive`, `noseries`: leave the Live row / the combined Series row off the Board. Own rows (`r<channel>`) stay with `noseries`, so `noseries-rmegatv` gives just a MEGA row.
+- `radio`: add the Radio row with every station. The Radio row is off by default.
 - `x<channel>`: hide a channel from the Live and Series rows; it stays in search, meta and streams.
 - `r<channel>`: that channel's series get their own row (`gr-shows-<channel>`).
-- `n<station>`: leave a radio station (its id after `radio:`, e.g. `nmusic892`) out of the Radio row. The configure page lists every station with a checkbox (`configurePage(manifest, chans, stations)`; `addon.stationList()`, and the build passes the hosted stations).
+- `p<station>`: add the Radio row with only the picked stations (id after `radio:`, e.g. `pmusic892`). The configure page lists every station unticked, with "Select all" (`configurePage(manifest, chans, stations)`; `addon.stationList()`, and the build passes the hosted stations). Ticking a station turns the Radio row box on, once; Radio on with none ticked = every station (`radio`). The "Rows on the Board" section is last on the page.
+- From older links: `noradio` (no Radio row) and `n<station>` (Radio row on, every station but that one).
 
-Example: `/kids-el-xaction24-rmegatv/manifest.json`. Old extras-only URLs (`/kids-cyprus/...`) still work. Every channel is still fetched and built; options only filter. With no options the catalogs are the default `gr-live`, `gr-radio`, `gr-shows` (with search), `gr-movies`. When any series option is set (`noseries`, `x...`, `r...`), `gr-shows` loses its search and a search-only `gr-search` catalog covers every channel, so hidden channels stay searchable without duplicate results. `manifestFor()` builds each install's manifest (configured installs get `configurable: false`). On the server, a middleware turns the segment into the SDK's `config`; the Worker parses it per request and needs `data/channels.json` (channel names and which have series) and the `channels` array in `data/catalog/gr-shows.json` (a tt id doesn't show its channel).
+Example: `/kids-el-xaction24-rmegatv/manifest.json`. Old extras-only URLs (`/kids-cyprus/...`) still work. Every channel is still fetched and built; options only filter. With no options the catalogs are the default `gr-live`, `gr-shows` (with search), `gr-movies`. When any series option is set (`noseries`, `x...`, `r...`), `gr-shows` loses its search and a search-only `gr-search` catalog covers every channel, so hidden channels stay searchable without duplicate results. `manifestFor()` builds each install's manifest (configured installs get `configurable: false`). On the server, a middleware turns the segment into the SDK's `config`; the Worker parses it per request and needs `data/channels.json` (channel names and which have series) and the `channels` array in `data/catalog/gr-shows.json` (a tt id doesn't show its channel).
 
 ## Run and test
 

@@ -66,8 +66,8 @@ test('ANT1 on demand is not looked up for viewers outside Greece', async () => {
 
 test('install options: rows per channel, hidden channels, search, quality', async () => {
   const m = await get('/el-xalpha-rmegatv/manifest.json')
-  assert.deepStrictEqual(m.catalogs.map(c => c.id), ['gr-live', 'gr-radio', 'gr-shows-megatv', 'gr-search', 'gr-movies'])
-  assert.strictEqual(m.catalogs[2].name, 'MEGA Σειρές')
+  assert.deepStrictEqual(m.catalogs.map(c => c.id), ['gr-live', 'gr-shows-megatv', 'gr-search', 'gr-movies'])
+  assert.strictEqual(m.catalogs[1].name, 'MEGA Σειρές')
   assert.deepStrictEqual((await get('/el-xalpha-rmegatv/catalog/series/gr-shows-megatv.json')).metas.map(x => x.id), ['tt1'])
   const s = await get('/xmegatv/catalog/series/gr-search/search=' + encodeURIComponent('νησι') + '.json')
   assert.deepStrictEqual(s.metas.map(x => x.id), ['tt1'], 'hidden channels are still found by search')
