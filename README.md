@@ -16,7 +16,7 @@
 Greekio is a [Stremio](https://www.stremio.com/) add-on (it works in Nuvio too) for Greek TV: live channels, Greek radio, and the free on-demand episodes that Greek broadcasters publish on their own websites. It was made for people whose TV isn't smart but who have an Android TV box, so they can watch Greek channels without each channel's app.
 
 - **Live** row: Greek channels live, playing inside Stremio/Nuvio, with what's on now and next (from Digea's and ERT's programme guides).
-- **Radio** row (turn it on in Configure): Greek radio stations live (Hit 88.9, Music 89.2, Athens DeeJay 95.2, Μάχη 99.8, ERT's stations and more).
+- **Radio** row: Greek radio stations live (Hit 88.9, Music 89.2, Athens DeeJay 95.2, Μάχη 99.8, ERT's stations and more).
 - **Σειρές** row: series and shows from every channel, with name and poster, searchable. Each one lists its episodes and plays the channel's own stream (up to 1080p), with Greek subtitles where the site has them.
 - **Ταινίες**: films, found through search only.
 - **One entry per show:** shows that also exist on IMDb appear once, under the IMDb (Cinemeta) entry, with Greekio's streams on it, so they merge with your other catalog add-ons.
@@ -55,10 +55,10 @@ On a TV box without a keyboard, it's easiest to open the configure page on your 
 ### Options on the configure page
 
 - **Language**: English or Greek (switch at the top). It sets the page and the add-on's row names.
-- **Rows on the Board** (at the end): turn the Live row or the combined Series row off, or the Radio row on. Channels' own rows work even with the Series row off, so you can have just a MEGA row.
+- **Rows on the Board** (at the end): turn the Live row, the Radio row or the combined Series row off. Channels' own rows work even with the Series row off, so you can have just a MEGA row.
 - **Channels**: untick a channel to hide it from the rows (it is still found by search), or give a channel's series their own row ("MEGA Series", "Alpha Series", ...).
 - **Extra live channels**: ERT Kids, ERT Sports 1-4, Star International, Cyprus, Regional.
-- **Radio stations**: tick the stations you want (or Select all). Ticking one turns the Radio row on.
+- **Radio stations**: all ticked to start; untick the ones you don't want. With none ticked, the Radio row is off.
 
 Your choices go into the install address, for example `/kids-el-xaction24-rmegatv/manifest.json`, so nothing is stored anywhere. To change them, open Configure again and reinstall.
 
