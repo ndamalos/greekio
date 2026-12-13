@@ -4,7 +4,7 @@
 name: Nightly build and deploy
 on:
   schedule:
-    - cron: '0 1 * * *' # 03:00 Athens (winter), 04:00 in summer
+    - cron: '23 1 * * *' # 03:23 Athens (winter), 04:23 in summer; off the hour, since GitHub drops busy top-of-hour schedules
   push:
     branches: [main]
     paths-ignore: ['**.md', 'test/**', '.github/dependabot.yml']
