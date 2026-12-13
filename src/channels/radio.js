@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Greek radio: the stations' own live audio streams (Icecast/Shoutcast, MP3 or AAC), as
 // their websites' players use them. They show in their own "Radio" row (catalog gr-radio,
-// off with the `noradio` install option), never in the Live row: group 'radio' is not an
+// opt-in with the `radio` or p<station> install options), never in the Live row: group 'radio' is not an
 // extras group, lib/options.js keeps the two rows apart.
 // Found and tested from Greece, Dec 2026, on each station's own player page; none needs a
 // Referer, cookie or login. The revma.com links redirect to a short-lived token URL by

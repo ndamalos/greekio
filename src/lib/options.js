@@ -6,11 +6,12 @@
 //   kids sports starint cyprus regional  optional extra live channels (lib/extras.js)
 //   el                           Greek row names and description (default English)
 //   q1080 | qauto                accepted from old links and ignored (episodes have one Auto stream)
-//   nolive | noseries            leave the Live row / the Series rows off the Board
-//   noradio                      leave the Radio row off the Board
+//   nolive | noseries            leave the Live row / the combined Series row off the Board
+//   radio                        add the Radio row with every station (off by default, Dec 2026)
+//   p<station>                   add the Radio row with only the picked stations (id after "radio:")
+//   noradio | n<station>         from older links: no Radio row / Radio row minus that station
 //   x<channel>                   hide a channel from the rows (it stays in search)
-//   n<station>                   leave a radio station (id after "radio:") out of the Radio row
-//   r<channel>                   give a channel's series their own row
+//   r<channel>                   give a channel's series their own row (also with noseries)
 //
 //   /kids-el-xskai-rmegatv/manifest.json
 //
@@ -18,30 +19,37 @@
 // Used by the local server (src/index.js, src/addon.js) and by the Worker.
 const extras = require('./extras')
 
-const FLAGS = ['el', 'q1080', 'qauto', 'nolive', 'noseries', 'noradio']
-const DEFAULTS = Object.freeze({ extras: [], lang: 'en', noLive: false, noSeries: false, noRadio: false, hide: [], rows: [], noStations: [] })
+const FLAGS = ['el', 'q1080', 'qauto', 'nolive', 'noseries', 'radio', 'noradio']
+const DEFAULTS = Object.freeze({ extras: [], lang: 'en', noLive: false, noSeries: false, radio: false, hide: [], rows: [], stations: [], noStations: [] })
 
 // "kids-el-xskai" -> options, or null if any token is unknown (so "catalog", "meta" etc.
 // are never taken for options).
 function parse (segment) {
   if (!segment || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(segment)) return null
-  const o = { ...DEFAULTS, extras: [], hide: [], rows: [], noStations: [] }
+  const o = { ...DEFAULTS, extras: [], hide: [], rows: [], stations: [], noStations: [] }
+  let noRadio = false
+  // Flags first: "radio" and "regional" would otherwise read as r<channel>.
   for (const t of segment.split('-')) {
     if (extras.KEYS.includes(t)) o.extras.push(t)
     else if (t === 'el') o.lang = 'el'
     else if (t === 'q1080' || t === 'qauto') { /* old links: one Auto stream now */ }
     else if (t === 'nolive') o.noLive = true
     else if (t === 'noseries') o.noSeries = true
-    else if (t === 'noradio') o.noRadio = true
+    else if (t === 'radio') o.radio = true
+    else if (t === 'noradio') noRadio = true
     else if (/^x[a-z0-9]+$/.test(t)) o.hide.push(t.slice(1))
     else if (/^r[a-z0-9]+$/.test(t)) o.rows.push(t.slice(1))
+    else if (/^p[a-z0-9]+$/.test(t)) o.stations.push(t.slice(1))
     else if (/^n[a-z0-9]+$/.test(t)) o.noStations.push(t.slice(1))
     else return null
   }
+  if (o.stations.length || o.noStations.length) o.radio = true
+  if (noRadio) Object.assign(o, { radio: false, stations: [], noStations: [] })
   o.extras = extras.KEYS.filter(k => o.extras.includes(k))
   o.hide = [...new Set(o.hide)].sort()
   o.rows = [...new Set(o.rows)].filter(k => !o.hide.includes(k)).sort()
-  o.noStations = [...new Set(o.noStations)].sort()
+  o.stations = [...new Set(o.stations)].sort()
+  o.noStations = o.stations.length ? [] : [...new Set(o.noStations)].sort()
   return o
 }
 
@@ -53,10 +61,11 @@ function format (o) {
     o.lang === 'el' && 'el',
     o.noLive && 'nolive',
     o.noSeries && 'noseries',
-    o.noRadio && 'noradio',
+    o.radio && !(o.stations || []).length && !(o.noStations || []).length && 'radio',
     ...[...new Set(o.hide || [])].sort().map(k => 'x' + k),
     ...[...new Set(o.rows || [])].filter(k => !(o.hide || []).includes(k)).sort().map(k => 'r' + k),
-    ...[...new Set(o.noStations || [])].sort().map(k => 'n' + k)
+    ...(o.radio ? [...new Set(o.stations || [])].sort().map(k => 'p' + k) : []),
+    ...(o.radio && !(o.stations || []).length ? [...new Set(o.noStations || [])].sort().map(k => 'n' + k) : [])
   ].filter(Boolean).join('-')
 }
 
@@ -79,15 +88,14 @@ function manifestFor (base, o, chans) {
   const search = [{ name: 'search', isRequired: false }]
   const catalogs = []
   if (!o.noLive) catalogs.push({ type: 'tv', id: 'gr-live', name: t.live })
-  if (!o.noRadio) catalogs.push({ type: 'tv', id: 'gr-radio', name: t.radio })
+  if (o.radio) catalogs.push({ type: 'tv', id: 'gr-radio', name: t.radio })
   if (!splitSeries(o)) {
     catalogs.push({ type: 'series', id: 'gr-shows', name: t.series, extra: search })
   } else {
     const shown = chans.filter(c => c.series && !o.hide.includes(c.key))
-    if (!o.noSeries) {
-      if (shown.some(c => !o.rows.includes(c.key))) catalogs.push({ type: 'series', id: 'gr-shows', name: t.series })
-      for (const c of shown.filter(c => o.rows.includes(c.key))) catalogs.push({ type: 'series', id: 'gr-shows-' + c.key, name: t.own(c.name) })
-    }
+    // noseries drops the combined row only: own rows stay (e.g. just a MEGA row).
+    if (!o.noSeries && shown.some(c => !o.rows.includes(c.key))) catalogs.push({ type: 'series', id: 'gr-shows', name: t.series })
+    for (const c of shown.filter(c => o.rows.includes(c.key))) catalogs.push({ type: 'series', id: 'gr-shows-' + c.key, name: t.own(c.name) })
     catalogs.push({ type: 'series', id: 'gr-search', name: t.search, extra: [{ name: 'search', isRequired: true }] })
   }
   catalogs.push({ type: 'movie', id: 'gr-movies', name: t.movies, extra: [{ name: 'search', isRequired: true }] })
@@ -117,10 +125,12 @@ function seriesCatalog (id, shows, o, search, prefiltered = false) {
 }
 
 // Live row: main channels plus the picked extras, minus hidden channels. Radio row
-// (row 'radio'): the feeds in group 'radio', minus stations left out with n<id>. feeds: [{ meta, group }] (group = extras
-// key, 'radio' or null).
+// (row 'radio'): the feeds in group 'radio', only the picked ones (p<id>) if any, minus
+// stations left out by old n<id> links. feeds: [{ meta, group }] (group = extras key,
+// 'radio' or null).
+const radioPicked = (o, id) => (o.stations || []).length ? o.stations.includes(id) : !(o.noStations || []).includes(id)
 const liveFilter = (feeds, o, row = 'live') => feeds.filter(f => row === 'radio'
-  ? f.group === 'radio' && !(o.noStations || []).includes(String(f.meta.id).split(':')[1])
+  ? f.group === 'radio' && radioPicked(o, String(f.meta.id).split(':')[1])
   : f.group !== 'radio' && (!f.group || o.extras.includes(f.group)) && !o.hide.includes(String(f.meta.id).split(':')[0]))
 
 // One Auto stream per episode: streams built before that (cached in the static build)

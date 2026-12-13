@@ -67,17 +67,19 @@ test('options.parse / format round trip, unknown tokens rejected', () => {
 test('manifestFor: default rows, own rows, search-only catalog, language', () => {
   const base = { name: 'Greekio', behaviorHints: { configurable: true } }
   const d = options.manifestFor(base, options.DEFAULTS, CHANS)
-  assert.deepStrictEqual(ids(d), ['gr-live', 'gr-radio', 'gr-shows', 'gr-movies'])
-  assert.strictEqual(d.catalogs[2].name, 'Series')
+  assert.deepStrictEqual(ids(d), ['gr-live', 'gr-shows', 'gr-movies'], 'Radio row is opt-in')
+  assert.strictEqual(d.catalogs[1].name, 'Series')
   assert.strictEqual(d.behaviorHints.configurable, true)
   const o = options.manifestFor(base, options.parse('el-nolive-noradio-rmegatv'), CHANS)
   assert.deepStrictEqual(ids(o), ['gr-shows', 'gr-shows-megatv', 'gr-search', 'gr-movies'])
   assert.strictEqual(o.catalogs[1].name, 'MEGA Σειρές')
   assert.strictEqual(o.behaviorHints.configurable, false)
   assert.ok(!o.catalogs[0].extra, 'the Board row has no search, gr-search does')
-  assert.deepStrictEqual(ids(options.manifestFor(base, options.parse('rmegatv-rskai'), CHANS)), ['gr-live', 'gr-radio', 'gr-shows-megatv', 'gr-shows-skai', 'gr-search', 'gr-movies'])
+  assert.deepStrictEqual(ids(options.manifestFor(base, options.parse('rmegatv-rskai'), CHANS)), ['gr-live', 'gr-shows-megatv', 'gr-shows-skai', 'gr-search', 'gr-movies'])
   assert.deepStrictEqual(ids(options.manifestFor(base, options.parse('noseries-noradio'), CHANS)), ['gr-live', 'gr-search', 'gr-movies'])
-  assert.strictEqual(options.manifestFor(base, options.parse('el'), CHANS).catalogs[1].name, 'Ραδιόφωνο')
+  assert.strictEqual(options.manifestFor(base, options.parse('el-radio'), CHANS).catalogs[1].name, 'Ραδιόφωνο')
+  assert.deepStrictEqual(ids(options.manifestFor(base, options.parse('noseries-rmegatv'), CHANS)), ['gr-live', 'gr-shows-megatv', 'gr-search', 'gr-movies'], 'own row without the Series row')
+  assert.deepStrictEqual(ids(options.manifestFor(base, options.parse('pmusic892'), CHANS)), ['gr-live', 'gr-radio', 'gr-shows', 'gr-movies'], 'a picked station turns the Radio row on')
 })
 
 test('seriesCatalog: hidden channels stay searchable, own rows split out', () => {
@@ -101,7 +103,15 @@ test('liveFilter and filterQuality', () => {
   const nm = options.parse('nmusic892')
   assert.deepStrictEqual(options.liveFilter(feeds3, nm, 'radio').map(f => f.meta.id), ['radio:hit889'], 'n<station> leaves a station out')
   assert.strictEqual(options.format(nm), 'nmusic892')
+  assert.strictEqual(nm.radio, true, 'old n<station> links keep their Radio row')
   assert.strictEqual(options.splitSeries(nm), false, 'leaving out a station keeps the Series row as it is')
+  const pm = options.parse('pmusic892')
+  assert.deepStrictEqual(options.liveFilter(feeds3, pm, 'radio').map(f => f.meta.id), ['radio:music892'], 'p<station> keeps only the picked ones')
+  assert.strictEqual(options.format(pm), 'pmusic892')
+  const r = options.parse('radio')
+  assert.deepStrictEqual([r.radio, r.rows, options.format(r)], [true, [], 'radio'], '"radio" is a flag, not an own row for "adio"')
+  assert.strictEqual(options.parse('noradio-nmusic892').radio, false)
+  assert.strictEqual(options.DEFAULTS.radio, false)
   const both = [{ name: 'Greekio · MEGA · 1080p' }, { name: 'Greekio · MEGA · Auto' }]
   assert.deepStrictEqual(options.filterQuality(both).map(s => s.name), ['Greekio · MEGA · Auto'], 'old cached builds: only Auto')
   const one = [{ name: 'Greekio · Alpha' }]
