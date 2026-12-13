@@ -37,7 +37,7 @@ const manifest = {
     { name: 'stream', types: ['tv', 'series', 'movie'], idPrefixes: ['tt', ...channels.map(c => c.key + ':')] }
   ],
   types: ['tv', 'series', 'movie'],
-  // Default catalogs (Live, Series, movie search); manifestFor() changes them per install.
+  // Default catalogs (Live, Radio, Series, Films); manifestFor() changes them per install.
   catalogs: [],
   // Install options (lib/options.js). The "Configure" button opens /configure, which
   // builds a short install URL such as /kids-el-xskai/manifest.json.
@@ -107,7 +107,10 @@ async function catalog ({ id, extra, config }) {
   } else if (id.startsWith('gr-shows') || id === 'gr-search') {
     const shows = search ? await fromAll('searchSeries', search) : await fromAll('listSeries')
     metas = options.seriesCatalog(id, withImdbIdsKeyed(shows.filter(m => !availability.showHidden(m.id))), o, search, true)
-  } else if (id === 'gr-movies' && search) metas = await fromAll('searchMovies', search)
+  } else if (id === 'gr-movies') {
+    const films = search ? await fromAll('searchMovies', search) : await fromAll('listMovies')
+    metas = options.movieCatalog(films.map(m => ({ meta: m, ch: String(m.id).split(':')[0] })), o, search)
+  }
   // Short cache: Stremio keeps catalog responses for this long, even across reinstalls.
   return { metas, cacheMaxAge: id === 'gr-live' || id === 'gr-radio' ? 300 : 1800 }
 }

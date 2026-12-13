@@ -18,7 +18,8 @@ Greekio is a [Stremio](https://www.stremio.com/) add-on (it works in Nuvio too) 
 - **Live** row: Greek channels live, playing inside Stremio/Nuvio, with what's on now and next (from Digea's and ERT's programme guides).
 - **Radio** row: Greek radio stations live (Hit 88.9, Music 89.2, Athens DeeJay 95.2, Μάχη 99.8, ERT's stations and more).
 - **Σειρές** row: series and shows from every channel, with name and poster, searchable. Each one lists its episodes and plays the channel's own stream (up to 1080p), with Greek subtitles where the site has them.
-- **Ταινίες**: films, found through search only.
+- **Films** row: about 270 Greek films from ERTFLIX, on the Board and in search (turn the row off on /configure and they stay in search). Most play only in Greece.
+- Every row's name starts with **Greekio** (Greekio Live, Greekio Series, ...), so you can tell them apart from other add-ons' rows.
 - **One entry per show:** shows that also exist on IMDb appear once, under the IMDb (Cinemeta) entry, with Greekio's streams on it, so they merge with your other catalog add-ons.
 - **Only what plays:** shows, episodes and live channels without a working stream are hidden.
 
@@ -55,7 +56,7 @@ On a TV box without a keyboard, it's easiest to open the configure page on your 
 ### Options on the configure page
 
 - **Language**: English or Greek (switch at the top). It sets the page and the add-on's row names.
-- **Rows on the Board** (at the end): turn the Live row, the Radio row or the combined Series row off. Channels' own rows work even with the Series row off, so you can have just a MEGA row.
+- **Rows on the Board** (at the end): turn the Live row, the Radio row, the Films row or the combined Series row off. Channels' own rows work even with the Series row off, so you can have just a MEGA row.
 - **Channels**: untick a channel to hide it from the rows (it is still found by search), or give a channel's series their own row ("MEGA Series", "Alpha Series", ...).
 - **Extra live channels**: ERT Kids, ERT Sports 1-4, Star International, Cyprus, Regional.
 - **Radio stations**: all ticked to start; untick the ones you don't want. With none ticked, the Radio row is off.
@@ -69,7 +70,7 @@ It's free and needs no account. Video streams straight from the broadcasters to 
 - **Live:** ΕΡΤ1, ΕΡΤ2, ΕΡΤ3, ΕΡΤ News, ΕΡΤ World, MEGA News, ANT1, Alpha, Star, Skai, Open, MAK TV, Action24, ONE, Kontra, Groovy, Βουλή TV
 - **Radio:** Hit 88.9, Music 89.2, Athens DeeJay 95.2, Μάχη 99.8, ΕΡΤ Πρώτο, ΕΡΤ Δεύτερο, ΕΡΤ Τρίτο, ΕΡΑ Σπορ, ΕΡΤ Kosmos, Menta 88.0, Λάμψη 92.3, Pepper 96.6, Love Radio 97.5, Real FM 97.8, Μελωδία 99.2, ΣΚΑΪ 100.3, Sfera 102.2. Each plays the station's own live stream, the one its website's player uses.
 - **Optional live extras** (picked on the configure page): ERT Kids; ERT Sports 1-4 (only while they broadcast; sports rights are stricter, so the page says it's at your own risk); Star International; Cyprus (ΡΙΚ 1, ΡΙΚ 2, ΡΙΚ HD, ΡΙΚ Sat, Omega, Sigma, ANT1 Cyprus); Regional (TV Creta, Θράκη Net, Aeolos TV, Syros TV1, Best TV, Vergina TV, Diavata TV, Pella TV, Ena Channel, Star Κεντρικής Ελλάδας, Alert TV, High TV, Euro TV, Gnomi TV)
-- **Series and shows:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr), Star (star.gr), Skai (skai.gr), Open (tvopen.gr), ΕΡΤ Αρχείο (archive.ert.gr: classic ERT series such as Λωξάντρα and Το μινόρε της αυγής, plus kids' series). Full old series that broadcasters post on their own official YouTube channels (Sigma TV, Alpha, OPEN, MEGA), played as YouTube videos. ERTFLIX (ERT's on-demand) comes from a catalogue snapshot refreshed about monthly from Greece (`npm run ertflix-snapshot`); its films only when you run Greekio yourself. Most ERTFLIX videos play only in Greece.
+- **Series and shows:** MEGA (megatv.com), Alpha (alphatv.gr), ANT1 (antenna.gr), Star (star.gr), Skai (skai.gr), Open (tvopen.gr), ΕΡΤ Αρχείο (archive.ert.gr: classic ERT series such as Λωξάντρα and Το μινόρε της αυγής, plus kids' series). Full old series that broadcasters post on their own official YouTube channels (Sigma TV, Alpha, OPEN, MEGA), played as YouTube videos. ERTFLIX (ERT's on-demand) comes from a catalogue snapshot refreshed about monthly from Greece (`npm run ertflix-snapshot`); its films fill the Films row. Most ERTFLIX videos play only in Greece.
 - ANT1 episodes play only for viewers in Greece. MAD TV is in the code but hidden for now, because its stream doesn't start in Stremio or Nuvio.
 
 ## How the hosted version works
@@ -194,7 +195,7 @@ Long-running MEGA shows (news) are capped at 20 pages of 25 episodes; set `MEGA_
 - ERT's live feeds stay in `ert.js`; `ertflix.js` adds ERT's on-demand catalogue under its own id prefix (`ertflix:`).
 - ertflix.gr runs on Nagra OpenTV (`api.ertflix.opentv.com`). Like the website, the module first gets a guest token (`POST /ias/v2/anonymoustoken`, header `tenantId: nagra`), cached and renewed on 401.
 - Series row = the guest pages' rails for series, shows, documentaries and kids (`/contentdelivery/v1/templateviews/<page>/rails/<rail>`). Seasons from `/metadata/delivery/ERT/vod/series`, episodes from `/metadata/delivery/v2/ERT/vod/editorials`.
-- Movies: the "Όλες οι Ταινίες" rail, found by search.
+- Movies: the "Όλες οι Ταινίες" rail, in the Films row and search.
 - Only DRM-free videos (`/bpk-vod/vod-nodrm/`) are offered, as HLS. Videos that need Nagra DRM are left out.
 
 ### One entry per show (IMDb matching)
@@ -256,6 +257,7 @@ test/                  offline tests
    - `name`: display name
    - `live()` (optional): the channel's live item(s), one meta or an array, `{ id: '<key>:live', type: 'tv', name, poster, ... }`
    - `listSeries()` (optional): series metas `{ id, type: 'series', name, poster }`
+   - `listMovies()` (optional): film metas `{ id, type: 'movie', name, poster }` for the Films row
    - `searchSeries(q)`, `searchMovies(q)` (optional): metas matching `q` (return `[]` if none)
    - `getMeta(id)`: full meta (with `videos` for series)
    - `getStreams(id)`: Stremio stream objects for a live, episode or movie id

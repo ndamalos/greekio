@@ -17,6 +17,7 @@ const T = {
     rowLive: 'Live channels',
     rowSeries: 'Series',
     rowRadio: 'Radio (Greek stations)',
+    rowFilms: 'Films (ERTFLIX)',
     stations: 'Radio stations',
     stationsNote: 'Untick the stations you don\'t want. With none ticked, the Radio row is off.',
     selectAll: 'Select all',
@@ -40,6 +41,7 @@ const T = {
     rowLive: 'Ζωντανά κανάλια',
     rowSeries: 'Σειρές',
     rowRadio: 'Ραδιόφωνο (ελληνικοί σταθμοί)',
+    rowFilms: 'Ταινίες (ERTFLIX)',
     stations: 'Ραδιοφωνικοί σταθμοί',
     stationsNote: 'Ξετίκαρε τους σταθμούς που δεν θέλεις. Χωρίς κανέναν σταθμό, η γραμμή Ραδιόφωνο κλείνει.',
     selectAll: 'Επιλογή όλων',
@@ -143,6 +145,7 @@ function configurePage (manifest, chans, stations = []) {
       <label><input type="checkbox" id="live" checked> <span data-t="rowLive"></span></label>
       <label><input type="checkbox" id="series" checked> <span data-t="rowSeries"></span></label>
       <label><input type="checkbox" id="radio" checked> <span data-t="rowRadio"></span></label>
+      <label><input type="checkbox" id="films" checked> <span data-t="rowFilms"></span></label>
     </section>
   </form>
   <section>
@@ -160,7 +163,7 @@ function configurePage (manifest, chans, stations = []) {
   const $$ = (sel) => [...document.querySelectorAll(sel)]
   let lang = 'en'
 
-  // Same tokens as src/lib/options.js: extras, el, nolive, noseries, noradio, x<ch>, r<ch>,
+  // Same tokens as src/lib/options.js: extras, el, nolive, noseries, noradio, nofilms, x<ch>, r<ch>,
   // p<station>, n<station> ("radio" from older links is the default).
   function readUrl () {
     const seg = location.pathname.replace(/\\/configure\\/?$/, '').split('/').filter(Boolean).pop() || ''
@@ -175,6 +178,7 @@ function configurePage (manifest, chans, stations = []) {
       else if (t === 'noseries') box('#series')
       else if (t === 'radio') { /* the default */ }
       else if (t === 'noradio') none = true
+      else if (t === 'nofilms') box('#films')
       else if (/^x[a-z0-9]+$/.test(t)) box('[data-show="' + t.slice(1) + '"]')
       else if (/^r[a-z0-9]+$/.test(t)) box('[data-row="' + t.slice(1) + '"]')
       else if (/^p[a-z0-9]+$/.test(t)) picks.push(t.slice(1))
@@ -198,6 +202,7 @@ function configurePage (manifest, chans, stations = []) {
       !document.getElementById('live').checked && 'nolive',
       !document.getElementById('series').checked && 'noseries',
       (!radioOn || picked.length === 0) && 'noradio',
+      !document.getElementById('films').checked && 'nofilms',
       ...hide.map(k => 'x' + k),
       ...on('[data-row]').map(b => b.dataset.row).filter(k => !hide.includes(k)).sort().map(k => 'r' + k),
       // A subset: list whichever is shorter, the picked stations or the left-out ones.

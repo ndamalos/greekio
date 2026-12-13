@@ -8,6 +8,7 @@
 //   q1080 | qauto                accepted from old links and ignored (episodes have one Auto stream)
 //   nolive | noseries            leave the Live row / the combined Series row off the Board
 //   noradio                      leave the Radio row off the Board (it is on, every station, by default)
+//   nofilms                      leave the Films row off the Board (films stay in search)
 //   p<station>                   Radio row with only the picked stations (id after "radio:")
 //   n<station>                   Radio row without that station (the page uses whichever list is shorter)
 //   radio                        accepted (from links of 13 Dec 2026, when Radio was opt-in); the default
@@ -20,8 +21,8 @@
 // Used by the local server (src/index.js, src/addon.js) and by the Worker.
 const extras = require('./extras')
 
-const FLAGS = ['el', 'q1080', 'qauto', 'nolive', 'noseries', 'radio', 'noradio']
-const DEFAULTS = Object.freeze({ extras: [], lang: 'en', noLive: false, noSeries: false, radio: true, hide: [], rows: [], stations: [], noStations: [] })
+const FLAGS = ['el', 'q1080', 'qauto', 'nolive', 'noseries', 'radio', 'noradio', 'nofilms']
+const DEFAULTS = Object.freeze({ extras: [], lang: 'en', noLive: false, noSeries: false, noFilms: false, radio: true, hide: [], rows: [], stations: [], noStations: [] })
 
 // "kids-el-xskai" -> options, or null if any token is unknown (so "catalog", "meta" etc.
 // are never taken for options).
@@ -38,6 +39,7 @@ function parse (segment) {
     else if (t === 'noseries') o.noSeries = true
     else if (t === 'radio') { /* the default */ }
     else if (t === 'noradio') noRadio = true
+    else if (t === 'nofilms') o.noFilms = true
     else if (/^x[a-z0-9]+$/.test(t)) o.hide.push(t.slice(1))
     else if (/^r[a-z0-9]+$/.test(t)) o.rows.push(t.slice(1))
     else if (/^p[a-z0-9]+$/.test(t)) o.stations.push(t.slice(1))
@@ -62,6 +64,7 @@ function format (o) {
     o.noLive && 'nolive',
     o.noSeries && 'noseries',
     !o.radio && 'noradio',
+    o.noFilms && 'nofilms',
     ...[...new Set(o.hide || [])].sort().map(k => 'x' + k),
     ...[...new Set(o.rows || [])].filter(k => !(o.hide || []).includes(k)).sort().map(k => 'r' + k),
     ...(o.radio ? [...new Set(o.stations || [])].sort().map(k => 'p' + k) : []),
@@ -77,9 +80,11 @@ const isDefault = (o) => format(o) === ''
 // search-only catalog so it still covers every channel without duplicates.
 const splitSeries = (o) => o.noSeries || o.hide.length > 0 || o.rows.length > 0
 
+// Row names start with "Greekio", as other add-ons do, so people can tell our rows
+// apart on a Board with several add-ons (Nikos, Dec 2026).
 const TEXT = {
-  en: { live: 'Live', radio: 'Radio', series: 'Series', movies: 'Movies', search: 'Greekio search', own: (n) => `${n} Series`, desc: 'Live TV, radio and series from Greek channels. Channels: ' },
-  el: { live: 'Live', radio: 'Ραδιόφωνο', series: 'Σειρές', movies: 'Ταινίες', search: 'Αναζήτηση Greekio', own: (n) => `${n} Σειρές`, desc: 'Ζωντανή τηλεόραση, ραδιόφωνο και σειρές από ελληνικά κανάλια. Κανάλια: ' }
+  en: { live: 'Greekio Live', radio: 'Greekio Radio', series: 'Greekio Series', movies: 'Greekio Films', search: 'Greekio search', own: (n) => `Greekio ${n} Series`, desc: 'Live TV, radio, series and films from Greek channels. Channels: ' },
+  el: { live: 'Greekio Live', radio: 'Greekio Ραδιόφωνο', series: 'Greekio Σειρές', movies: 'Greekio Ταινίες', search: 'Αναζήτηση Greekio', own: (n) => `Greekio ${n} Σειρές`, desc: 'Ζωντανή τηλεόραση, ραδιόφωνο, σειρές και ταινίες από ελληνικά κανάλια. Κανάλια: ' }
 }
 
 // The manifest for one install. chans: [{ key, name, series }] in row order.
@@ -98,7 +103,8 @@ function manifestFor (base, o, chans) {
     for (const c of shown.filter(c => o.rows.includes(c.key))) catalogs.push({ type: 'series', id: 'gr-shows-' + c.key, name: t.own(c.name) })
     catalogs.push({ type: 'series', id: 'gr-search', name: t.search, extra: [{ name: 'search', isRequired: true }] })
   }
-  catalogs.push({ type: 'movie', id: 'gr-movies', name: t.movies, extra: [{ name: 'search', isRequired: true }] })
+  // Films: a row on the Board (with search), or search only with nofilms.
+  catalogs.push({ type: 'movie', id: 'gr-movies', name: t.movies, extra: [{ name: 'search', isRequired: !!o.noFilms }] })
   return {
     ...base,
     description: t.desc + chans.map(c => c.name).join(', '),
@@ -122,6 +128,17 @@ function seriesCatalog (id, shows, o, search, prefiltered = false) {
   const m = id.match(/^gr-shows-([a-z0-9]+)$/)
   if (m && !search) return shows.filter(s => s.ch === m[1] && !o.hide.includes(s.ch)).map(s => s.meta)
   return []
+}
+
+// Films row and film search. films: [{ meta, ch }]. The row leaves out hidden
+// channels (x<channel>); search covers every channel, as for series.
+function movieCatalog (films, o, search) {
+  if (search) {
+    const q = norm(search)
+    return films.filter(f => norm(f.meta.name).includes(q)).map(f => f.meta)
+  }
+  if (o.noFilms) return []
+  return films.filter(f => !o.hide.includes(f.ch)).map(f => f.meta)
 }
 
 // Live row: main channels plus the picked extras, minus hidden channels. Radio row
@@ -153,4 +170,4 @@ function middleware (req, res, next) {
   next()
 }
 
-module.exports = { FLAGS, DEFAULTS, TEXT, parse, format, from, isDefault, splitSeries, manifestFor, seriesCatalog, liveFilter, filterQuality, middleware }
+module.exports = { FLAGS, DEFAULTS, TEXT, parse, format, from, isDefault, splitSeries, manifestFor, seriesCatalog, movieCatalog, liveFilter, filterQuality, middleware }

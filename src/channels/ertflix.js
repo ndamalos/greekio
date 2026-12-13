@@ -175,6 +175,11 @@ async function searchSeries (query) {
   return (await seriesItems()).filter(m => normalise(m.name).includes(q))
 }
 
+// Every film, without its stream URL (the Films row).
+async function listMovies () {
+  return (await movies()).map(({ url, ...m }) => m)
+}
+
 async function searchMovies (query) {
   const q = normalise(query)
   return (await movies()).filter(m => normalise(m.name).includes(q)).map(({ url, ...m }) => m)
@@ -293,6 +298,7 @@ module.exports = {
   SNAPSHOT_FILE,
   listSeries,
   searchSeries,
+  listMovies,
   searchMovies,
   getMeta,
   getStreams

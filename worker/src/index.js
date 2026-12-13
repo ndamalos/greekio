@@ -68,7 +68,12 @@ async function catalog (env, origin, type, id, extra, opts) {
     const shows = metas.map((meta, i) => ({ meta, ch: channels[i] || String(meta.id).split(':')[0] }))
     return { metas: options.seriesCatalog(id, shows, opts, extra.search), cacheMaxAge: 1800 }
   }
-  return { metas: [], cacheMaxAge: 1800 } // movies: search only, none in the hosted build yet
+  if (id === 'gr-movies') {
+    const { metas = [], channels = [] } = await data(env, origin, 'catalog/gr-movies.json') || {}
+    const films = metas.map((meta, i) => ({ meta, ch: channels[i] || String(meta.id).split(':')[0] }))
+    return { metas: options.movieCatalog(films, opts, extra.search), cacheMaxAge: 1800 }
+  }
+  return { metas: [], cacheMaxAge: 1800 }
 }
 
 async function meta (env, origin, id, opts) {
