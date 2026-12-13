@@ -2,7 +2,7 @@
 name: Weekly report
 on:
   schedule:
-    - cron: '0 7 * * 1' # Monday 09:00 Athens (winter)
+    - cron: '37 6 * * 1' # Monday 08:37 Athens (winter), off the hour
   workflow_dispatch:
 permissions:
   contents: read
