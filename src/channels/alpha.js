@@ -142,6 +142,7 @@ async function getMeta (id) {
         title: ep.title,
         season: m ? Number(m[1]) : 1,
         episode: m ? Number(m[2]) : i + 1,
+        numbered: !!m, // number from the site (lib/imdb.js maps these by S:E)
         thumbnail: ep.thumbnail,
         overview: ep.overview
       }

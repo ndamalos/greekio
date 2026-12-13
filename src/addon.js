@@ -72,21 +72,20 @@ function withImdbIdsKeyed (metas) {
 }
 const withImdbIds = (metas) => withImdbIdsKeyed(metas).map(x => x.meta)
 
-// tt…:S:E -> our stream for the same episode (episodes matched by broadcast order).
+// tt…:S:E -> our stream for the same episode (matched by S:E number, absolute number or
+// broadcast order: imdb.pickMode).
 async function imdbStreams (id) {
   const [tt, s, e] = id.split(':')
   const ours = imdb.oursFor(tt)
   if (!ours.length || !s || !e) return [] // most tt ids are not ours: answer at once
-  const { index, total } = await imdb.episodeIndex(tt, Number(s), Number(e))
-  if (index < 0) return []
   const lists = await Promise.all(ours.map(async ourId => {
     const c = channelFor(ourId)
     if (!c) return []
     try {
-      const eps = imdb.ourEpisodes((await c.getMeta(ourId)) || {})
-      if (!eps[index] || !imdb.countsClose(eps.length, total)) return []
-      const streams = (await c.getStreams(eps[index].id))
-        .map(st => ({ ...st, description: [eps[index].title, st.description].filter(Boolean).join('\n') }))
+      const ep = await imdb.ourEpisodeFor(tt, Number(s), Number(e), await c.getMeta(ourId))
+      if (!ep) return []
+      const streams = (await c.getStreams(ep.id))
+        .map(st => ({ ...st, description: [ep.title, st.description].filter(Boolean).join('\n') }))
       return withQuality(streams, `Greekio · ${c.name}`)
     } catch (err) {
       console.error(`imdb stream ${id} via ${ourId}:`, err.message)

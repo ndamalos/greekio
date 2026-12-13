@@ -139,6 +139,7 @@ async function getMeta (id) {
           title: v.title,
           season: season ? Number(season[1]) : 1,
           episode: ep ? Number(ep[1]) : i + 1,
+          numbered: !!ep,
           thumbnail: v.thumbnail,
           overview: v.overview
         }
