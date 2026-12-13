@@ -129,6 +129,7 @@ async function getMeta (id) {
         title: e.c.title || e.slug,
         season: e.season,
         episode: e.episode || i + 1,
+        numbered: !!e.episode,
         thumbnail: e.c.image,
         overview: e.c.overview
       }))

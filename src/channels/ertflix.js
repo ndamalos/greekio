@@ -211,6 +211,7 @@ async function seriesMeta (id) {
           title: e.Title || e.title,
           season: Number(e.SeasonNumber || season.SeasonNumber) || i + 1,
           episode: Number(e.episodeNumber || e.EpisodeNumber) || videos.length + 1,
+          numbered: !!Number(e.episodeNumber || e.EpisodeNumber),
           overview: e.Synopsis || e.Description,
           thumbnail: `${IMG}/tvshow/${e.id}/HorizontalPoster?aspect=16x9&width=640`,
           released: e.CUStartDate ? new Date(e.CUStartDate * 1000).toISOString() : undefined

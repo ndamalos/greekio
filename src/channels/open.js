@@ -102,7 +102,7 @@ async function getMeta (id) {
       videos: videos.map((v, i) => {
         const ep = v.title.match(/επεισ[οό]διο\s+(\d+)/i)
         const season = v.title.match(/(?:σεζ[οό]ν|κ[υύ]κλος)\s+(\d+)/i)
-        return { id: `${id}:${v.cid}`, title: v.title, season: season ? Number(season[1]) : 1, episode: ep ? Number(ep[1]) : i + 1, thumbnail: v.thumbnail }
+        return { id: `${id}:${v.cid}`, title: v.title, season: season ? Number(season[1]) : 1, episode: ep ? Number(ep[1]) : i + 1, numbered: !!ep, thumbnail: v.thumbnail }
       })
     }
   })

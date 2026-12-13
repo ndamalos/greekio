@@ -320,15 +320,12 @@ async function episodeStreams (id) {
 
 async function resolveTt (id) {
   const [tt, s, e] = id.split(':')
-  const { index, total } = await imdb.episodeIndex(tt, Number(s), Number(e))
-  if (index < 0) return []
   const out = []
   for (const ourId of imdb.oursFor(tt)) {
     const c = channelFor(ourId)
     if (!c) continue
-    const eps = imdb.ourEpisodes((await addon.meta({ id: ourId })).meta || {})
-    const ep = eps[index]
-    if (!ep || !imdb.countsClose(eps.length, total)) continue
+    const ep = await imdb.ourEpisodeFor(tt, Number(s), Number(e), (await addon.meta({ id: ourId })).meta)
+    if (!ep) continue
     if (WORKER_RESOLVE.includes(c.key)) { out.push({ resolve: c.key, id: ep.id, title: ep.title }); continue }
     const streams = (await episodeStreams(ep.id)) || []
     out.push(...streams.map(st => ({ ...st, description: [ep.title, st.description].filter(Boolean).join('\n') })))

@@ -346,3 +346,27 @@ test('youtube keeps only full-episode playlists of official channels and never l
     if (realKey === undefined) delete process.env.YOUTUBE_API_KEY; else process.env.YOUTUBE_API_KEY = realKey
   }
 })
+
+test('imdb.pickMode lines our episodes up with Cinemeta by S:E, absolute number or order', () => {
+  const imdb = require('../src/lib/imdb')
+  // Cinemeta: 5 seasons of 80 episodes (like Το Σόι σου, 400 on IMDb).
+  const theirs = []
+  for (let s = 1; s <= 5; s++) for (let e = 1; e <= 80; e++) theirs.push({ season: s, episode: e })
+  // Alpha keeps only season 5 (numbers from the page slug): 'se', not order.
+  const alpha = Array.from({ length: 80 }, (_, i) => ({ id: 'a' + i, season: 5, episode: i + 1, numbered: true }))
+  assert.strictEqual(imdb.pickMode(alpha, theirs), 'se')
+  const i = theirs.findIndex(v => v.season === 5 && v.episode === 3)
+  assert.strictEqual(imdb.ourEpisodeAt('se', alpha, theirs, i).id, 'a2')
+  assert.strictEqual(imdb.ourEpisodeAt('se', alpha, theirs, 0), undefined) // S1E1: we don't have it
+  // MEGA style: all season 1, "Επεισόδιο 161..240" running on across seasons: 'abs'.
+  const mega = Array.from({ length: 80 }, (_, i) => ({ id: 'm' + i, season: 1, episode: 161 + i, numbered: true }))
+  assert.strictEqual(imdb.pickMode(mega, theirs), 'abs')
+  assert.strictEqual(imdb.ourEpisodeAt('abs', mega, theirs, 160).id, 'm0')
+  // No numbers from the site: only close counts count, by order.
+  const plain = Array.from({ length: 398 }, (_, i) => ({ id: 'p' + i, season: 1, episode: i + 1 }))
+  assert.strictEqual(imdb.pickMode(plain, theirs), 'order')
+  assert.strictEqual(imdb.pickMode(plain.slice(0, 83), theirs), null)
+  // A different show with the same name: numbers that don't exist there.
+  const other = Array.from({ length: 30 }, (_, i) => ({ id: 'o' + i, season: 9, episode: i + 1, numbered: true }))
+  assert.strictEqual(imdb.pickMode(other, theirs), null)
+})

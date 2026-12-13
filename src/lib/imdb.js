@@ -107,6 +107,50 @@ async function episodeIndex (tt, season, episode) {
   return { index: eps.findIndex(v => Number(v.season) === season && Number(v.episode) === episode), total: eps.length }
 }
 
+// How our episodes line up with Cinemeta's (theirs = regularEpisodes):
+//   'se'    by season and episode number: our episodes whose number came from the site
+//           (`numbered`) exist under the same S:E in Cinemeta. Works when the site has
+//           only some of the episodes (Alpha keeps the latest seasons of a long series).
+//   'abs'   our numbers run on across seasons (MEGA's "Επεισόδιο 212", all season 1):
+//           our episode N is Cinemeta's N-th regular episode.
+//   'order' no usable numbers, but the counts are close: by broadcast order.
+// null when none fits (then it is not the same show, or IMDb's list is too far off).
+const MIN_COVER = 0.9
+function pickMode (ours, theirs) {
+  if (!ours.length || !theirs.length) return null
+  const numbered = ours.filter(v => v.numbered)
+  if (numbered.length >= Math.max(1, ours.length * 0.8)) {
+    const have = new Set(theirs.map(v => `${Number(v.season)}:${Number(v.episode)}`))
+    const cover = (list) => list.filter(v => have.has(`${Number(v.season)}:${Number(v.episode)}`)).length / list.length
+    if (cover(numbered) >= MIN_COVER) return 'se'
+    const nums = numbered.map(v => Number(v.episode))
+    if (numbered.every(v => Number(v.season || 1) === 1) && new Set(nums).size === nums.length &&
+      nums.filter(n => n >= 1 && n <= theirs.length).length / nums.length >= MIN_COVER) return 'abs'
+  }
+  return countsClose(ours.length, theirs.length) ? 'order' : null
+}
+
+// Our episode for Cinemeta's episode `i` (index into theirs), or undefined.
+function ourEpisodeAt (mode, ours, theirs, i) {
+  const t = theirs[i]
+  if (!t) return undefined
+  if (mode === 'se') return ours.find(v => v.numbered && Number(v.season) === Number(t.season) && Number(v.episode) === Number(t.episode))
+  if (mode === 'abs') return ours.find(v => v.numbered && Number(v.episode) === i + 1)
+  if (mode === 'order') return ours[i]
+  return undefined
+}
+
+// tt…:S:E -> our episode in `ourMeta` (one of our shows mapped to tt), or undefined.
+async function ourEpisodeFor (tt, season, episode, ourMeta) {
+  const meta = await cinemeta(tt)
+  if (!meta || !ourMeta) return undefined
+  const theirs = regularEpisodes(meta)
+  const i = theirs.findIndex(v => Number(v.season) === season && Number(v.episode) === episode)
+  if (i < 0) return undefined
+  const ours = ourEpisodes(ourMeta)
+  return ourEpisodeAt(pickMode(ours, theirs), ours, theirs, i)
+}
+
 // --- matching (used by src/map-imdb.js) ------------------------------------------
 // Broadcaster labels on Wikidata that count as "this channel".
 const CHANNEL_WORDS = {
@@ -198,9 +242,10 @@ async function fromImdbSuggest (title) {
 // only called when there is a candidate to compare with. Returns a map entry.
 async function resolve (show, channelKey, loadOurMeta) {
   const title = cleanTitle(show.name)
+  let ourEps = null
   let ours = null
   const ourCount = async () => {
-    if (ours === null) ours = ourEpisodes((await loadOurMeta().catch(() => null)) || {}).length
+    if (ourEps === null) { ourEps = ourEpisodes((await loadOurMeta().catch(() => null)) || {}); ours = ourEps.length }
     return ours
   }
   let candidates
@@ -218,10 +263,12 @@ async function resolve (show, channelKey, loadOurMeta) {
   for (const c of candidates.slice(0, 4)) {
     const meta = await cinemeta(c.tt).catch(() => null)
     if (!meta) { tried.push(`${c.tt}: not in Cinemeta`); continue }
-    const theirs = regularEpisodes(meta).length
-    const entry = { name: show.name, imdb: c.tt, imdbName: meta.name, year: meta.releaseInfo || meta.year, source: c.source, ours, theirs }
+    const theirEps = regularEpisodes(meta)
+    const theirs = theirEps.length
     if (!theirs) { tried.push(`${c.tt}: Cinemeta has no episodes`); continue }
-    if (!countsClose(ours, theirs)) { tried.push(`${c.tt} ${meta.name}: ${ours} vs ${theirs} episodes`); continue }
+    const mode = pickMode(ourEps, theirEps)
+    const entry = { name: show.name, imdb: c.tt, imdbName: meta.name, year: meta.releaseInfo || meta.year, source: c.source, ours, theirs, mode }
+    if (!mode) { tried.push(`${c.tt} ${meta.name}: ${ours} vs ${theirs} episodes, numbers don't line up`); continue }
     // IMDb-suggestion matches (no Wikidata link) count when the episode count is exact
     // or the title is Greek; short Latin titles ("Fallen") stay for review.
     entry.status = lowConfidence && !(ours === theirs || /\p{Script=Greek}/u.test(title)) ? 'low' : 'ok'
@@ -246,6 +293,9 @@ module.exports = {
   ourEpisodes,
   countsClose,
   episodeIndex,
+  pickMode,
+  ourEpisodeAt,
+  ourEpisodeFor,
   resolve,
   cleanTitle
 }
