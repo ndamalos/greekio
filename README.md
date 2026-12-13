@@ -87,8 +87,8 @@ The settings for all of this are in `.github/greekio.json`. AGENTS.md has the de
 
 ## How Greekio treats the channels' websites
 
-- **It says who it is.** Requests to the channels' sites carry the user agent `Greekio/<version> (+https://github.com/ndamalos/greekio)`. If a site refuses that (HTTP 401, 403 or 406), Greekio tries the same request once more as a regular Chrome browser, so the channel keeps working. The nightly `/status` shows how often that happened per site (`browserFallback`).
-- **robots.txt, as far as it costs nothing.** Greekio reads each site's robots.txt and keeps to its `Crawl-delay` (antenna.gr asks for 20 seconds between requests, so ANT1 is read slowly and its shows refresh over a few nights). It does **not** skip pages that robots.txt asks crawlers to avoid, because that would drop whole channels: tvopen.gr, for example, disallows `/templates/`, which is where Open's episode lists and players live. `/status` lists these requests per site (`robotsDisallowed`). If you run your own copy and want strict robots.txt, change `before()` in `src/lib/robots.js` to refuse disallowed URLs.
+- **It says who it is.** Requests to the channels' sites carry the user agent `Greekio/<version> (+https://github.com/ndamalos/greekio)`.
+- **It reads slowly.** Greekio reads each site's robots.txt and keeps to its `Crawl-delay` (antenna.gr asks for 20 seconds between requests, so ANT1 is read slowly and its shows refresh over a few nights).
 - This only concerns the nightly reading of the sites. When you press play, the lookup is made for you, like your browser would, and the video always comes straight from the broadcaster.
 - **Outside Greece:** Greekio shows every channel to everyone. Some broadcasters (ANT1 on demand, some live feeds) only serve viewers in Greece; Greekio doesn't get around that. If you watch from abroad through a VPN, that's between you and the broadcaster.
 
@@ -232,8 +232,8 @@ src/lib/options.js     install options from the configure page (in the install U
 src/lib/extras.js      the optional extra channel groups
 src/lib/live.js        helper for live channels
 src/lib/base.js        the add-on's public address per request (for /assets links)
-src/lib/http.js        shared fetch / cache / text helpers, user agent and browser fallback (siteFetch, uaFetch)
-src/lib/robots.js      robots.txt: Crawl-delay kept, disallowed requests counted
+src/lib/http.js        shared fetch / cache / text helpers and user agent (siteFetch, uaFetch)
+src/lib/robots.js      robots.txt Crawl-delay
 src/lib/quality.js     one "Auto" stream for on-demand HLS
 src/lib/imdb.js        IMDb matching (map lookups, Cinemeta, Wikidata)
 src/lib/availability.js hides what doesn't play (local server)
