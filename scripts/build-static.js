@@ -10,8 +10,9 @@
 //   data/live.json                 every live feed: meta, extras group, and url or resolve
 //   data/channels.json             [{ key, name, series, main }] built, in row order
 //   data/catalog/gr-shows.json     every show for the Series rows and search, with each one's channel
-//   data/meta/<shard>.json         { id: meta } for every show, sharded by hash of the id
-//   data/streams/<shard>.json      { episode id: streams | { resolve } }, sharded the same way
+//   data/catalog/gr-movies.json    every film for the Films row and search, with each one's channel
+//   data/meta/<shard>.json         { id: meta } for every show and film, sharded by hash of the id
+//   data/streams/<shard>.json      { episode or film id: streams | { resolve } }, sharded the same way
 //   data/tt/<tt id>.json           { "S:E": streams } for shows matched to IMDb
 //   data/status.json               per-channel counts and errors, read by /status and the nightly checks
 //   configure.html                 the install page
@@ -155,6 +156,30 @@ async function main () {
   const putStream = (id, v) => { const s = shardOf(id); (streamShards[s] = streamShards[s] || {})[id] = v }
   const shows = []
   const saver = setInterval(saveCache, 5 * 60e3)
+  // Films (only ERTFLIX has any, from its snapshot): the Films row, each film's meta and
+  // its stream. Films with no stream are left out, like episodes.
+  const films = []
+  for (const c of channels.filter(ch => ch.listMovies)) {
+    let list = []
+    try { list = await withTimeout(c.listMovies(), 5 * 60e3, `${c.key} listMovies`) } catch (e) { err(c.key, `listMovies: ${e.message}`) }
+    const built = await pool(list, LIMITS[c.key] || LIMITS.default, async (card) => {
+      let streams = []
+      try { streams = await withTimeout(episodeStreams(card.id), 60e3, `stream ${card.id}`) } catch (e) { err(c.key, `stream ${card.id}: ${e.message}`) }
+      if (!streams || !streams.length) { st(c.key).hiddenFilms = (st(c.key).hiddenFilms || 0) + 1; return null }
+      let meta = null
+      try { meta = (await addon.meta({ id: card.id, type: 'movie' })).meta } catch (e) { err(c.key, `meta ${card.id}: ${e.message}`) }
+      if (!meta) return null
+      const s = shardOf(meta.id); (metaShards[s] = metaShards[s] || {})[meta.id] = meta
+      putStream(card.id, streams)
+      st(c.key).films = (st(c.key).films || 0) + 1
+      return { meta: card, ch: c.key }
+    })
+    films.push(...built.filter(Boolean))
+    console.log(`${c.key}: ${st(c.key).films || 0} films`)
+  }
+  // `channels` (same order as metas) lets the Worker leave hidden channels out of the row.
+  write('data/catalog/gr-movies.json', { metas: films.map(f => f.meta), channels: films.map(f => f.ch) })
+
   await Promise.all(channels.filter(ch => ch.listSeries).map(async (c) => {
     let list = []
     try { list = await withTimeout(c.listSeries(), 10 * 60e3, `${c.key} listSeries`) } catch (e) { err(c.key, `listSeries: ${e.message}`) }

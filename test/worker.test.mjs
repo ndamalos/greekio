@@ -20,6 +20,9 @@ const files = {
   [`/data/meta/${shardOf('alpha:series:x')}.json`]: { 'alpha:series:x': { id: 'alpha:series:x', name: 'Άλλο', videos: [] } },
   [`/data/streams/${shardOf('alpha:series:x:1')}.json`]: { 'alpha:series:x:1': [{ url: 'https://example/ep1.mp4' }] },
   [`/data/streams/${shardOf('ant1:show:y:abc')}.json`]: { 'ant1:show:y:abc': { resolve: 'ant1' } },
+  '/data/catalog/gr-movies.json': { metas: [{ id: 'ertflix:movie:M1', type: 'movie', name: 'Φτηνά Τσιγάρα' }, { id: 'ertflix:movie:M2', type: 'movie', name: 'Άλλη ταινία' }], channels: ['ertflix', 'ertflix'] },
+  [`/data/meta/${shardOf('ertflix:movie:M1')}.json`]: { 'ertflix:movie:M1': { id: 'ertflix:movie:M1', type: 'movie', name: 'Φτηνά Τσιγάρα' } },
+  [`/data/streams/${shardOf('ertflix:movie:M2')}.json`]: { 'ertflix:movie:M2': [{ name: 'Greekio · ERTFLIX · Auto', url: 'https://example/film.m3u8' }] },
   '/data/tt/tt1.json': { '1:2': [{ url: 'https://example/tt.m3u8' }] }
 }
 const env = {
@@ -52,6 +55,17 @@ test('series row and accent-free search', async () => {
   assert.deepStrictEqual(r.metas.map(m => m.id), ['tt1'])
 })
 
+test('films row, film search, meta and stream', async () => {
+  assert.deepStrictEqual((await get('/catalog/movie/gr-movies.json')).metas.map(m => m.id), ['ertflix:movie:M1', 'ertflix:movie:M2'])
+  const r = await get('/catalog/movie/gr-movies/search=' + encodeURIComponent('τσιγαρα') + '.json')
+  assert.deepStrictEqual(r.metas.map(m => m.id), ['ertflix:movie:M1'])
+  assert.deepStrictEqual((await get('/nofilms/catalog/movie/gr-movies.json')).metas, [], 'nofilms: no row')
+  assert.strictEqual((await get('/nofilms/catalog/movie/gr-movies/search=' + encodeURIComponent('ταινια') + '.json')).metas.length, 1, 'nofilms: still searchable')
+  assert.deepStrictEqual((await get('/xertflix/catalog/movie/gr-movies.json')).metas, [], 'hidden channel: no films in the row')
+  assert.strictEqual((await get('/meta/movie/ertflix%3Amovie%3AM1.json')).meta.name, 'Φτηνά Τσιγάρα')
+  assert.strictEqual((await get('/stream/movie/ertflix%3Amovie%3AM2.json')).streams[0].url, 'https://example/film.m3u8')
+})
+
 test('meta, episode and IMDb streams', async () => {
   assert.strictEqual((await get('/meta/series/alpha%3Aseries%3Ax.json')).meta.name, 'Άλλο')
   assert.strictEqual((await get('/stream/series/alpha%3Aseries%3Ax%3A1.json')).streams[0].url, 'https://example/ep1.mp4')
@@ -67,7 +81,7 @@ test('ANT1 on demand is not looked up for viewers outside Greece', async () => {
 test('install options: rows per channel, hidden channels, search, quality', async () => {
   const m = await get('/el-xalpha-rmegatv/manifest.json')
   assert.deepStrictEqual(m.catalogs.map(c => c.id), ['gr-live', 'gr-radio', 'gr-shows-megatv', 'gr-search', 'gr-movies'])
-  assert.strictEqual(m.catalogs[2].name, 'MEGA Σειρές')
+  assert.strictEqual(m.catalogs[2].name, 'Greekio MEGA Σειρές')
   assert.deepStrictEqual((await get('/el-xalpha-rmegatv/catalog/series/gr-shows-megatv.json')).metas.map(x => x.id), ['tt1'])
   const s = await get('/xmegatv/catalog/series/gr-search/search=' + encodeURIComponent('νησι') + '.json')
   assert.deepStrictEqual(s.metas.map(x => x.id), ['tt1'], 'hidden channels are still found by search')
