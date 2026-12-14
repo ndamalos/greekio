@@ -10,6 +10,7 @@
 import { shardOf } from './shard.js'
 import { resolveMarker } from './resolve.js'
 import { record, summary, page, authorised, cleanup } from './stats.js'
+import { backupCron } from './backup-cron.js'
 import options from '../../src/lib/options.js'
 import epgNow from '../../src/lib/epg-now.js'
 
@@ -176,7 +177,13 @@ export default {
       return json({ error: 'internal error' })
     }
   },
-  async scheduled (_event, env) {
-    await cleanup(env)
+  async scheduled (event, env) {
+    if (event.cron === '17 2 * * *') await cleanup(env)
+    // Starts the nightly build / weekly report if GitHub's own schedule skipped them.
+    try {
+      console.log('backup cron', event.cron, await backupCron(event.cron, env))
+    } catch (e) {
+      console.log('backup cron error', e.message)
+    }
   }
 }

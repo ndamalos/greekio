@@ -17,7 +17,9 @@ database_name = "greekio-stats"
 database_id = "__D1_ID__"
 
 [triggers]
-crons = ["17 2 * * *"]
+# 04:17 Athens: stats cleanup, and the nightly build if GitHub skipped its 03:23 schedule.
+# Monday 09:47 Athens: the weekly report if GitHub skipped it. See src/backup-cron.js.
+crons = ["17 2 * * *", "47 7 * * 1"]
 
 [observability]
 enabled = true
