@@ -43,6 +43,16 @@ test('manifest is valid for Stremio', () => {
   assert.ok(manifest.catalogs.some(c => c.id === 'gr-shows'))
 })
 
+test('hosted manifest claims only the IMDb ids it has streams for', () => {
+  const { manifest, manifestForTt } = require('../src/addon')
+  const m = manifestForTt(manifest, ['tt0200', 'tt0100'])
+  const stream = m.resources.find(r => r.name === 'stream')
+  assert.ok(!stream.idPrefixes.includes('tt'))
+  assert.deepStrictEqual(stream.idPrefixes.slice(0, 2), ['tt0100', 'tt0200'])
+  assert.ok(stream.idPrefixes.includes('megatv:'))
+  assert.ok(manifest.resources.find(r => r.name === 'stream').idPrefixes.includes('tt'), 'local server keeps tt')
+})
+
 const options = require('../src/lib/options')
 const CHANS = [
   { key: 'ert', name: 'ERT', series: false, live: true },

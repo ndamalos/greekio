@@ -49,6 +49,15 @@ const manifest = {
     signature: 'eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..AE_weOmy0lKuJMFkBpPSiQ.pljwSoeQP5UKvVIGjNbsFIWY18QsOQovN8rj8iQGDRHgOB1AYzL5jsgyxi-fqonN5uMlEJhnsD144KMmUcN8o9S2GwaiRee8nxyamqBga_D4GJH5bsYODFtSvGAmW85F.mP795IX2A04VXcgX_gbtlw'
   }
 }
+// The manifest with the stream resource's bare 'tt' prefix replaced by the given tt ids
+// (the hosted build: only the IMDb shows that have streams, see build-static.js).
+function manifestForTt (manifest, tts) {
+  const resources = manifest.resources.map(r => r.name === 'stream'
+    ? { ...r, idPrefixes: [...[...tts].sort(), ...r.idPrefixes.filter(p => p !== 'tt')] }
+    : r)
+  return { ...manifest, resources }
+}
+
 // Channels for the configure page and the per-channel rows, in row order.
 // main: has series or a live feed outside the extras groups.
 const channelList = (list = channels) => list.map(c => {
@@ -144,4 +153,4 @@ async function stream ({ type, id, config }) {
   return { streams: options.filterQuality(await withQuality(streams, `Greekio · ${c.name}`), o), cacheMaxAge: 3600 }
 }
 
-module.exports = { manifest, channelList, stationList, catalog, meta, stream, fromAll, withImdbIds, withImdbIdsKeyed, imdbStreams }
+module.exports = { manifest, channelList, stationList, catalog, meta, stream, fromAll, withImdbIds, withImdbIdsKeyed, imdbStreams, manifestForTt }

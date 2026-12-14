@@ -246,7 +246,7 @@ async function main () {
   // IMDb-matched shows: tt:S:E -> our streams (same logic as the server's imdbStreams).
   const built = new Set(shows.map(s => s.id))
   const tts = [...new Set(shows.map(s => imdb.imdbFor(s.id)).filter(Boolean))]
-  let ttCount = 0
+  const ttWritten = []
   await pool(tts, 4, async (tt) => {
     if (!imdb.oursFor(tt).some(id => built.has(id))) return
     let cm
@@ -261,9 +261,14 @@ async function main () {
         if (res.length) out[key] = res
       } catch (e) { err('imdb', `${id}: ${e.message}`) }
     }
-    if (Object.keys(out).length) { write(`data/tt/${tt}.json`, out); ttCount++ }
+    if (Object.keys(out).length) { write(`data/tt/${tt}.json`, out); ttWritten.push(tt) }
   })
+  const ttCount = ttWritten.length
   status.imdbShows = ttCount
+  // The hosted manifest claims only these tt ids for streams, not every IMDb id: with
+  // plain 'tt' every film or episode any user opens in Stremio became a Worker request
+  // (free plan: 100k a day), almost all answered with nothing.
+  write('data/manifest.json', addon.manifestForTt(addon.manifest, ttWritten))
   // Requests robots.txt disallows (fetched anyway, so nothing is lost) and requests that
   // needed the browser user agent, per site host.
   status.robotsDisallowed = require('../src/lib/robots').report()
