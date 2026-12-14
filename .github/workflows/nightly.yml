@@ -9,6 +9,11 @@ on:
     branches: [main]
     paths-ignore: ['**.md', 'test/**', '.github/dependabot.yml']
   workflow_dispatch:
+    inputs:
+      scheduled:
+        description: 'Treat as the nightly run (set by the Worker backup cron, so AI fixes can run)'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -55,6 +60,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           STATS_PASSWORD: ${{ secrets.STATS_PASSWORD }}
+          GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
           WRANGLER_SEND_METRICS: 'false'
         run: |
           npm ci
@@ -67,6 +73,8 @@ jobs:
           npx wrangler d1 execute greekio-stats --remote --file schema.sql
           npx wrangler deploy
           printf '%s' "$STATS_PASSWORD" | npx wrangler secret put STATS_PASSWORD
+          # Backup scheduler token (worker/src/backup-cron.js); optional.
+          if [ -n "$GH_DISPATCH_TOKEN" ]; then printf '%s' "$GH_DISPATCH_TOKEN" | npx wrangler secret put GH_DISPATCH_TOKEN; fi
       - name: Keep the build report
         if: always()
         uses: actions/upload-artifact@v7
@@ -77,7 +85,7 @@ jobs:
 
   ai-fix:
     needs: build
-    if: needs.build.outputs.failing != '' && github.event_name == 'schedule'
+    if: needs.build.outputs.failing != '' && (github.event_name == 'schedule' || inputs.scheduled)
     uses: ./.github/workflows/ai-fix.yml
     with:
       channels: ${{ needs.build.outputs.failing }}

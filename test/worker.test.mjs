@@ -89,3 +89,33 @@ test('install options: rows per channel, hidden channels, search, quality', asyn
   assert.strictEqual((await get('/stream/series/megatv%3A1%3As%3A2.json')).streams.length, 1, 'cached 1080p choice dropped')
   assert.strictEqual((await get('/q1080/stream/series/megatv%3A1%3As%3A2.json')).streams.length, 1, 'old q1080 links still work, one Auto stream')
 })
+
+test('backup cron: starts the nightly build only when GitHub skipped it', async () => {
+  const { backupCron } = await import('../worker/src/backup-cron.js')
+  const now = Date.parse('2026-12-14T02:17:00Z')
+  const calls = []
+  const realFetch = globalThis.fetch
+  let lastRun = '2026-12-13T01:30:00Z'
+  globalThis.fetch = async (url, init = {}) => {
+    calls.push({ url, method: init.method || 'GET', body: init.body, auth: init.headers.authorization })
+    if (url.endsWith('/dispatches')) return new Response(null, { status: 204 })
+    return new Response(JSON.stringify({ workflow_runs: [{ created_at: lastRun }] }))
+  }
+  try {
+    assert.strictEqual(await backupCron('17 2 * * *', {}, now), 'no-token')
+    assert.strictEqual(calls.length, 0)
+    const env = { GH_DISPATCH_TOKEN: 't' }
+    assert.strictEqual(await backupCron('0 0 * * *', env, now), 'unknown-cron')
+    assert.strictEqual(await backupCron('17 2 * * *', env, now), 'dispatched')
+    const d = calls.find(c => c.method === 'POST')
+    assert.match(d.url, /nightly\.yml\/dispatches$/)
+    assert.deepStrictEqual(JSON.parse(d.body), { ref: 'main', inputs: { scheduled: 'true' } })
+    assert.strictEqual(d.auth, 'Bearer t')
+    calls.length = 0
+    lastRun = '2026-12-14T01:40:00Z'
+    assert.strictEqual(await backupCron('17 2 * * *', env, now), 'ran')
+    assert.ok(calls.every(c => c.method === 'GET'))
+  } finally {
+    globalThis.fetch = realFetch
+  }
+})
