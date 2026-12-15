@@ -46,6 +46,16 @@ async function main () {
   let issue = found.items.find(i => i.title === TITLE && i.user && i.user.login.toLowerCase() === REPO.split('/')[0].toLowerCase()) // not an outsider's look-alike
   if (!issue) issue = await gh('POST', `/repos/${REPO}/issues`, TOKEN, { title: TITLE, body: 'A comment lands here every Monday with how Greekio is doing. Subscribe to this issue to get it by email.', assignees: [REPO.split('/')[0]] })
   if (issue.state === 'closed') await gh('PATCH', `/repos/${REPO}/issues/${issue.number}`, TOKEN, { state: 'open' })
+  // GitHub's schedule can fire many hours late, after the Worker's backup cron already
+  // started this week's report: then don't post a second one.
+  if (process.env.GITHUB_EVENT_NAME === 'schedule') {
+    const since = new Date(Date.now() - 3 * 864e5).toISOString()
+    const recent = await gh('GET', `/repos/${REPO}/issues/${issue.number}/comments?since=${since}&per_page=100`, TOKEN)
+    if (recent.some(c => c.user && c.user.type === 'Bot' && String(c.body).startsWith('## Week to'))) {
+      console.log('A report was already posted in the last 3 days; skipping the late scheduled run.')
+      return
+    }
+  }
   await gh('POST', `/repos/${REPO}/issues/${issue.number}/comments`, TOKEN, { body: lines.join('\n') })
   console.log(lines.join('\n'))
 }

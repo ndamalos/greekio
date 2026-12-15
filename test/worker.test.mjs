@@ -115,6 +115,12 @@ test('backup cron: starts the nightly build only when GitHub skipped it', async 
     lastRun = '2026-12-14T01:40:00Z'
     assert.strictEqual(await backupCron('17 2 * * *', env, now), 'ran')
     assert.ok(calls.every(c => c.method === 'GET'))
+    // A build from the previous afternoon doesn't count for tonight (15 Dec 2026 bug).
+    lastRun = '2026-12-13T16:08:30Z'
+    assert.strictEqual(await backupCron('17 2 * * *', env, now), 'dispatched')
+    // The weekly report: last week's late run doesn't count for this Monday.
+    lastRun = '2026-12-15T02:35:22Z'
+    assert.strictEqual(await backupCron('47 7 * * 1', env, Date.parse('2026-12-21T07:47:00Z')), 'dispatched')
   } finally {
     globalThis.fetch = realFetch
   }
