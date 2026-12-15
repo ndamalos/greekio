@@ -8,10 +8,13 @@
 const REPO = 'ndamalos/greekio'
 const API = `https://api.github.com/repos/${REPO}/actions/workflows`
 
-// cron expression (wrangler.toml) -> workflow to check, how recent a run must be, inputs
+// cron expression (wrangler.toml) -> workflow to check, how recent a run must be, inputs.
+// The windows only cover tonight's (this Monday's) slot: GitHub's schedule here has fired
+// 14-20 hours late, and a push or late run from the day before must not stand in for it
+// (a 20-hour window let the 16:08 UTC push build of 14 Dec skip the night of 15 Dec).
 const JOBS = {
-  '17 2 * * *': { file: 'nightly.yml', withinHours: 20, inputs: { scheduled: 'true' } },
-  '47 7 * * 1': { file: 'weekly-report.yml', withinHours: 24 * 6, inputs: {} }
+  '17 2 * * *': { file: 'nightly.yml', withinHours: 3, inputs: { scheduled: 'true' } }, // since 23:17 UTC
+  '47 7 * * 1': { file: 'weekly-report.yml', withinHours: 12, inputs: {} } // since Sunday 19:47 UTC
 }
 
 function gh (env, path, init = {}) {
