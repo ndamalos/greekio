@@ -19,8 +19,8 @@ const KEY = 'youtube'
 const API = 'https://www.googleapis.com/youtube/v3'
 const DAY = 24 * 60 * 60 * 1000
 const MIN_SECONDS = 20 * 60
-const MAX_PLAYLISTS = 300 // per channel
-const MAX_ITEMS = 500 // per playlist
+const MAX_PLAYLISTS = 100 // per channel to save quota
+const MAX_ITEMS = 100 // per playlist to save quota
 
 // Official broadcaster channels (ids checked on youtube.com, Dec 2026). `only` keeps
 // playlists whose title matches (Alpha mixes clips into other playlists).
