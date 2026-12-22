@@ -81,7 +81,7 @@ There's no server to keep running. Everything is on free plans:
 2. **A Cloudflare Worker** (`worker/`) serves those files at greekio.ndamalos.workers.dev. It also handles search, the configure page, `/status` (what the last build found), and `/stats` (password protected: daily visitors, installs and plays per channel, with no IP addresses stored). ANT1 episodes are looked up when someone presses play, from Cloudflare's Athens location, because ANT1 only serves them to Greece.
 3. **Health checks**: after each build, `scripts/health.js` compares it with the live site. If the build lost more than half of the shows, it doesn't deploy.
 4. **AI help (Google Gemini, free tier)**: if a channel breaks two nights in a row, Gemini drafts a fix as a draft pull request for a person to review (`ai-fix.yml`). Gemini also comments on new pull requests (`ai-review.yml`). Usage is capped well under the free limits (3 fixes a day, 10 a week, 5 reviews a day), and it stops for the day if Google says the limit is reached.
-5. **Weekly report**: every Monday a comment on the "Greekio weekly report" issue sums up the week's usage and anything waiting for review (`weekly-report.yml`). Dependabot keeps dependencies up to date.
+5. **Dependabot** (GitHub's update bot) keeps dependencies up to date.
 
 The settings for all of this are in `.github/greekio.json`. AGENTS.md has the details for developers.
 
@@ -243,7 +243,7 @@ data/imdb-map.json     our series -> IMDb ids
 assets/logos/          square live-channel tiles (scripts/make-logos.js builds them)
 scripts/build-static.js the nightly hosted build
 scripts/health.js      nightly health check
-scripts/ai-*.js, scripts/gemini.js, scripts/weekly-report.js  automation
+scripts/ai-*.js, scripts/gemini.js  automation
 worker/                the Cloudflare Worker
 .github/               workflows, Dependabot, automation settings (greekio.json)
 test/                  offline tests
