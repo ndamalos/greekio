@@ -2,8 +2,12 @@
 // The Worker against a fake dist/ (no network, no Cloudflare): npm test
 import test from 'node:test'
 import assert from 'node:assert'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
 import worker from '../worker/src/index.js'
 import shardMod from '../worker/src/shard.js'
+import staticAnswers from '../scripts/static-answers.js'
 const { shardOf } = shardMod
 
 const files = {
@@ -190,4 +194,27 @@ test('backup cron: starts the nightly build only when GitHub skipped it', async 
   } finally {
     globalThis.fetch = realFetch
   }
+})
+
+test('static answers are the Worker\'s own, and wrangler.toml lets them skip it', async () => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'greekio-dist-'))
+  try {
+    for (const [f, v] of Object.entries(files)) {
+      fs.mkdirSync(path.dirname(path.join(out, f)), { recursive: true })
+      fs.writeFileSync(path.join(out, f), JSON.stringify(v))
+    }
+    const metas = [{ id: 'alpha:series:x', type: 'series' }, { id: 'ertflix:movie:M1', type: 'movie' }]
+    const r = await staticAnswers.writeStaticAnswers(out, [...metas, { id: 'alpha:series:gone', type: 'series' }, { id: 'a/b', type: 'series' }])
+    assert.strictEqual(r.files, 5)
+    assert.strictEqual(r.failed.length, 2)
+    const paths = [...staticAnswers.ROWS, ...metas.map(m => `/meta/${m.type}/${m.id}.json`)]
+    for (const p of paths) assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(out, p), 'utf8')), await get(p))
+    assert.match(fs.readFileSync(path.join(out, '_headers'), 'utf8'), /Access-Control-Allow-Origin: \*/)
+
+    const toml = fs.readFileSync(new URL('../worker/wrangler.toml', import.meta.url), 'utf8')
+    const rules = [...toml.match(/run_worker_first = \[([^]*?)\n\]/)[1].matchAll(/^\s*"!([^"]+)"/gm)].map(m => m[1])
+    const skips = (p) => rules.some(r => r.endsWith('*') ? p.startsWith(r.slice(0, -1)) : p === r)
+    for (const p of paths) assert.ok(skips(p), p)
+    for (const p of ['/manifest.json', '/catalog/tv/gr-live.json', '/catalog/series/gr-shows/search=x.json', '/meta/tv/ert:ert1.json', '/stream/series/tt1:1:2.json', '/kids/catalog/series/gr-shows.json', '/configure', '/status', '/stats']) assert.ok(!skips(p), p)
+  } finally { fs.rmSync(out, { recursive: true, force: true }) }
 })

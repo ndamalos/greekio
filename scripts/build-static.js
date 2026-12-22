@@ -16,6 +16,8 @@
 //   data/tt/<tt id>.json           { "S:E": streams } for shows matched to IMDb
 //   data/geo.json                  { live, hosts }: streams that refuse viewers outside Greece (geo-probe.js)
 //   data/status.json               per-channel counts and errors, read by /status and the nightly checks
+//   catalog/, meta/, _headers      ready-made answers for default installs, served without the
+//                                  Worker (scripts/static-answers.js)
 //   configure.html                 the install page
 //   assets/                        logo tiles and icon
 //
@@ -79,6 +81,7 @@ const poster = require('../src/lib/poster')
 const lastGood = require('./last-good')
 const geoProbe = require('./geo-probe')
 const { configurePage } = require('../src/configure')
+const { writeStaticAnswers } = require('./static-answers')
 
 // --- helpers ------------------------------------------------------------------
 function write (rel, data) {
@@ -297,6 +300,10 @@ async function main () {
   write('data/geo.json', geo)
   status.geo = geo
   console.log(`geo: ${JSON.stringify(geo)}`)
+  // Last, from the finished data/: the answers Cloudflare serves without the Worker.
+  const answers = await writeStaticAnswers(OUT, Object.values(metaShards).flatMap(m => Object.values(m)).map(m => ({ id: m.id, type: m.type || 'series' })))
+  status.staticAnswers = answers.files
+  for (const f of answers.failed) err('static', f)
   status.seconds = Math.round((Date.now() - started) / 1000)
   write('data/status.json', status)
 

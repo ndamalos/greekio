@@ -9,9 +9,31 @@ preview_urls = false
 [assets]
 directory = "../dist"
 binding = "ASSETS"
-# Everything goes to the Worker except /assets/ (logos, icon): those are served as
-# static files, which don't count toward the free plan's 100k Worker requests a day.
-run_worker_first = ["/*", "!/assets/*"]
+# Everything goes to the Worker except the `!/` paths. Those are static files, which don't
+# count toward the free plan's 100k Worker requests a day and stay up if it runs out; a
+# path with no file is a plain 404, also free.
+run_worker_first = [
+  "/*",
+  # Logos and icon.
+  "!/assets/*",
+  # Default installs' rows and show/film pages, written by scripts/static-answers.js.
+  # Search (/catalog/<type>/<id>/search=...), the Live row and live tiles (/meta/tv/) are
+  # not here: they change with the query or the time.
+  "!/catalog/series/gr-shows.json",
+  "!/catalog/movie/gr-movies.json",
+  "!/catalog/tv/gr-radio.json",
+  "!/meta/series/*",
+  "!/meta/movie/*",
+  # Bots looking for other software (Dec 2026 logs): nothing of ours is under these.
+  "!/api/*",
+  "!/static/*",
+  "!/js/*",
+  "!/css/*",
+  "!/Public/*",
+  "!/mobile/*",
+  "!/h5/*",
+  "!/template/*"
+]
 
 [[d1_databases]]
 binding = "DB"
