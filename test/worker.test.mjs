@@ -78,6 +78,30 @@ test('ANT1 on demand is not looked up for viewers outside Greece', async () => {
   assert.deepStrictEqual(r.streams, [])
 })
 
+test('stats: a play counts only when there is a stream, the visitor always', async () => {
+  const lookup = async (path, cf) => {
+    const rows = []
+    const waits = []
+    const DB = {
+      prepare: (sql) => ({ bind: (...args) => ({ table: sql.match(/INTO (\w+)/)[1], args }) }),
+      batch: async (stmts) => { rows.push(...stmts) }
+    }
+    const req = new Request('https://greekio.test' + path)
+    if (cf) Object.defineProperty(req, 'cf', { value: cf })
+    await worker.fetch(req, { ...env, DB }, { waitUntil: (p) => waits.push(p) })
+    await Promise.all(waits)
+    return { visitors: rows.filter(r => r.table === 'visitors').length, plays: rows.filter(r => r.table === 'events').map(r => r.args.slice(1).join(' ')) }
+  }
+  assert.deepStrictEqual(await lookup('/stream/series/tt1%3A1%3A2.json'), { visitors: 1, plays: ['play imdb'] })
+  assert.deepStrictEqual(await lookup('/stream/tv/ert%3Aert1.json'), { visitors: 1, plays: ['play ert:ert1'] })
+  assert.deepStrictEqual(await lookup('/stream/series/alpha%3Aseries%3Ax%3A1.json'), { visitors: 1, plays: ['play alpha'] })
+  const nothing = { visitors: 1, plays: [] }
+  assert.deepStrictEqual(await lookup('/stream/series/tt1%3A9%3A9.json'), nothing, 'episode we do not have')
+  assert.deepStrictEqual(await lookup('/stream/movie/tt999.json'), nothing, 'title we do not have')
+  assert.deepStrictEqual(await lookup('/stream/tv/ert%3Anope.json'), nothing, 'unknown live channel')
+  assert.deepStrictEqual(await lookup('/stream/series/ant1%3Ashow%3Ay%3Aabc.json', { country: 'US' }), nothing, 'ANT1 outside Greece')
+})
+
 test('install options: rows per channel, hidden channels, search, quality', async () => {
   const m = await get('/el-xalpha-rmegatv/manifest.json')
   assert.deepStrictEqual(m.catalogs.map(c => c.id), ['gr-live', 'gr-radio', 'gr-shows-megatv', 'gr-search', 'gr-movies'])
