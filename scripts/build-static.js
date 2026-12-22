@@ -14,6 +14,7 @@
 //   data/meta/<shard>.json         { id: meta } for every show and film, sharded by hash of the id
 //   data/streams/<shard>.json      { episode or film id: streams | { resolve } }, sharded the same way
 //   data/tt/<tt id>.json           { "S:E": streams } for shows matched to IMDb
+//   data/geo.json                  { live, hosts }: streams that refuse viewers outside Greece (geo-probe.js)
 //   data/status.json               per-channel counts and errors, read by /status and the nightly checks
 //   catalog/, meta/, _headers      ready-made answers for default installs, served without the
 //                                  Worker (scripts/static-answers.js)
@@ -78,6 +79,7 @@ const addon = require('../src/addon')
 const imdb = require('../src/lib/imdb')
 const poster = require('../src/lib/poster')
 const lastGood = require('./last-good')
+const geoProbe = require('./geo-probe')
 const { configurePage } = require('../src/configure')
 const { writeStaticAnswers } = require('./static-answers')
 
@@ -292,6 +294,12 @@ async function main () {
   status.browserFallback = require('../src/lib/http').fallbackReport()
 
   for (const [s, v] of Object.entries(streamShards)) write(`data/streams/${s}.json`, v)
+  // Streams that refuse this runner (it's in the US): the Worker tells viewers abroad.
+  const vod = Object.values(streamShards).flatMap(x => Object.values(x)).filter(Array.isArray).flat().map(x => x.url).filter(Boolean)
+  const geo = await withTimeout(geoProbe.probe(live, vod), 5 * 60e3, 'geo probe').catch(e => { console.log(`geo: ${e.message}`); return { live: {}, hosts: {} } })
+  write('data/geo.json', geo)
+  status.geo = geo
+  console.log(`geo: ${JSON.stringify(geo)}`)
   // Last, from the finished data/: the answers Cloudflare serves without the Worker.
   const answers = await writeStaticAnswers(OUT, Object.values(metaShards).flatMap(m => Object.values(m)).map(m => ({ id: m.id, type: m.type || 'series' })))
   status.staticAnswers = answers.files

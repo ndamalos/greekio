@@ -26,8 +26,9 @@ const files = {
   [`/data/streams/${shardOf('ant1:show:y:abc')}.json`]: { 'ant1:show:y:abc': { resolve: 'ant1' } },
   '/data/catalog/gr-movies.json': { metas: [{ id: 'ertflix:movie:M1', type: 'movie', name: 'Φτηνά Τσιγάρα' }, { id: 'ertflix:movie:M2', type: 'movie', name: 'Άλλη ταινία' }], channels: ['ertflix', 'ertflix'] },
   [`/data/meta/${shardOf('ertflix:movie:M1')}.json`]: { 'ertflix:movie:M1': { id: 'ertflix:movie:M1', type: 'movie', name: 'Φτηνά Τσιγάρα' } },
-  [`/data/streams/${shardOf('ertflix:movie:M2')}.json`]: { 'ertflix:movie:M2': [{ name: 'Greekio · ERTFLIX · Auto', url: 'https://example/film.m3u8' }] },
-  '/data/tt/tt1.json': { '1:2': [{ url: 'https://example/tt.m3u8' }] }
+  [`/data/streams/${shardOf('ertflix:movie:M2')}.json`]: { 'ertflix:movie:M2': [{ name: 'Greekio · ERTFLIX · Auto', url: 'https://films.example/film.m3u8' }] },
+  '/data/tt/tt1.json': { '1:2': [{ url: 'https://example/tt.m3u8' }], '1:3': [{ resolve: 'ant1', id: 'ant1:show:y:abc' }, { url: 'https://example/tt3.m3u8' }] },
+  '/data/geo.json': { live: { 'ert:ert1': 'GR', 'ert:kids': 'CY' }, hosts: { 'films.example': 'GR' } }
 }
 const env = {
   ASSETS: { fetch: async (req) => { const p = new URL(req.url).pathname; return p in files ? new Response(JSON.stringify(files[p])) : new Response('nf', { status: 404 }) } }
@@ -67,7 +68,7 @@ test('films row, film search, meta and stream', async () => {
   assert.strictEqual((await get('/nofilms/catalog/movie/gr-movies/search=' + encodeURIComponent('ταινια') + '.json')).metas.length, 1, 'nofilms: still searchable')
   assert.deepStrictEqual((await get('/xertflix/catalog/movie/gr-movies.json')).metas, [], 'hidden channel: no films in the row')
   assert.strictEqual((await get('/meta/movie/ertflix%3Amovie%3AM1.json')).meta.name, 'Φτηνά Τσιγάρα')
-  assert.strictEqual((await get('/stream/movie/ertflix%3Amovie%3AM2.json')).streams[0].url, 'https://example/film.m3u8')
+  assert.strictEqual((await get('/stream/movie/ertflix%3Amovie%3AM2.json')).streams[0].url, 'https://films.example/film.m3u8')
 })
 
 test('meta, episode and IMDb streams', async () => {
@@ -79,7 +80,51 @@ test('meta, episode and IMDb streams', async () => {
 
 test('ANT1 on demand is not looked up for viewers outside Greece', async () => {
   const r = await get('/stream/series/ant1%3Ashow%3Ay%3Aabc.json', { country: 'US' })
-  assert.deepStrictEqual(r.streams, [])
+  assert.strictEqual(r.streams.length, 1)
+  assert.match(r.streams[0].description, /only to viewers in Greece/)
+  assert.ok(r.streams[0].externalUrl && !r.streams[0].url, 'a notice, not a stream')
+  assert.match((await get('/el/stream/series/ant1%3Ashow%3Ay%3Aabc.json', { country: 'US' })).streams[0].description, /μόνο σε θεατές στην Ελλάδα/)
+  const tt = await get('/stream/series/tt1%3A1%3A3.json', { country: 'DE' })
+  assert.deepStrictEqual(tt.streams.map(s => !!s.url), [true, false], 'our other stream first, then the notice')
+  assert.deepStrictEqual((await get('/stream/series/ant1%3Ashow%3Ay%3Aabc.json')).streams, [], 'country unknown: no notice')
+})
+
+test('viewers abroad are told when a broadcaster limits a stream to Greece or Cyprus', async () => {
+  const note = /limit it to viewers in Greece/
+  const live = async (cf) => (await get('/stream/tv/ert%3Aert1.json', cf)).streams[0]
+  assert.match((await live({ country: 'DE' })).description, note)
+  assert.strictEqual((await live({ country: 'DE' })).url, 'https://example/ert1.m3u8', 'the stream itself is unchanged')
+  for (const cf of [{ country: 'GR' }, { country: 'XX' }, { country: 'T1' }, undefined]) assert.doesNotMatch((await live(cf)).description || '', note)
+  const row = (await get('/catalog/tv/gr-live.json', { country: 'DE' })).metas
+  assert.match(row[0].description, note)
+  assert.doesNotMatch(row[1].description || '', note, 'ANT1 live was not refused')
+  assert.match((await get('/meta/tv/ert%3Aert1.json', { country: 'DE' })).meta.description, note)
+  assert.match((await get('/stream/movie/ertflix%3Amovie%3AM2.json', { country: 'DE' })).streams[0].description, note, 'on demand, by host')
+  assert.doesNotMatch((await get('/stream/series/alpha%3Aseries%3Ax%3A1.json', { country: 'DE' })).streams[0].description || '', note)
+  assert.match((await get('/stream/tv/ert%3Akids.json', { country: 'GR' })).streams[0].description, /viewers in Cyprus/)
+  assert.doesNotMatch((await get('/stream/tv/ert%3Akids.json', { country: 'CY' })).streams[0].description || '', /Cyprus/)
+})
+
+test('geo probe: only clear refusals count, playlists are followed to a segment', async () => {
+  const { probe } = (await import('../scripts/geo-probe.js')).default
+  const answers = {
+    'https://a/open.m3u8': [200, '#EXTM3U\nv.m3u8'],
+    'https://a/v.m3u8': [200, '#EXTM3U\nseg.ts'],
+    'https://a/seg.ts': [200, ''],
+    'https://b/master.m3u8': [200, '#EXTM3U\nv.m3u8'],
+    'https://b/v.m3u8': [403, ''],
+    'https://c/rik.m3u8': [451, ''],
+    'https://d/off.m3u8': [404, ''],
+    'https://vod/1.mp4': [403, ''],
+    'https://vod/2.mp4': [403, ''],
+    'https://vod/3.mp4': [200, ''],
+    'https://free/1.mp4': [200, '']
+  }
+  const fetch = async (url) => { const [status, body] = answers[url]; return new Response(body, { status }) }
+  const feed = (id, url, group = null) => ({ meta: { id }, group, streams: [{ url }] })
+  const geo = await probe([feed('open', 'https://a/open.m3u8'), feed('blocked', 'https://b/master.m3u8'), feed('rik', 'https://c/rik.m3u8', 'cyprus'), feed('off', 'https://d/off.m3u8')],
+    ['https://vod/1.mp4', 'https://vod/2.mp4', 'https://vod/3.mp4', 'https://free/1.mp4'], { fetch })
+  assert.deepStrictEqual(geo, { live: { blocked: 'GR', rik: 'CY' }, hosts: { vod: 'GR' } })
 })
 
 test('stats: a play counts only when there is a stream, the visitor always', async () => {
