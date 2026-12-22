@@ -9,9 +9,9 @@ const { hostOf } = require('../src/lib/geo')
 const REFUSED = [401, 403, 410, 451]
 const SAMPLES = 4 // on-demand streams asked per host
 
-// true = refused, false = plays, null = can't tell. Follows a playlist one level down,
-// since some hosts hand out the master and refuse what it lists.
-async function refused (url, { fetch = uaFetch, depth = 1 } = {}) {
+// true = refused, false = plays, null = can't tell. Follows a playlist down to its
+// first segment, since some hosts hand out the playlist and refuse what it lists.
+async function refused (url, { fetch = uaFetch, depth = 2 } = {}) {
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), 15e3)
   try {

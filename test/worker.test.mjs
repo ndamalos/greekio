@@ -101,11 +101,12 @@ test('viewers abroad are told when a broadcaster limits a stream to Greece or Cy
   assert.doesNotMatch((await get('/stream/tv/ert%3Akids.json', { country: 'CY' })).streams[0].description || '', /Cyprus/)
 })
 
-test('geo probe: only clear refusals count, playlists are followed one level', async () => {
+test('geo probe: only clear refusals count, playlists are followed to a segment', async () => {
   const { probe } = (await import('../scripts/geo-probe.js')).default
   const answers = {
     'https://a/open.m3u8': [200, '#EXTM3U\nv.m3u8'],
     'https://a/v.m3u8': [200, '#EXTM3U\nseg.ts'],
+    'https://a/seg.ts': [200, ''],
     'https://b/master.m3u8': [200, '#EXTM3U\nv.m3u8'],
     'https://b/v.m3u8': [403, ''],
     'https://c/rik.m3u8': [451, ''],

@@ -7,19 +7,21 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with: { persist-credentials: false }
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - run: npm ci
-      - run: BUILD_MAX_SHOWS=3 BUILD_BUDGET_MIN=6 node scripts/build-static.js
-      - run: |
+      - env: { ERTFLIX_SOURCE: snapshot }
+        run: |
           node -e '
-          const {refused}=require("./scripts/geo-probe");const {uaFetch}=require("./src/lib/http");
-          const live=require("./dist/data/live.json");
-          (async()=>{for(const f of live){const u=f.streams&&f.streams[0]&&f.streams[0].url;if(!u)continue;let s;try{const c=new AbortController();const r=await uaFetch(u,{signal:AbortSignal.any([c.signal,AbortSignal.timeout(15000)])});s=r.status;c.abort()}catch(e){s=e.name}console.log("LIVE",f.meta.id,s,await refused(u))}
-          const fs=require("fs");const by={};for(const n of fs.readdirSync("dist/data/streams"))for(const v of Object.values(JSON.parse(fs.readFileSync("dist/data/streams/"+n))))if(Array.isArray(v))for(const x of v)if(x.url){const h=new URL(x.url).host;(by[h]=by[h]||[]).push(x.url)}
-          for(const [h,l] of Object.entries(by))console.log("VOD",h,l.length,await refused(l[0]),await refused(l[l.length-1]));
-          console.log("GEO",fs.readFileSync("dist/data/geo.json","utf8"));process.exit(0)})()'
+          const {refused,probe}=require("./scripts/geo-probe");const ch=require("./src/channels");
+          (async()=>{
+          const live=[];for(const m of ch.liveItems()){if(m.id=="mad:live")continue;live.push({meta:m,group:ch.liveGroup(m.id),streams:await ch.channelFor(m.id).getStreams(m.id)})}
+          const e=ch.channels.find(c=>c.key=="ertflix");const films=await e.listMovies();const n={};const urls=[];
+          const pick=films.filter((_,i)=>i%7==0);
+          await Promise.all(pick.map(async f=>{const s=await e.getStreams(f.id);if(!s[0])return;urls.push(s[0].url);const r=await refused(s[0].url);n[new URL(s[0].url).host+" "+r]=(n[new URL(s[0].url).host+" "+r]||0)+1}));
+          console.log("FILMS",JSON.stringify(n));
+          console.log("GEO",JSON.stringify(await probe(live,urls)));process.exit(0)})()'
