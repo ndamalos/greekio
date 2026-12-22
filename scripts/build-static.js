@@ -15,6 +15,8 @@
 //   data/streams/<shard>.json      { episode or film id: streams | { resolve } }, sharded the same way
 //   data/tt/<tt id>.json           { "S:E": streams } for shows matched to IMDb
 //   data/status.json               per-channel counts and errors, read by /status and the nightly checks
+//   catalog/, meta/, _headers      ready-made answers for default installs, served without the
+//                                  Worker (scripts/static-answers.js)
 //   configure.html                 the install page
 //   assets/                        logo tiles and icon
 //
@@ -77,6 +79,7 @@ const imdb = require('../src/lib/imdb')
 const poster = require('../src/lib/poster')
 const lastGood = require('./last-good')
 const { configurePage } = require('../src/configure')
+const { writeStaticAnswers } = require('./static-answers')
 
 // --- helpers ------------------------------------------------------------------
 function write (rel, data) {
@@ -289,6 +292,10 @@ async function main () {
   status.browserFallback = require('../src/lib/http').fallbackReport()
 
   for (const [s, v] of Object.entries(streamShards)) write(`data/streams/${s}.json`, v)
+  // Last, from the finished data/: the answers Cloudflare serves without the Worker.
+  const answers = await writeStaticAnswers(OUT, Object.values(metaShards).flatMap(m => Object.values(m)).map(m => ({ id: m.id, type: m.type || 'series' })))
+  status.staticAnswers = answers.files
+  for (const f of answers.failed) err('static', f)
   status.seconds = Math.round((Date.now() - started) / 1000)
   write('data/status.json', status)
 

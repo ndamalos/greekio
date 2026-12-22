@@ -21,7 +21,7 @@ const total = (s) => Object.values((s && s.channels) || {}).reduce((n, c) => n +
 const lines = ['| Channel | Shows | Episodes | Not checked yet | Live | Errors | Nights failing |', '|---|---|---|---|---|---|---|']
 const failing = []
 for (const [key, c] of Object.entries(status.channels)) {
-  if (key === 'imdb') continue
+  if (key === 'imdb' || key === 'static') continue // build steps, not channels
   const before = prev && prev.channels && prev.channels[key]
   // Shows missing only because the build ran out of time are not a broken channel.
   const outOfTime = (c.notChecked || 0) + (c.skippedShows || 0) > 0
