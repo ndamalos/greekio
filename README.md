@@ -281,6 +281,10 @@ Greekio hosts no video and stores no media. It only links to streams and pages t
 
 If you own content that Greekio links to and want it removed, open an issue at https://github.com/ndamalos/greekio/issues and it will be taken out.
 
+## Contributing
+
+Pull requests are welcome, especially fixes for channels that stop working. For anything bigger, please [open an issue](https://github.com/ndamalos/greekio/issues) first so we can talk about it. Please run `npm test` and `npm run lint` before you send it. I review every pull request myself, so it may take a few days.
+
 ## License
 
 Greekio is free software under the [GNU Affero General Public License v3.0 or later](LICENSE) (AGPL-3.0-or-later). You may use, change and share it. If you run a modified Greekio for other people (for example as a hosted add-on), you must offer them its source code under the same license.
