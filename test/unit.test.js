@@ -384,3 +384,77 @@ test('imdb.pickMode lines our episodes up with Cinemeta by S:E, absolute number 
   const other = Array.from({ length: 30 }, (_, i) => ({ id: 'o' + i, season: 9, episode: i + 1, numbered: true }))
   assert.strictEqual(imdb.pickMode(other, theirs), null)
 })
+
+// A fresh youtube module (and its cache) with a stubbed API.
+async function withYoutube (fetchStub, fn) {
+  const paths = ['../src/channels/youtube', '../src/lib/http'].map(p => require.resolve(p))
+  const saved = paths.map(p => require.cache[p])
+  for (const p of paths) delete require.cache[p]
+  const realFetch = global.fetch
+  const realKey = process.env.YOUTUBE_API_KEY
+  process.env.YOUTUBE_API_KEY = 'SECRETKEY123'
+  global.fetch = fetchStub
+  try { await fn(require('../src/channels/youtube')) } finally {
+    global.fetch = realFetch
+    if (realKey === undefined) delete process.env.YOUTUBE_API_KEY; else process.env.YOUTUBE_API_KEY = realKey
+    paths.forEach((p, i) => { if (saved[i]) require.cache[p] = saved[i]; else delete require.cache[p] })
+  }
+}
+
+test('youtube skips a playlist that is gone and keeps the others', async () => {
+  const ok = (o) => ({ ok: true, status: 200, json: async () => o })
+  let blips = 0
+  await withYoutube(async (url) => {
+    const u = new URL(url)
+    if (u.pathname.endsWith('/playlists')) {
+      if (blips++ === 0) throw new TypeError('fetch failed') // one network blip: retried
+      return ok({ items: u.searchParams.get('channelId') === 'UCIv8T6uoU9IuzkjB8yJDXCg' ? ['PLgone0000001', 'PLfullshow0001'].map(id => ({ id, snippet: { title: 'Σειρά ' + id }, contentDetails: { itemCount: 3 } })) : [] })
+    }
+    if (u.pathname.endsWith('/playlistItems')) {
+      if (u.searchParams.get('playlistId') === 'PLgone0000001') return { ok: false, status: 404, json: async () => ({ error: { errors: [{ reason: 'playlistNotFound' }] } }) }
+      return ok({ items: [1, 2, 3].map(n => ({ snippet: { title: 'Επεισόδιο ' + n }, contentDetails: { videoId: ('vid' + n).padEnd(11, 'x') } })) })
+    }
+    return ok({ items: u.searchParams.get('id').split(',').map(id => ({ id, contentDetails: { duration: 'PT44M' }, status: { privacyStatus: 'public' } })) })
+  }, async (yt) => {
+    assert.deepStrictEqual((await yt.listSeries()).map(s => s.id), ['youtube:PLfullshow0001'])
+  })
+})
+
+test('youtube does not list again for every episode after a failed listing', async () => {
+  let calls = 0
+  await withYoutube(async () => {
+    calls++
+    return { ok: false, status: 403, json: async () => ({ error: { errors: [{ reason: 'quotaExceeded' }] } }) }
+  }, async (yt) => {
+    await assert.rejects(yt.listSeries(), /quotaExceeded/)
+    const id = 'youtube:PLfullshow0001:vid1xxxxxxx'
+    await Promise.all([1, 2, 3].map(() => assert.rejects(yt.getStreams(id), /quotaExceeded/)))
+    assert.strictEqual(calls, 1)
+  })
+})
+
+test('last-good keeps a channel\'s shows and streams when a night fails', () => {
+  const { showList, staleStreams } = require('../scripts/last-good')
+  const day = 864e5
+  const cache = {}
+  const shows = [{ id: 'ant1:show:a' }]
+  assert.deepStrictEqual(showList(cache, 'ant1', null, 14, 0), { list: [], kept: false }, 'nothing to fall back on')
+  assert.deepStrictEqual(showList(cache, 'ant1', shows, 14, 0), { list: shows, kept: false })
+  assert.deepStrictEqual(showList(cache, 'ant1', null, 14, day), { list: shows, kept: true }, 'listing failed')
+  assert.deepStrictEqual(showList(cache, 'ant1', [], 14, day), { list: shows, kept: true }, 'listing came back empty')
+  assert.deepStrictEqual(showList(cache, 'ant1', null, 14, 15 * day), { list: [], kept: false }, 'too old')
+  cache.x = { s: [{ url: 'u' }], t: 0 }
+  cache.none = { s: [], t: 0 }
+  assert.deepStrictEqual(staleStreams(cache, 'x', 14, day), [{ url: 'u' }])
+  assert.strictEqual(staleStreams(cache, 'x', 14, 15 * day), null)
+  assert.strictEqual(staleStreams(cache, 'none', 14, day), null)
+})
+
+test('weekly report reuses its own issue and ignores look-alikes', () => {
+  const { pickIssue } = require('../scripts/weekly-report')
+  const title = 'Greekio weekly report'
+  const by = (number, login, t = title) => ({ number, title: t, user: { login } })
+  assert.strictEqual(pickIssue([by(31, 'github-actions[bot]'), by(36, 'github-actions[bot]'), by(40, 'stranger')], 'ndamalos').number, 36)
+  assert.strictEqual(pickIssue([by(5, 'Ndamalos')], 'ndamalos').number, 5)
+  assert.strictEqual(pickIssue([by(40, 'stranger'), by(41, 'ndamalos', title + ' 2')], 'ndamalos'), undefined)
+})

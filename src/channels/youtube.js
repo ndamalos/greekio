@@ -21,6 +21,8 @@ const DAY = 24 * 60 * 60 * 1000
 const MIN_SECONDS = 20 * 60
 const MAX_PLAYLISTS = 300 // per channel
 const MAX_ITEMS = 500 // per playlist
+const RETRY_MS = 1000
+const FAILED_MS = 60 * 60 * 1000 // after a failed listing, don't list again for this long
 
 // Official broadcaster channels (ids checked on youtube.com, Dec 2026). `only` keeps
 // playlists whose title matches (Alpha mixes clips into other playlists).
@@ -81,11 +83,18 @@ const bestThumb = (t) => t && (t.maxres || t.standard || t.high || t.medium || t
 async function api (path, params) {
   const key = process.env.YOUTUBE_API_KEY
   const qs = new URLSearchParams({ ...params, key })
-  const res = await fetch(`${API}/${path}?${qs}`, { headers: { Accept: 'application/json' } })
+  // Network errors and 5xx get two more tries; a 4xx answer (quota, not found) is final.
+  let res
+  for (let tries = 1; ; tries++) {
+    try { res = await fetch(`${API}/${path}?${qs}`, { headers: { Accept: 'application/json' } }) } catch { res = null }
+    if ((res && res.status < 500) || tries === 3) break
+    await new Promise(resolve => setTimeout(resolve, RETRY_MS * tries))
+  }
+  if (!res) throw new Error(`YouTube API ${path}: network error`) // never the URL
   if (!res.ok) {
     let reason = ''
     try { reason = ((await res.json()).error.errors[0] || {}).reason || '' } catch {}
-    throw new Error(`YouTube API ${path} ${res.status} ${reason}`.trim()) // never the URL
+    throw Object.assign(new Error(`YouTube API ${path} ${res.status} ${reason}`.trim()), { status: res.status }) // never the URL
   }
   return res.json()
 }
@@ -151,8 +160,20 @@ function buildSeries (channel, pl, items, details) {
   }
 }
 
+// One listing at a time, and a failed one is remembered: every episode lookup comes
+// through here, and listing again for each of them used up the day's quota (17 Dec 2026).
+let pending = null
+let failed = null
 async function allSeries () {
   if (!process.env.YOUTUBE_API_KEY) return []
+  if (failed && failed.until > Date.now()) throw failed.error
+  pending = pending || listAll()
+    .catch(error => { failed = { error, until: Date.now() + FAILED_MS }; throw error })
+    .finally(() => { pending = null })
+  return pending
+}
+
+function listAll () {
   return cached('youtube:series', DAY, async () => {
     const out = []
     for (const ch of CHANNELS) {
@@ -161,7 +182,11 @@ async function allSeries () {
         const title = (pl.snippet && pl.snippet.title) || ''
         if (!validPlaylist(pl.id) || SKIP.test(title) || (ch.only && !ch.only.test(title))) continue
         if (((pl.contentDetails && pl.contentDetails.itemCount) || 0) < 3) continue
-        const items = await list('playlistItems', { part: 'snippet,contentDetails', playlistId: pl.id }, MAX_ITEMS)
+        let items
+        try { items = await list('playlistItems', { part: 'snippet,contentDetails', playlistId: pl.id }, MAX_ITEMS) } catch (e) {
+          if (e.status === 404) continue // deleted or made private since the playlists were listed
+          throw e
+        }
         const ids = items.map(it => it.contentDetails && it.contentDetails.videoId).filter(validVideo)
         const s = buildSeries(ch, pl, items, await videoDetails(ids))
         if (s) out.push(s)

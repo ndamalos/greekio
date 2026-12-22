@@ -7,6 +7,7 @@ on:
 permissions:
   contents: read
   issues: write
+  pull-requests: read # the open AI fix PRs
 jobs:
   report:
     runs-on: ubuntu-latest

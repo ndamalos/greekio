@@ -25,7 +25,8 @@
 // A small cache (.cache/streams.json, kept between nightly runs) avoids re-fetching
 // every episode page each night: entries younger than STREAM_CACHE_DAYS are reused.
 // It also keeps each show's last good meta (`meta:<id>`, up to 14 days) for shows that
-// can't be refreshed in time.
+// can't be refreshed in time, and each channel's last good show list (`list:<key>`) for
+// nights when the site or API doesn't answer (scripts/last-good.js).
 // The first full build takes longer than one night allows (MEGA alone has thousands
 // of episodes), so lookups stop after BUILD_BUDGET_MIN and the cache fills up over
 // the next nights; it is saved every 5 minutes so a cut-off job keeps its progress.
@@ -55,7 +56,7 @@ const HIDE_LIVE = (process.env.BUILD_HIDE_LIVE ?? 'mad:live').split(',').map(s =
 // Requests at a time, per channel. antenna.gr's robots.txt asks for 20 s between
 // requests (lib/robots.js keeps to it), so ANT1 goes one show at a time.
 const LIMITS = { skai: 2, ant1: 1, default: 8 }
-const META_KEEP_DAYS = 14 // a show's last good meta stands in when it can't be refreshed
+const META_KEEP_DAYS = 14 // last good show lists, metas and streams stand in this long when they can't be refreshed
 const MAX_SHOWS = Number(process.env.BUILD_MAX_SHOWS || 0) // per channel, 0 = all (for quick test builds)
 const IMDB_NEW_MAX = Number(process.env.IMDB_NEW_MAX || 30) // new shows matched to IMDb per night
 const IMDB_RETRY_DAYS = Number(process.env.IMDB_RETRY_DAYS || 14) // retry an unmatched new show after this
@@ -74,6 +75,7 @@ const { channels, channelFor, liveItems, liveGroup } = chModule
 const addon = require('../src/addon')
 const imdb = require('../src/lib/imdb')
 const poster = require('../src/lib/poster')
+const lastGood = require('./last-good')
 const { configurePage } = require('../src/configure')
 
 // --- helpers ------------------------------------------------------------------
@@ -93,7 +95,12 @@ async function pool (items, limit, fn) {
   return out
 }
 
-const withTimeout = (p, ms, what) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(`timeout: ${what}`)), ms))])
+// The timer is cleared, or the finished build would wait for it before exiting.
+function withTimeout (p, ms, what) {
+  let timer
+  const late = new Promise((_, rej) => { timer = setTimeout(() => rej(new Error(`timeout: ${what}`)), ms) })
+  return Promise.race([p, late]).finally(() => clearTimeout(timer))
+}
 
 const cache = (() => { try { return JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8')) } catch { return {} } })()
 const fresh = (e) => e && Date.now() - e.t < CACHE_DAYS * 864e5
@@ -181,8 +188,11 @@ async function main () {
   write('data/catalog/gr-movies.json', { metas: films.map(f => f.meta), channels: films.map(f => f.ch) })
 
   await Promise.all(channels.filter(ch => ch.listSeries).map(async (c) => {
-    let list = []
-    try { list = await withTimeout(c.listSeries(), 10 * 60e3, `${c.key} listSeries`) } catch (e) { err(c.key, `listSeries: ${e.message}`) }
+    let tonight = null
+    try { tonight = await withTimeout(c.listSeries(), 10 * 60e3, `${c.key} listSeries`) } catch (e) { err(c.key, `listSeries: ${e.message}`) }
+    let { list, kept: keptList } = lastGood.showList(cache, c.key, tonight, META_KEEP_DAYS)
+    if (keptList && tonight) err(c.key, 'listSeries: no shows')
+    if (keptList) { st(c.key).keptList = true; console.log(`${c.key}: listing failed, using the last good list`) }
     if (MAX_SHOWS) list = list.slice(0, MAX_SHOWS)
     const limit = LIMITS[c.key] || LIMITS.default
     console.log(`${c.key}: ${list.length} shows`)
@@ -197,12 +207,15 @@ async function main () {
         st(c.key).skippedShows = (st(c.key).skippedShows || 0) + 1
         return old ? { card, meta: old } : null
       }
+      // The site just refused its show list: don't ask it for every show as well.
+      if (keptList && old) return { card, meta: old }
       try {
         const meta = (await withTimeout(addon.meta({ id: card.id }), 5 * 60e3, `meta ${card.id}`)).meta
         if (meta && Array.isArray(meta.videos)) { cache['meta:' + card.id] = { t: Date.now(), meta }; return { card, meta } }
         return old ? { card, meta: old } : null
       } catch (e) { err(c.key, `meta ${card.id}: ${e.message}`); return old ? { card, meta: old } : null }
     })
+    for (const x of metas) if (x) metaById.set(x.card.id, x.meta)
     const episodes = metas.filter(Boolean).flatMap(({ meta }) => meta.videos)
     const ok = new Set()
     if (WORKER_RESOLVE.includes(c.key)) {
@@ -272,6 +285,7 @@ async function main () {
   // Requests robots.txt disallows (fetched anyway, so nothing is lost) and requests that
   // needed the browser user agent, per site host.
   status.robotsDisallowed = require('../src/lib/robots').report()
+  if (staleUsed) status.staleStreams = staleUsed
   status.browserFallback = require('../src/lib/http').fallbackReport()
 
   for (const [s, v] of Object.entries(streamShards)) write(`data/streams/${s}.json`, v)
@@ -338,23 +352,34 @@ async function matchNew (shows, metaShards, err) {
 // tt:S:E -> our streams for the same episode (mirrors imdbStreams in src/addon.js).
 // Channels resolved by the Worker get a marker with our episode id instead.
 // Returns null when the episode was never looked up and the time budget is spent.
+// When a lookup fails, the last known streams stand in (up to META_KEEP_DAYS).
+let staleUsed = 0
 async function episodeStreams (id) {
   if (fresh(cache[id])) return cache[id].s
   if (pastBudget()) return cache[id] ? cache[id].s : null
-  const streams = (await addon.stream({ type: 'series', id })).streams
+  let streams
+  try { streams = (await addon.stream({ type: 'series', id })).streams } catch (e) {
+    const old = lastGood.staleStreams(cache, id, META_KEEP_DAYS)
+    if (!old) throw e
+    staleUsed++
+    return old
+  }
   // Spread refreshes over the nights: an entry counts as written up to half the
   // cache period earlier, so not every episode expires on the same night.
   cache[id] = { s: streams, t: Date.now() - Math.random() * CACHE_DAYS * 0.5 * 864e5 }
   return streams
 }
 
+// Each show's meta as built above, so matching IMDb episodes needs no second fetch.
+const metaById = new Map()
+
 async function resolveTt (id) {
   const [tt, s, e] = id.split(':')
   const out = []
   for (const ourId of imdb.oursFor(tt)) {
     const c = channelFor(ourId)
-    if (!c) continue
-    const ep = await imdb.ourEpisodeFor(tt, Number(s), Number(e), (await addon.meta({ id: ourId })).meta)
+    if (!c || !metaById.has(ourId)) continue // not in tonight's build
+    const ep = await imdb.ourEpisodeFor(tt, Number(s), Number(e), metaById.get(ourId))
     if (!ep) continue
     if (WORKER_RESOLVE.includes(c.key)) { out.push({ resolve: c.key, id: ep.id, title: ep.title }); continue }
     const streams = (await episodeStreams(ep.id)) || []
