@@ -11,6 +11,14 @@ const TITLE = 'Greekio weekly report'
 // links, images or @mentions to the comment.
 const code = (s) => '`' + String(s).replace(/[`\n\r]/g, '').slice(0, 60) + '`'
 
+// Our report issue among the search results: opened by the repo's owner or by this
+// workflow (github-actions[bot]), never an outsider's look-alike. The newest one wins.
+function pickIssue (items, owner) {
+  const ours = [owner.toLowerCase(), 'github-actions[bot]']
+  return items.filter(i => i.title === TITLE && i.user && ours.includes(i.user.login.toLowerCase()))
+    .sort((a, b) => b.number - a.number)[0]
+}
+
 async function main () {
   const auth = 'Basic ' + Buffer.from('stats:' + process.env.STATS_PASSWORD).toString('base64')
   let s = null
@@ -34,8 +42,8 @@ async function main () {
     const bad = Object.entries(status.channels || {}).filter(([k, c]) => k !== 'imdb' && (c.errors.length >= 5 || (!c.shows && !c.live)))
     lines.push(`- **Last build:** ${status.built}, ${Object.values(status.channels).reduce((n, c) => n + c.shows, 0)} shows. ${bad.length ? 'Problems: ' + bad.map(([k, c]) => `${k} (${c.errors.length} errors)`).join(', ') : 'No channel problems.'}`)
   }
-  const ai = await gh('GET', `/search/issues?q=${encodeURIComponent(`repo:${REPO} is:pr is:open label:ai-fix`)}`, TOKEN)
-  lines.push(`- **AI fix PRs waiting for you:** ${ai.total_count}${ai.items.map(i => `\n  - [${i.title}](${i.html_url})`).join('')}`)
+  const ai = (await gh('GET', `/repos/${REPO}/pulls?state=open&per_page=100`, TOKEN)).filter(p => p.labels.some(l => l.name === 'ai-fix'))
+  lines.push(`- **AI fix PRs waiting for you:** ${ai.length}${ai.map(i => `\n  - [${i.title}](${i.html_url})`).join('')}`)
   for (const t of config.tokens) {
     const days = Math.round((new Date(t.expires) - Date.now()) / 864e5)
     if (days <= 21) lines.push(`- **Renew soon:** ${t.name} expires in ${days} days (${t.expires}): ${t.renew}`)
@@ -43,7 +51,7 @@ async function main () {
   lines.push('', `[Full stats](${config.site}/stats) · [Status](${config.site}/status)`)
 
   const found = await gh('GET', `/search/issues?q=${encodeURIComponent(`repo:${REPO} is:issue in:title "${TITLE}"`)}`, TOKEN)
-  let issue = found.items.find(i => i.title === TITLE && i.user && i.user.login.toLowerCase() === REPO.split('/')[0].toLowerCase()) // not an outsider's look-alike
+  let issue = pickIssue(found.items, REPO.split('/')[0])
   if (!issue) issue = await gh('POST', `/repos/${REPO}/issues`, TOKEN, { title: TITLE, body: 'A comment lands here every Monday with how Greekio is doing. Subscribe to this issue to get it by email.', assignees: [REPO.split('/')[0]] })
   if (issue.state === 'closed') await gh('PATCH', `/repos/${REPO}/issues/${issue.number}`, TOKEN, { state: 'open' })
   // GitHub's schedule can fire many hours late, after the Worker's backup cron already
@@ -60,4 +68,5 @@ async function main () {
   console.log(lines.join('\n'))
 }
 
-main().catch(e => { console.error(e); process.exit(1) })
+if (require.main === module) main().catch(e => { console.error(e); process.exit(1) })
+module.exports = { pickIssue }

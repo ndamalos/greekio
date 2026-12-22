@@ -14,7 +14,8 @@ const API = `https://api.github.com/repos/${REPO}/actions/workflows`
 // (a 20-hour window let the 16:08 UTC push build of 14 Dec skip the night of 15 Dec).
 const JOBS = {
   '17 2 * * *': { file: 'nightly.yml', withinHours: 3, inputs: { scheduled: 'true' } }, // since 23:17 UTC
-  '47 7 * * 1': { file: 'weekly-report.yml', withinHours: 12, inputs: {} } // since Sunday 19:47 UTC
+  // Monday: Cloudflare's weekdays run 1 (Sunday) to 7, unlike GitHub's cron.
+  '47 7 * * 2': { file: 'weekly-report.yml', withinHours: 12, inputs: {} } // since Sunday 19:47 UTC
 }
 
 function gh (env, path, init = {}) {
