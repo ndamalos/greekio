@@ -179,7 +179,7 @@ export default {
   },
   async scheduled (event, env) {
     if (event.cron === '17 2 * * *') await cleanup(env)
-    // Starts the nightly build / weekly report if GitHub's own schedule skipped them.
+    // Starts the nightly build if GitHub's own schedule skipped it.
     try {
       console.log('backup cron', event.cron, await backupCron(event.cron, env))
     } catch (e) {

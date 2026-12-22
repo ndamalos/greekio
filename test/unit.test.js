@@ -449,12 +449,3 @@ test('last-good keeps a channel\'s shows and streams when a night fails', () => 
   assert.strictEqual(staleStreams(cache, 'x', 14, 15 * day), null)
   assert.strictEqual(staleStreams(cache, 'none', 14, day), null)
 })
-
-test('weekly report reuses its own issue and ignores look-alikes', () => {
-  const { pickIssue } = require('../scripts/weekly-report')
-  const title = 'Greekio weekly report'
-  const by = (number, login, t = title) => ({ number, title: t, user: { login } })
-  assert.strictEqual(pickIssue([by(31, 'github-actions[bot]'), by(36, 'github-actions[bot]'), by(40, 'stranger')], 'ndamalos').number, 36)
-  assert.strictEqual(pickIssue([by(5, 'Ndamalos')], 'ndamalos').number, 5)
-  assert.strictEqual(pickIssue([by(40, 'stranger'), by(41, 'ndamalos', title + ' 2')], 'ndamalos'), undefined)
-})
