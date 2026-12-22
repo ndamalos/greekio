@@ -1,0 +1,25 @@
+name: Geo probe (temporary)
+on:
+  push:
+    branches: [abroad-notice]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: BUILD_MAX_SHOWS=3 BUILD_BUDGET_MIN=6 node scripts/build-static.js
+      - run: |
+          node -e '
+          const {refused}=require("./scripts/geo-probe");const {uaFetch}=require("./src/lib/http");
+          const live=require("./dist/data/live.json");
+          (async()=>{for(const f of live){const u=f.streams&&f.streams[0]&&f.streams[0].url;if(!u)continue;let s;try{const c=new AbortController();const r=await uaFetch(u,{signal:AbortSignal.any([c.signal,AbortSignal.timeout(15000)])});s=r.status;c.abort()}catch(e){s=e.name}console.log("LIVE",f.meta.id,s,await refused(u))}
+          const fs=require("fs");const by={};for(const n of fs.readdirSync("dist/data/streams"))for(const v of Object.values(JSON.parse(fs.readFileSync("dist/data/streams/"+n))))if(Array.isArray(v))for(const x of v)if(x.url){const h=new URL(x.url).host;(by[h]=by[h]||[]).push(x.url)}
+          for(const [h,l] of Object.entries(by))console.log("VOD",h,l.length,await refused(l[0]),await refused(l[l.length-1]));
+          console.log("GEO",fs.readFileSync("dist/data/geo.json","utf8"));process.exit(0)})()'

@@ -63,7 +63,7 @@ On a TV box without a keyboard, it's easiest to open the configure page on your 
 
 Your choices go into the install address, for example `/kids-el-xaction24-rmegatv/manifest.json`, so nothing is stored anywhere. To change them, open Configure again and reinstall.
 
-It's free and needs no account. Video streams straight from the broadcasters to your player. Most channels only play from Greece.
+It's free and needs no account. Video streams straight from the broadcasters to your player. Some channels only play from Greece; see [Watching from outside Greece](#watching-from-outside-greece).
 
 ## Channels
 
@@ -90,7 +90,17 @@ The settings for all of this are in `.github/greekio.json`. AGENTS.md has the de
 - **It says who it is.** Requests to the channels' sites carry the user agent `Greekio/<version> (+https://github.com/ndamalos/greekio)`.
 - **It reads slowly.** Greekio reads each site's robots.txt and keeps to its `Crawl-delay` (antenna.gr asks for 20 seconds between requests, so ANT1 is read slowly and its shows refresh over a few nights).
 - This only concerns the nightly reading of the sites. When you press play, the lookup is made for you, like your browser would, and the video always comes straight from the broadcaster.
-- **Outside Greece:** Greekio shows every channel to everyone. Some broadcasters (ANT1 on demand, some live feeds) only serve viewers in Greece; Greekio doesn't get around that. If you watch from abroad through a VPN, that's between you and the broadcaster.
+
+## Watching from outside Greece
+
+Greekio shows every channel to everyone, but some broadcasters only serve viewers in Greece (a few Cypriot channels only serve Cyprus). The broadcaster decides this, usually because of programme rights, and Greekio doesn't get around it. If you watch from abroad through a VPN, that's between you and the broadcaster.
+
+So that a channel doesn't just fail without a reason, Greekio tells you when it expects a problem where you are:
+
+- A live channel, episode or film says "May not play where you are: the broadcaster seems to limit it to viewers in Greece" next to its stream. You can still try it.
+- ANT1 episodes show "Only in Greece" in place of a stream, because ANT1 gives nothing to play abroad.
+
+The nightly build runs in the US and asks each live channel, and a few videos from each video server, whether they answer from there. A channel that refuses gets the note. Your country comes from Cloudflare with each request and Greekio doesn't store it.
 
 ## Make your own Greekio
 

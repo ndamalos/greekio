@@ -14,6 +14,7 @@
 //   data/meta/<shard>.json         { id: meta } for every show and film, sharded by hash of the id
 //   data/streams/<shard>.json      { episode or film id: streams | { resolve } }, sharded the same way
 //   data/tt/<tt id>.json           { "S:E": streams } for shows matched to IMDb
+//   data/geo.json                  { live, hosts }: streams that refuse viewers outside Greece (geo-probe.js)
 //   data/status.json               per-channel counts and errors, read by /status and the nightly checks
 //   configure.html                 the install page
 //   assets/                        logo tiles and icon
@@ -76,6 +77,7 @@ const addon = require('../src/addon')
 const imdb = require('../src/lib/imdb')
 const poster = require('../src/lib/poster')
 const lastGood = require('./last-good')
+const geoProbe = require('./geo-probe')
 const { configurePage } = require('../src/configure')
 
 // --- helpers ------------------------------------------------------------------
@@ -289,6 +291,12 @@ async function main () {
   status.browserFallback = require('../src/lib/http').fallbackReport()
 
   for (const [s, v] of Object.entries(streamShards)) write(`data/streams/${s}.json`, v)
+  // Streams that refuse this runner (it's in the US): the Worker tells viewers abroad.
+  const vod = Object.values(streamShards).flatMap(x => Object.values(x)).filter(Array.isArray).flat().map(x => x.url).filter(Boolean)
+  const geo = await withTimeout(geoProbe.probe(live, vod), 5 * 60e3, 'geo probe').catch(e => { console.log(`geo: ${e.message}`); return { live: {}, hosts: {} } })
+  write('data/geo.json', geo)
+  status.geo = geo
+  console.log(`geo: ${JSON.stringify(geo)}`)
   status.seconds = Math.round((Date.now() - started) / 1000)
   write('data/status.json', status)
 

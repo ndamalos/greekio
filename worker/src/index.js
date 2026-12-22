@@ -13,6 +13,7 @@ import { record, summary, page, authorised, cleanup } from './stats.js'
 import { backupCron } from './backup-cron.js'
 import options from '../../src/lib/options.js'
 import epgNow from '../../src/lib/epg-now.js'
+import geo from '../../src/lib/geo.js'
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' }
 
@@ -58,11 +59,12 @@ async function manifest (env, origin, opts) {
   return { ...out, logo: `${origin}/assets/greekio.png` }
 }
 
-async function catalog (env, origin, type, id, extra, opts) {
+async function catalog (env, origin, type, id, extra, opts, country) {
   if (id === 'gr-live' || id === 'gr-radio') {
     const live = await data(env, origin, 'live.json') || []
     const guide = id === 'gr-live' ? await data(env, origin, 'epg.json') : null
-    return { metas: options.liveFilter(live, opts, id === 'gr-radio' ? 'radio' : 'live').map(f => epgNow.withNow(f.meta, guide, opts.lang)), cacheMaxAge: 300 }
+    const blocked = await data(env, origin, 'geo.json')
+    return { metas: options.liveFilter(live, opts, id === 'gr-radio' ? 'radio' : 'live').map(f => geo.noteMeta(epgNow.withNow(f.meta, guide, opts.lang), blocked, country, opts.lang)), cacheMaxAge: 300 }
   }
   if (id.startsWith('gr-shows') || id === 'gr-search') {
     const { metas = [], channels = [] } = await data(env, origin, 'catalog/gr-shows.json') || {}
@@ -77,13 +79,14 @@ async function catalog (env, origin, type, id, extra, opts) {
   return { metas: [], cacheMaxAge: 1800 }
 }
 
-async function meta (env, origin, id, opts) {
+async function meta (env, origin, id, opts, country) {
   const shard = await data(env, origin, `meta/${shardOf(id)}.json`) || {}
   if (shard[id]) return { meta: shard[id], cacheMaxAge: 1800 }
   const live = (await data(env, origin, 'live.json') || []).find(f => f.meta.id === id)
   if (!live) return { meta: null, cacheMaxAge: 1800 }
   // Live tiles: "Now / Next" from the guide, so a short cache.
-  return { meta: epgNow.withNow(live.meta, await data(env, origin, 'epg.json'), opts.lang), cacheMaxAge: 300 }
+  const m = epgNow.withNow(live.meta, await data(env, origin, 'epg.json'), opts.lang)
+  return { meta: geo.noteMeta(m, await data(env, origin, 'geo.json'), country, opts.lang), cacheMaxAge: 300 }
 }
 
 async function expand (list, id, country) {
@@ -94,8 +97,13 @@ async function expand (list, id, country) {
 
 async function stream (env, origin, type, id, country, opts) {
   const r = await rawStream(env, origin, type, id, country)
-  return { ...r, streams: options.filterQuality(r.streams, opts) }
+  const streams = geo.noteStreams(options.filterQuality(r.streams, opts), id, await data(env, origin, 'geo.json'), country, opts.lang)
+  // ANT1 episode abroad: say why there's nothing to play.
+  if (r.ant1 && geo.outside('GR', country)) streams.push(geo.ant1Notice(opts.lang))
+  return { cacheMaxAge: r.cacheMaxAge, streams }
 }
+
+const isAnt1 = (s) => !!s && s.resolve === 'ant1'
 
 async function rawStream (env, origin, type, id, country) {
   if (type === 'tv') {
@@ -107,11 +115,11 @@ async function rawStream (env, origin, type, id, country) {
   if (tt) {
     const map = await data(env, origin, `tt/${tt[1]}.json`)
     const list = map && map[`${tt[2]}:${tt[3]}`]
-    return { streams: list ? await expand(list, id, country) : [], cacheMaxAge: 3600 }
+    return { streams: list ? await expand(list, id, country) : [], cacheMaxAge: 3600, ant1: !!list && list.some(isAnt1) }
   }
   const v = (await data(env, origin, `streams/${shardOf(id)}.json`) || {})[id]
   if (!v) return { streams: [], cacheMaxAge: 600 }
-  return { streams: Array.isArray(v) ? v : await resolveMarker(v, id, country), cacheMaxAge: Array.isArray(v) ? 3600 : 600 }
+  return { streams: Array.isArray(v) ? v : await resolveMarker(v, id, country), cacheMaxAge: Array.isArray(v) ? 3600 : 600, ant1: isAnt1(v) }
 }
 
 // What a play counts as in the stats: the channel key, or "imdb".
@@ -157,14 +165,15 @@ async function handle (req, env, ctx) {
   let body
   if (resource === 'catalog') {
     const extra = parseExtra(rawExtra)
-    body = await catalog(env, origin, type, id, extra, opts)
+    body = await catalog(env, origin, type, id, extra, opts, country)
     ctx.waitUntil(record(env, req, extra.search ? 'search' : null, extra.search ? normalise(extra.search).trim() : null))
   } else if (resource === 'meta') {
-    body = await meta(env, origin, id, opts)
+    body = await meta(env, origin, id, opts, country)
   } else {
     body = await stream(env, origin, type, id, country, opts)
-    // Only a lookup that found a stream is a play; the rest still count the visitor.
-    ctx.waitUntil(record(env, req, body.streams.length ? 'play' : null, playKey(type, id)))
+    // Only a lookup that found a stream is a play (the ANT1 notice isn't one); the rest
+    // still count the visitor.
+    ctx.waitUntil(record(env, req, body.streams.some(s => !geo.isNotice(s)) ? 'play' : null, playKey(type, id)))
   }
   return json(body, body.cacheMaxAge || 0)
 }
