@@ -163,7 +163,8 @@ async function handle (req, env, ctx) {
     body = await meta(env, origin, id, opts)
   } else {
     body = await stream(env, origin, type, id, country, opts)
-    ctx.waitUntil(record(env, req, 'play', playKey(type, id)))
+    // Only a lookup that found a stream is a play; the rest still count the visitor.
+    ctx.waitUntil(record(env, req, body.streams.length ? 'play' : null, playKey(type, id)))
   }
   return json(body, body.cacheMaxAge || 0)
 }
