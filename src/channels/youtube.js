@@ -10,9 +10,13 @@
 //
 // Listing uses the YouTube Data API v3 with YOUTUBE_API_KEY (a repo Actions secret, used
 // by the nightly build). Without the key this module is empty. Quota: about one unit
-// per call, roughly 1,000 a night against the free 10,000 a day. The key goes only into
+// per call, roughly 3,000 a listing against the free 10,000 a day (Dec 2026), so
+// builds share one listing for LIST_KEEP_MS, kept in YOUTUBE_CACHE_FILE. The key goes only into
 // the request URL: error messages must never include that URL, because build errors
 // end up in the public status.json.
+const fs = require('fs')
+const path = require('path')
+const crypto = require('crypto')
 const { cached, normalise } = require('../lib/http')
 
 const KEY = 'youtube'
@@ -22,6 +26,7 @@ const MIN_SECONDS = 20 * 60
 const MAX_PLAYLISTS = 300 // per channel
 const MAX_ITEMS = 500 // per playlist
 const RETRY_MS = 1000
+const LIST_KEEP_MS = 20 * 60 * 60 * 1000 // under a day, so each night's build lists again
 const FAILED_MS = 60 * 60 * 1000 // after a failed listing, don't list again for this long
 
 // Official broadcaster channels (ids checked on youtube.com, Dec 2026). `only` keeps
@@ -160,6 +165,24 @@ function buildSeries (channel, pl, items, details) {
   }
 }
 
+// The last full listing on disk, shared by the builds of one day: several merges in a day
+// used up the quota (22 Dec 2026). `code` is this file's hash, so a change here lists again.
+const codeHash = () => crypto.createHash('sha1').update(fs.readFileSync(__filename)).digest('hex')
+
+function readListing (now = Date.now()) {
+  try {
+    const e = JSON.parse(fs.readFileSync(process.env.YOUTUBE_CACHE_FILE, 'utf8'))
+    return e.code === codeHash() && now - e.t < LIST_KEEP_MS && e.series.length ? e.series : null
+  } catch { return null }
+}
+
+function saveListing (series) {
+  const file = process.env.YOUTUBE_CACHE_FILE
+  if (!file || !series.length) return
+  fs.mkdirSync(path.dirname(file), { recursive: true })
+  fs.writeFileSync(file, JSON.stringify({ t: Date.now(), code: codeHash(), series }))
+}
+
 // One listing at a time, and a failed one is remembered: every episode lookup comes
 // through here, and listing again for each of them used up the day's quota (17 Dec 2026).
 let pending = null
@@ -175,6 +198,8 @@ async function allSeries () {
 
 function listAll () {
   return cached('youtube:series', DAY, async () => {
+    const kept = readListing()
+    if (kept) return kept
     const out = []
     for (const ch of CHANNELS) {
       const pls = await list('playlists', { part: 'snippet,contentDetails', channelId: ch.id }, MAX_PLAYLISTS)
@@ -192,6 +217,7 @@ function listAll () {
         if (s) out.push(s)
       }
     }
+    saveListing(out)
     return out
   })
 }

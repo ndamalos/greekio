@@ -433,6 +433,58 @@ test('youtube does not list again for every episode after a failed listing', asy
   })
 })
 
+test('youtube: builds on the same day share one listing, a failed one is not kept', async () => {
+  const os = require('node:os')
+  const fs = require('node:fs')
+  const dir = fs.mkdtempSync(require('node:path').join(os.tmpdir(), 'yt-'))
+  const file = dir + '/youtube.json'
+  process.env.YOUTUBE_CACHE_FILE = file
+  const ok = (o) => ({ ok: true, status: 200, json: async () => o })
+  let calls = 0
+  let quota = true
+  const api = async (url) => {
+    calls++
+    const u = new URL(url)
+    if (quota) return { ok: false, status: 403, json: async () => ({ error: { errors: [{ reason: 'quotaExceeded' }] } }) }
+    if (u.pathname.endsWith('/playlists')) return ok({ items: [{ id: 'PLfullshow0001', snippet: { title: 'Ολόκληρα Επεισόδια Σειρά' }, contentDetails: { itemCount: 3 } }] })
+    if (u.pathname.endsWith('/playlistItems')) return ok({ items: [1, 2, 3].map(n => ({ snippet: { title: 'Επεισόδιο ' + n }, contentDetails: { videoId: ('vid' + n).padEnd(11, 'x') } })) })
+    return ok({ items: u.searchParams.get('id').split(',').map(id => ({ id, contentDetails: { duration: 'PT44M' }, status: { privacyStatus: 'public' } })) })
+  }
+  const build = () => withYoutube(api, async (yt) => { assert.ok((await yt.listSeries()).length); assert.strictEqual((await yt.getStreams('youtube:PLfullshow0001:vid1xxxxxxx')).length, 1) })
+  try {
+    await withYoutube(api, (yt) => assert.rejects(yt.listSeries(), /quotaExceeded/))
+    assert.ok(!fs.existsSync(file))
+    quota = false
+    await build()
+    const first = calls
+    await build()
+    assert.strictEqual(calls, first, 'the second build asks YouTube nothing')
+    const e = JSON.parse(fs.readFileSync(file, 'utf8'))
+    fs.writeFileSync(file, JSON.stringify({ ...e, t: e.t - 21 * 36e5 }))
+    await build()
+    assert.ok(calls > first, 'an old listing is fetched again')
+    const second = calls
+    fs.writeFileSync(file, JSON.stringify({ ...e, code: 'other' }))
+    await build()
+    assert.ok(calls > second, 'a changed module lists again')
+  } finally {
+    delete process.env.YOUTUBE_CACHE_FILE
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('health: a quota that ran out is told apart from a broken scraper', () => {
+  const { failed, outOfQuota } = require('../scripts/health')
+  const c = (o) => ({ shows: 5, errors: [], ...o })
+  const quota = c({ errors: ['listSeries: YouTube API playlistItems 403 quotaExceeded'] })
+  assert.ok(failed(quota) && outOfQuota(quota))
+  const refused = c({ errors: ['listSeries: 403 for https://example.gr'] })
+  assert.ok(failed(refused) && !outOfQuota(refused))
+  assert.ok(failed(c({ shows: 0 }), { shows: 5 }))
+  assert.ok(!failed(c({ shows: 0, notChecked: 3 }), { shows: 5 }), 'out of time is not a failure')
+  assert.ok(!failed(c(), { shows: 5 }))
+})
+
 test('last-good keeps a channel\'s shows and streams when a night fails', () => {
   const { showList, staleStreams } = require('../scripts/last-good')
   const day = 864e5
