@@ -86,6 +86,7 @@ async function fixChannel (key, errors) {
   git('checkout', '-B', branch, 'origin/main')
   fs.writeFileSync(path.join(ROOT, file), code.endsWith('\n') ? code : code + '\n')
   try { execFileSync('node', ['--check', file], { cwd: ROOT, env: CLEAN_ENV }) } catch { console.log(`${key}: the proposed file has a syntax error, not opening a PR`); git('checkout', '--', file); return false }
+  if (!git('status', '--porcelain', '--', file).trim()) { console.log(`${key}: the AI changed nothing, not opening a PR`); return false }
   const result = await smoke(key)
   git('-c', 'user.name=greekio-bot', '-c', 'user.email=greekio-bot@users.noreply.github.com', 'commit', '-am', `${key}: AI-proposed scraper fix (${answer.model})`)
   git('push', '--force', `https://x-access-token:${TOKEN}@github.com/${REPO}.git`, `HEAD:refs/heads/${branch}`)

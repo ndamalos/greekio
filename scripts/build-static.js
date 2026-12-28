@@ -66,6 +66,7 @@ const IMDB_RETRY_DAYS = Number(process.env.IMDB_RETRY_DAYS || 14) // retry an un
 const POSTER_CACHE_DAYS = Number(process.env.POSTER_CACHE_DAYS || 30) // recheck each poster's real format after this
 
 process.env.AVAILABILITY = 'off'
+if (!process.env.YOUTUBE_CACHE_FILE) process.env.YOUTUBE_CACHE_FILE = path.join(ROOT, '.cache', 'youtube.json') // one listing for the day's builds (quota)
 process.env.EPG = 'off' // the build writes data/epg.json itself; no background refresh
 if (!process.env.BASE_URL) process.env.BASE_URL = 'https://greekio.ndamalos.workers.dev'
 

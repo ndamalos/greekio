@@ -9,6 +9,21 @@ const fs = require('fs')
 const path = require('path')
 const config = require('../.github/greekio.json')
 
+// Did this channel fail tonight? `before` is its entry in the live site's status.
+function failed (c, before) {
+  // Shows missing only because the build ran out of time are not a broken channel.
+  const outOfTime = (c.notChecked || 0) + (c.skippedShows || 0) > 0
+  return c.errors.some(e => /^listSeries/.test(e)) || (!outOfTime && Boolean(
+    (before && before.shows > 0 && c.shows === 0) ||
+    (before && before.shows >= 10 && c.shows < before.shows / 2) ||
+    (c.errors.length >= 10 && c.shows === 0 && !c.live)))
+}
+// An API quota that ran out (YouTube) says nothing about the scraper: no code fix helps.
+const outOfQuota = (c) => c.errors.some(e => /quotaExceeded/.test(e))
+
+module.exports = { failed, outOfQuota }
+if (require.main !== module) return
+
 const [statusFile, prevFile] = process.argv.slice(2)
 const status = JSON.parse(fs.readFileSync(statusFile, 'utf8'))
 let prev = null
@@ -23,14 +38,11 @@ const failing = []
 for (const [key, c] of Object.entries(status.channels)) {
   if (key === 'imdb' || key === 'static') continue // build steps, not channels
   const before = prev && prev.channels && prev.channels[key]
-  // Shows missing only because the build ran out of time are not a broken channel.
-  const outOfTime = (c.notChecked || 0) + (c.skippedShows || 0) > 0
-  const broken = c.errors.some(e => /^listSeries/.test(e)) || (!outOfTime && (
-    (before && before.shows > 0 && c.shows === 0) ||
-    (before && before.shows >= 10 && c.shows < before.shows / 2) ||
-    (c.errors.length >= 10 && c.shows === 0 && !c.live)))
-  health[key] = broken ? (health[key] || 0) + 1 : 0
-  if (health[key] >= config.ai.fixAfterFailedNights) failing.push(key)
+  const quota = outOfQuota(c)
+  // A night without quota leaves the count as it was and never asks for an AI fix.
+  if (quota) health[key] = health[key] || 0
+  else health[key] = failed(c, before) ? (health[key] || 0) + 1 : 0
+  if (!quota && health[key] >= config.ai.fixAfterFailedNights) failing.push(key)
   lines.push(`| ${key} | ${c.shows} | ${c.episodes} | ${c.notChecked || 0} | ${c.live || 0} | ${c.errors.length} | ${health[key]} |`)
 }
 fs.mkdirSync(path.dirname(HEALTH), { recursive: true })
