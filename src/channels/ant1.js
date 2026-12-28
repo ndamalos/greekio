@@ -42,13 +42,15 @@ async function listSeries () {
     const $ = await html('/shows')
     if (!$) return []
     const out = new Map()
-    $('#contentContainer article a').each((_, a) => {
-      const slug = slugOf($(a).attr('href') || '')
-      if (!slug) return
+    $('a[href]').each((_, el) => {
+      const href = $(el).attr('href') || ''
+      const slug = slugOf(href)
+      if (!slug || slug === 'shows' || slug === 'watch' || slug === 'tv' || slug === 'live') return
       const id = `${KEY}:show:${slug}`
-      const name = tidy($(a).find('h2').text())
+      const name = tidy($(el).find('h2, .title, .show-title').text() || $(el).attr('title') || $(el).text())
+      const poster = $(el).find('img').attr('src') || $(el).closest('article, div').find('img').attr('src')
       if (!name || out.has(id)) return
-      out.set(id, { id, type: 'series', name, poster: $(a).find('img').attr('src'), posterShape: 'landscape' })
+      out.set(id, { id, type: 'series', name, poster, posterShape: 'landscape' })
     })
     return [...out.values()]
   })
@@ -72,7 +74,7 @@ function parseVideoCards ($) {
     if (!m) return
     out.push({
       cid: m[1],
-      title: tidy($(a).find('h2').text()),
+      title: tidy($(a).find('h2').text() || $(a).text()),
       thumbnail: $(a).find('img').attr('src'),
       overview: tidy($(a).find('.excerpt').text()) || undefined
     })
